@@ -31,7 +31,7 @@ export function Events() {
 
   return (
     <div className="bg-canvas/30">
-      {/* 页头：与匠人库、服务市场保持同一句式（白色带 + 小号大写 eyebrow） */}
+      {/* 页头：与匠人库、服务市场保持同一句式（白色带 + 小号大写 eyebrow + 标题下分类胶囊） */}
       <div className="border-b border-line bg-white">
         <div className="wrap py-6 md:py-10">
           <ChannelTitle
@@ -39,13 +39,9 @@ export function Events() {
             title="参加活动"
             desc="线下沙龙、线上工作坊与行业分享会。OPFree 把匠人和用工方放到同一个场子里见面聊，比在聊天框里猜任务单快得多。"
           />
-        </div>
-      </div>
 
-      <div className="wrap py-8">
-        {/* 筛选：左胶囊三档，右侧场次计数 */}
-        <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
-          <div className="no-scrollbar flex gap-2 overflow-x-auto">
+          {/* 分类胶囊：与匠人库一致的筛选组合 */}
+          <div className="no-scrollbar mt-6 flex gap-2 overflow-x-auto pb-1">
             {filters.map((f) => (
               <button
                 key={f.id}
@@ -62,8 +58,11 @@ export function Events() {
               </button>
             ))}
           </div>
-          <p className="text-[12.5px] text-ink-400">共 {list.length} 场活动</p>
         </div>
+      </div>
+
+      <div className="wrap py-8">
+        <p className="mb-5 text-[12.5px] text-ink-400">共 {list.length} 场活动</p>
 
         {list.length === 0 ? (
           <EmptyState

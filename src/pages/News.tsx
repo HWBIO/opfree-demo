@@ -154,37 +154,35 @@ export function News() {
             title="OPC资讯"
             desc="全国各地 OPC 扶持政策原文，加上转载的项目访谈与行业观察。政策看原文，不看二手解读。"
           />
-        </div>
-      </div>
 
-      <div className="wrap py-8">
-        {/* 一级筛选：只保留内容类型 */}
-        <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-b border-line pb-4">
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
+          {/* 一级筛选：只保留内容类型，胶囊样式与匠人库一致 */}
+          <div className="no-scrollbar mt-6 flex gap-2 overflow-x-auto pb-1">
             {kindFilters.map((f) => (
               <button
                 key={f.id}
                 onClick={() => setKind(f.id)}
                 aria-pressed={kind === f.id}
                 className={cn(
-                  'relative pb-0.5 text-[13.5px] font-semibold transition-colors md:text-[14.5px]',
-                  kind === f.id ? 'text-brand-700' : 'text-ink-400 hover:text-ink-700',
+                  'shrink-0 rounded-full border px-3.5 py-1.5 text-[12.5px] font-semibold transition-colors',
+                  kind === f.id
+                    ? 'border-brand-600 bg-brand-600 text-white'
+                    : 'border-line bg-white text-ink-500 hover:border-brand-200',
                 )}
               >
                 {f.label}
-                <span className="ml-1.5 font-mono text-[11px] font-bold tabular-nums opacity-55">
+                <span className="ml-1 font-mono text-[11px] font-bold tabular-nums opacity-55">
                   {countOf(f.id)}
                 </span>
-                {kind === f.id && (
-                  <span className="absolute -bottom-[18px] left-0 h-[2px] w-full rounded-full bg-brand-600" />
-                )}
               </button>
             ))}
           </div>
-          <p className="text-[12.5px] text-ink-400">
-            共 {list.length} 条{policyCount > 0 && <> · 政策原文 {policyCount} 份</>}
-          </p>
         </div>
+      </div>
+
+      <div className="wrap py-8">
+        <p className="mb-5 text-[12.5px] text-ink-400">
+          共 {list.length} 条{policyCount > 0 && <> · 政策原文 {policyCount} 份</>}
+        </p>
 
         {list.length === 0 ? (
           <EmptyState
