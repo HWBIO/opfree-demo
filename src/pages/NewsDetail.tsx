@@ -1,8 +1,9 @@
 import { Link, useParams } from 'react-router-dom'
-import { ArrowLeft, ArrowUpRight, Building2, CalendarDays, FileText, Newspaper, Quote, ShieldCheck } from 'lucide-react'
+import { ArrowLeft, ArrowUpRight, Building2, CalendarDays, FileText, Images, Newspaper, Quote, ShieldCheck } from 'lucide-react'
 import { NEWS_KIND_LABEL, news, newsById, newsDateLabel, type NewsItem } from '../lib/news'
 import { ButtonLink } from '../components/ui/Button'
 import { EmptyState } from '../components/ui/primitives'
+import { MediaShowcase } from '../components/shared/MediaShowcase'
 
 const kindChip: Record<NewsItem['kind'], string> = {
   policy: 'border-brand-200 bg-brand-50 text-brand-700',
@@ -31,7 +32,12 @@ export function NewsDetail() {
     )
   }
 
-  const related = news.filter((n) => n.region === item.region && n.id !== item.id).slice(0, 3)
+  // 政策原文看同地区，访谈 / 观察看同类型（取消地区筛选后不再按地区强绑）
+  const related =
+    item.kind === 'policy'
+      ? news.filter((n) => n.region === item.region && n.id !== item.id).slice(0, 3)
+      : news.filter((n) => n.kind === item.kind && n.id !== item.id).slice(0, 3)
+  const relatedTitle = item.kind === 'policy' ? `${item.region} · 同类条目` : '同类阅读'
 
   return (
     <div className="bg-canvas/30">
@@ -44,9 +50,11 @@ export function NewsDetail() {
                 {item.kind === 'policy' ? <FileText size={11} /> : <Quote size={11} />}
                 {NEWS_KIND_LABEL[item.kind]}
               </span>
-              <span className="rounded-full border border-line px-2.5 py-[3px] text-[11px] font-semibold text-ink-500">
-                {item.region} · {item.city}
-              </span>
+              {item.kind === 'policy' && (
+                <span className="rounded-full border border-line px-2.5 py-[3px] text-[11px] font-semibold text-ink-500">
+                  {item.region} · {item.city}
+                </span>
+              )}
               {item.doc && (
                 <span className="text-[11.5px] text-ink-300">{item.doc}</span>
               )}
@@ -86,11 +94,25 @@ export function NewsDetail() {
       <div className="wrap py-8 md:py-12">
         <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_300px]">
           <article className="min-w-0">
-            {/* 导语 */}
-            <div className="rounded-[12px] border border-brand-100 bg-brand-50/60 p-5">
-              <span className="eyebrow">摘要</span>
-              <p className="mt-2.5 text-[13.5px] leading-[1.9] text-ink-600">{item.intro}</p>
-            </div>
+            {/* 摘要：带多媒体（图片橱窗 / 视频）的走独立卡片，和普通资讯的纯文字摘要区分开 */}
+            {item.media ? (
+              <div className="rounded-[14px] border border-brand-100 bg-white p-5 shadow-[0_18px_50px_-38px_rgba(2,42,103,0.5)]">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="eyebrow">摘要</span>
+                  <span className="inline-flex items-center gap-1 rounded-full bg-flame-50 px-2 py-[3px] text-[10.5px] font-bold text-flame-700">
+                    <Images size={11} />
+                    {item.media.type === 'images' ? '图文橱窗' : '视频'}
+                  </span>
+                </div>
+                <p className="mt-2.5 text-[13.5px] leading-[1.9] text-ink-600">{item.intro}</p>
+                <MediaShowcase media={item.media} />
+              </div>
+            ) : (
+              <div className="rounded-[12px] border border-brand-100 bg-brand-50/60 p-5">
+                <span className="eyebrow">摘要</span>
+                <p className="mt-2.5 text-[13.5px] leading-[1.9] text-ink-600">{item.intro}</p>
+              </div>
+            )}
 
             {/* 正文分节 */}
             {item.sections.map((section, si) => (
@@ -160,11 +182,13 @@ export function NewsDetail() {
           <aside className="lg:sticky lg:top-[80px] lg:self-start">
             <div className="rounded-[14px] border border-line bg-white p-5">
               <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-ink-300">
-                {item.region} · 同类条目
+                {relatedTitle}
               </p>
               <div className="mt-3 space-y-3">
                 {related.length === 0 && (
-                  <p className="text-[12.5px] text-ink-400">这个地区暂时只有这一条。</p>
+                  <p className="text-[12.5px] text-ink-400">
+                    {item.kind === 'policy' ? '这个地区暂时只有这一条。' : '暂时没有更多同类内容。'}
+                  </p>
                 )}
                 {related.map((r) => (
                   <Link key={r.id} to={`/news/${r.id}`} className="group block">
@@ -172,7 +196,8 @@ export function NewsDetail() {
                       {r.title}
                     </p>
                     <p className="mt-1 text-[11.5px] text-ink-300">
-                      {r.city} · {newsDateLabel(r.date)}
+                      {r.kind === 'policy' && <>{r.city} · </>}
+                      {newsDateLabel(r.date)}
                     </p>
                   </Link>
                 ))}

@@ -1,3 +1,4 @@
+import { asset } from './asset'
 import { policies } from './news-policies'
 
 /** OPC资讯：政策原文 + 转载访谈 + 行业观察 */
@@ -6,6 +7,8 @@ export type NewsKind = 'policy' | 'interview' | 'industry'
 /** 四大区，与筛选器一一对应 */
 export const NEWS_REGIONS = ['大湾区', '长三角', '京津冀', '中西南'] as const
 export type NewsRegion = (typeof NEWS_REGIONS)[number]
+/** 资讯归属地区：四大区 + 海外（出海项目没有国内城市） */
+export type NewsArea = NewsRegion | '海外'
 
 /**
  * 每个区域下的城市。列表页的城市筛选完全由这份数据驱动 ——
@@ -35,7 +38,7 @@ const PROVINCE_OF_CITY: Record<string, string> = {
 
 export const NEWS_KIND_LABEL: Record<NewsKind, string> = {
   policy: '政策原文',
-  interview: '创业者访谈',
+  interview: '项目访谈',
   industry: '行业观察',
 }
 
@@ -51,10 +54,25 @@ export interface NewsSection {
   articles: NewsArticle[]
 }
 
+/** 摘要里「橱窗」里的一张图 */
+export interface NewsGalleryItem {
+  src: string
+  caption?: string
+}
+
+/**
+ * 摘要区的多媒体容器，用来和普通资讯（纯文字摘要）区分：
+ * - images：横向滑轨橱窗（多图）
+ * - video：视频播放容器（有片源时直接给 src / poster，当前数据未用，先预留）
+ */
+export type NewsMedia =
+  | { type: 'images'; label?: string; items: NewsGalleryItem[] }
+  | { type: 'video'; label?: string; src: string; poster?: string; caption?: string }
+
 export interface NewsItem {
   id: string
   kind: NewsKind
-  region: NewsRegion
+  region: NewsArea
   /** 北京 / 北京 · 朝阳 / 深圳 / 广东 … */
   city: string
   title: string
@@ -70,6 +88,12 @@ export interface NewsItem {
   sourceUrl?: string
   sourceName?: string
   tags: string[]
+  /** 列表缩略图（public 下路径，已拼 base）；没有就由 NewsCover 生成渐变占位封面 */
+  cover?: string
+  /** 摘要区的图片橱窗 / 视频容器；普通资讯不填 */
+  media?: NewsMedia
+  /** 置顶：列表首条大图展示 */
+  featured?: boolean
 }
 
 /** 「北京 · 朝阳」→「北京」，用于城市筛选归并 */
@@ -84,10 +108,124 @@ export function matchesCity(item: NewsItem, city: string): boolean {
 }
 
 /**
- * 转载内容：创业者访谈与行业观察。
+ * 转载内容：项目访谈与行业观察。
  * 均为对公开报道的摘编，标题、事实、数字取自原文，原文链接见 sourceUrl。
  */
 const posts: NewsItem[] = [
+  /* 2026-12-15 置顶：36 氪「未来人类实验室」访谈报道（AI 摘要）。配图取自原文，已落到 public/news/wanaka/ */
+  {
+    id: 'talk-zhang-yang-wanaka',
+    kind: 'interview',
+    region: '海外',
+    city: '北美',
+    featured: true,
+    title: '字节系创业者，想用AI做个游戏界的「抖音」',
+    issuer: '转载 · 36氪 · 未来人类实验室',
+    date: '2026-12-15',
+    cover: asset('/news/wanaka/cover.jpg'),
+    intro:
+      '90 后连续创业者张阳做过北美社交 App LiveIn 与 AI 教育产品 Answer.AI。2025 年 5 月他启动 Wanaka Games：一套 AI 原生游戏引擎加 UGC 社交平台，目标是让「只要会打字」的普通人都能做游戏、发给朋友玩。项目已获数百万美元投资、估值 5000 万美元，引擎尚未开放，前端社交 App 已上线苹果内测。',
+    media: {
+      type: 'images',
+      label: '项目橱窗 · 6 图',
+      items: [
+        {
+          src: asset('/news/wanaka/01-promo.jpg'),
+          caption: 'Wanaka 宣传片画面：复古电视里加载着一只像素小猫',
+        },
+        {
+          src: asset('/news/wanaka/02-team.jpg'),
+          caption: '张阳（中）和投资人 Patrick 合影',
+        },
+        {
+          src: asset('/news/wanaka/03-studio.jpg'),
+          caption: 'Wanaka Studio：左侧 3D 场景编辑器，右侧对话框直接下指令',
+        },
+        {
+          src: asset('/news/wanaka/04-home.jpg'),
+          caption: '用户可以布置自己的「小家」',
+        },
+        {
+          src: asset('/news/wanaka/05-jump.jpg'),
+          caption: '平台上的「万物皆可跳一跳」小游戏',
+        },
+        {
+          src: asset('/news/wanaka/06-roblox.jpg'),
+          caption: 'Roblox 爆款《Grow a Garden》：一个 16 岁少年做的偷菜游戏',
+        },
+      ],
+    },
+    sections: [
+      {
+        title: '为什么是游戏',
+        articles: [
+          {
+            title: '视频、图片都被平台化了，游戏是最后一个',
+            content:
+              '张阳判断，游戏是唯一一个还没有被完全平台化的内容形态，卡点一直在创作工具上：从必须手写代码的汇编时代，到 Unity、Unreal 这类引擎，再到小朋友拖拽就能搭场景的 Roblox，门槛每降一次，创作者就多一批。但 Roblox 想加游戏逻辑仍要写代码，很多青少年就卡在这里。',
+            highlight: 'Roblox 日活已达 1.44 亿；一个 16 岁少年做的《Grow a Garden》，上线当月总游玩次数超过 3 亿。',
+          },
+          {
+            title: '玩法会被玩腻，内容不会',
+            content:
+              '他此前的教训都在这里：北美社交 App LiveIn 靠「桌面对送照片」冲到下载榜前三、超过 TikTok，三四个月后用户就离开了；另一款 Websim 在 2024 年 DAU 到过几百万，2025 年回落到约 10 万。结论是光有创新玩法留不住人，得靠源源不断的 UGC 内容。',
+            highlight: '「游戏是少数能和 TikTok 抢时间的产品，而且它不只是玩，还承担了大量社交功能。」',
+          },
+        ],
+      },
+      {
+        title: '和 Roblox 的区别',
+        articles: [
+          {
+            title: '门槛低到「只要能打字」',
+            content:
+              '进 Wanaka 第一步是生成 3D 形象：随手拍个咖啡杯，就能在像素、钩织、芝麻街等 20 种风格里挑；游戏大厅像《动森》小岛，可以布置家园，再选跑酷、合成、模拟经营等类型开玩。',
+          },
+          {
+            title: '不只是一只对话框，还有一块画布',
+            content:
+              '创作在 Wanaka Studio 网页端完成：左侧是 3D 场景编辑器，地图可自由拖拽、修改；右侧对话框直接说需求。张阳拿剪映作对比——「抖音拍摄器」做不了复杂编辑，「场景搭建很难靠语言描述，把一栋楼从 A 点挪到 B 点，用语言说很麻烦」。',
+            highlight: '「我觉得场景部分人能参与的至少得有 30%–40%，才会好玩。」',
+          },
+          {
+            title: '从 0 写一套 AI 原生引擎',
+            content:
+              '适配 AI 意味着操作要少（核心操作几十个）、界面要简单、代码框架要更轻——传统引擎基于 C++ 太复杂。张阳也承认引擎工程重、商业模式差是行业共识：「同样要花时间，不如去 bet 一个能走得更远的东西。」',
+          },
+        ],
+      },
+      {
+        title: '引擎不赚钱，商业怎么做',
+        articles: [
+          {
+            title: '不做工具，做双边平台',
+            content:
+              'Wanaka 想做创作、消费、熟人社交的闭环：先给一批高质量模板（跑酷、跳一跳、合成、肉鸽、赛车），用户换个角色、换套资产就能 Remix 出自己的版本，再发给朋友玩。张阳认为「你创作的东西一定是你的朋友才愿意玩」——比如做个清华校园场景的跑酷，学校里的人就想试。',
+          },
+          {
+            title: '砍掉《动森》式经济系统，学会 say no',
+            content:
+              '团队一度想做每日任务、经营小岛那套重度游戏化，2025 年 12 月决定砍掉、聚焦把东西做出来。他引了乔布斯那句话：对那些你觉得非常好的东西说 no，才叫专注。',
+            highlight: '「所有游戏抢的都是短视频的时间。」张阳想把用户每天 3 小时抖音、10 分钟游戏，变成 1 小时游戏、2 小时抖音。',
+          },
+        ],
+      },
+      {
+        title: '三个判断',
+        articles: [
+          {
+            title: '时间、创作与新社交网络',
+            content:
+              '一、人的时间会越来越多，需要更多可以玩的东西；二、更多人会出于爱好去创作更复杂的内容；三、会出现新的社交网络，而未来的社交网络里一定会混入大量 AI。',
+          },
+        ],
+      },
+    ],
+    footer: ['本文为 36 氪「未来人类实验室」对张阳的访谈报道摘编，观点归原作者与受访者所有，完整内容见上方原文链接。'],
+    sourceUrl: 'https://36kr.com/p/4113224328201993',
+    sourceName: '36氪 · 未来人类实验室',
+    tags: ['项目访谈', 'AI 游戏引擎', 'UGC', 'Wanaka Games'],
+  },
   {
     id: 'talk-hz-peng-qingyun',
     kind: 'interview',

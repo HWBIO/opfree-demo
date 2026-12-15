@@ -277,7 +277,7 @@ export interface PayoutRow {
 
 /* ══════════ OPC 资讯 ══════════ */
 
-/** 内容类型：政策原文/解读、创业者访谈转载、行业观察 */
+/** 内容类型：政策原文/解读、项目访谈转载、行业观察 */
 export type NewsKind = 'policy' | 'interview' | 'industry'
 
 /** 区域分组（城市列表见 lib/news.ts 的 REGIONS，可按需增删城市） */

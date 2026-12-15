@@ -2,23 +2,21 @@ import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowRight, FileText, Newspaper, Quote } from 'lucide-react'
 import {
-  NEWS_CITY_GROUPS,
   NEWS_KIND_LABEL,
-  NEWS_REGIONS,
-  matchesCity,
   news,
   newsDateLabel,
   sortByDate,
+  type NewsItem,
   type NewsKind,
-  type NewsRegion,
 } from '../lib/news'
 import { ChannelTitle, EmptyState } from '../components/ui/primitives'
+import { NewsCover } from '../components/shared/NewsCover'
 import { cn } from '../lib/utils'
 
 const kindFilters: Array<{ id: 'all' | NewsKind; label: string }> = [
   { id: 'all', label: '全部' },
   { id: 'policy', label: '政策原文' },
-  { id: 'interview', label: '创业者访谈' },
+  { id: 'interview', label: '项目访谈' },
   { id: 'industry', label: '行业观察' },
 ]
 
@@ -34,22 +32,118 @@ const kindIcon: Record<NewsKind, typeof FileText> = {
   industry: Newspaper,
 }
 
+/** 置顶大卡：封面图 + 类型标签 + 标题 + 导语 + 来源 */
+function FeaturedNews({ item }: { item: NewsItem }) {
+  const Icon = kindIcon[item.kind]
+  return (
+    <Link
+      to={`/news/${item.id}`}
+      className="group grid overflow-hidden rounded-[18px] border border-line bg-white shadow-[0_24px_60px_-40px_rgba(2,42,103,0.45)] transition-shadow hover:shadow-[0_30px_70px_-38px_rgba(2,42,103,0.55)] md:grid-cols-[minmax(0,1.08fr)_minmax(0,1fr)]"
+    >
+      <div className="relative aspect-[16/9] overflow-hidden md:aspect-auto md:h-full md:min-h-[300px]">
+        {/* 封面原图 2.13:1，裁成 16:9/16:10 时偏右取景，别把右侧的 Future Lab 字标切掉 */}
+        <NewsCover item={item} eager imgStyle={{ objectPosition: '84% 50%' }} />
+        <span className="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-ink-900/72 px-2.5 py-1 text-[10.5px] font-bold tracking-[0.04em] text-white backdrop-blur">
+          置顶 · {NEWS_KIND_LABEL[item.kind]}
+        </span>
+      </div>
+
+      <div className="flex flex-col justify-center gap-3 p-5 sm:p-7 lg:p-9">
+        <div className="flex flex-wrap items-center gap-2">
+          <span
+            className={cn(
+              'inline-flex items-center gap-1 rounded-full border px-2.5 py-[3px] text-[11px] font-bold',
+              kindChip[item.kind],
+            )}
+          >
+            <Icon size={11} />
+            {NEWS_KIND_LABEL[item.kind]}
+          </span>
+          <span className="text-[11.5px] font-semibold text-ink-300">{newsDateLabel(item.date)}</span>
+        </div>
+
+        <h2 className="text-[21px] font-black leading-[1.26] tracking-[-0.025em] text-ink-900 transition-colors group-hover:text-brand-700 sm:text-[25px] lg:text-[28px]">
+          {item.title}
+        </h2>
+
+        <p className="line-clamp-3 text-[13px] leading-[1.8] text-ink-500">{item.intro}</p>
+
+        <div className="mt-1 flex flex-wrap items-center justify-between gap-2 border-t border-line-soft pt-3.5">
+          <span className="truncate text-[11.5px] text-ink-400">{item.issuer}</span>
+          <span className="inline-flex shrink-0 items-center gap-1 text-[12px] font-bold text-brand-700">
+            阅读全文
+            <ArrowRight size={13} className="transition-transform group-hover:translate-x-0.5" />
+          </span>
+        </div>
+      </div>
+    </Link>
+  )
+}
+
+/** 信息流行：左缩略图 + 右（类型标签 / 标题 / 导语 / 来源）。城市标签只有政策原文才显示 */
+function NewsRow({ item }: { item: NewsItem }) {
+  const Icon = kindIcon[item.kind]
+  return (
+    <Link
+      to={`/news/${item.id}`}
+      className="group flex gap-3.5 p-4 transition-colors hover:bg-canvas/60 sm:gap-5 sm:p-5"
+    >
+      <NewsCover
+        item={item}
+        className="aspect-[16/10] w-[112px] shrink-0 rounded-[10px] sm:w-[188px] sm:rounded-[12px]"
+      />
+
+      <div className="min-w-0 flex-1">
+        <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+          <span
+            className={cn(
+              'inline-flex items-center gap-1 rounded-full border px-2 py-[2px] text-[10.5px] font-bold sm:text-[11px]',
+              kindChip[item.kind],
+            )}
+          >
+            <Icon size={11} />
+            {NEWS_KIND_LABEL[item.kind]}
+          </span>
+          {item.kind === 'policy' && (
+            <span className="rounded-full border border-line px-2 py-[2px] text-[10.5px] font-semibold text-ink-400">
+              {item.city}
+            </span>
+          )}
+          {item.doc && <span className="text-[11px] text-ink-300">{item.doc}</span>}
+          <span className="ml-auto shrink-0 font-mono text-[11px] font-semibold text-ink-300">
+            {newsDateLabel(item.date)}
+          </span>
+        </div>
+
+        <h2 className="mt-1.5 line-clamp-2 text-[15px] font-bold leading-[1.36] tracking-[-0.01em] text-ink-900 transition-colors group-hover:text-brand-700 sm:mt-2 sm:text-[17.5px]">
+          {item.title}
+        </h2>
+
+        <p className="mt-1 line-clamp-2 text-[12px] leading-[1.7] text-ink-400 sm:mt-1.5 sm:text-[12.5px]">
+          {item.intro}
+        </p>
+
+        <p className="mt-1.5 truncate text-[11px] text-ink-300 sm:mt-2 sm:text-[11.5px]">{item.issuer}</p>
+      </div>
+    </Link>
+  )
+}
+
 export function News() {
-  const [region, setRegion] = useState<'all' | NewsRegion>('all')
-  const [city, setCity] = useState<string>('all')
   const [kind, setKind] = useState<'all' | NewsKind>('all')
 
-  const list = useMemo(() => {
-    const filtered = news.filter(
-      (n) =>
-        (region === 'all' || n.region === region) &&
-        (city === 'all' || matchesCity(n, city)) &&
-        (kind === 'all' || n.kind === kind),
-    )
-    return sortByDate(filtered)
-  }, [region, city, kind])
+  const list = useMemo(
+    () => sortByDate(news.filter((n) => kind === 'all' || n.kind === kind)),
+    [kind],
+  )
 
+  // 置顶条目（项目访谈用大图卡），其余走信息流行
+  const featured = list.find((n) => n.featured)
+  const rows = featured ? list.filter((n) => n.id !== featured.id) : list
   const policyCount = list.filter((n) => n.kind === 'policy').length
+
+  const countOf = (id: 'all' | NewsKind) =>
+    id === 'all' ? news.length : news.filter((n) => n.kind === id).length
 
   return (
     <div className="bg-canvas/30">
@@ -58,33 +152,31 @@ export function News() {
           <ChannelTitle
             eyebrow="OPC intelligence"
             title="OPC资讯"
-            desc="全国各地 OPC 扶持政策原文，加上转载的创业者访谈与行业观察。政策看原文，不看二手解读。"
+            desc="全国各地 OPC 扶持政策原文，加上转载的项目访谈与行业观察。政策看原文，不看二手解读。"
           />
         </div>
       </div>
 
       <div className="wrap py-8">
-        {/* 地点筛选：四大区 */}
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="no-scrollbar flex gap-2 overflow-x-auto">
-            {(['all', ...NEWS_REGIONS] as const).map((r) => (
+        {/* 一级筛选：只保留内容类型 */}
+        <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-b border-line pb-4">
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
+            {kindFilters.map((f) => (
               <button
-                key={r}
-                onClick={() => {
-                  setRegion(r)
-                  setCity('all')
-                }}
-                aria-pressed={region === r}
+                key={f.id}
+                onClick={() => setKind(f.id)}
+                aria-pressed={kind === f.id}
                 className={cn(
-                  'shrink-0 rounded-full border px-3.5 py-1.5 text-[12.5px] font-semibold transition-colors',
-                  region === r
-                    ? 'border-brand-600 bg-brand-600 text-white'
-                    : 'border-line bg-white text-ink-500 hover:border-brand-200',
+                  'relative pb-0.5 text-[13.5px] font-semibold transition-colors md:text-[14.5px]',
+                  kind === f.id ? 'text-brand-700' : 'text-ink-400 hover:text-ink-700',
                 )}
               >
-                {r === 'all' ? '全部地区' : r}
-                {r !== 'all' && (
-                  <span className="ml-1.5 opacity-60">{news.filter((n) => n.region === r).length}</span>
+                {f.label}
+                <span className="ml-1.5 font-mono text-[11px] font-bold tabular-nums opacity-55">
+                  {countOf(f.id)}
+                </span>
+                {kind === f.id && (
+                  <span className="absolute -bottom-[18px] left-0 h-[2px] w-full rounded-full bg-brand-600" />
                 )}
               </button>
             ))}
@@ -94,124 +186,25 @@ export function News() {
           </p>
         </div>
 
-        {/* 城市筛选：跟着所选地区走，城市清单在 lib/news.ts 的 NEWS_CITY_GROUPS 里增删 */}
-        {region !== 'all' && (
-          <div className="mt-3 flex flex-wrap items-center gap-1.5">
-            <span className="mr-1 text-[11.5px] font-semibold uppercase tracking-[0.12em] text-ink-300">
-              城市
-            </span>
-            <button
-              onClick={() => setCity('all')}
-              aria-pressed={city === 'all'}
-              className={cn(
-                'rounded-full px-2.5 py-1 text-[12px] font-semibold transition-colors',
-                city === 'all' ? 'bg-ink-900 text-white' : 'text-ink-500 hover:bg-line-soft',
-              )}
-            >
-              全部
-            </button>
-            {NEWS_CITY_GROUPS[region].map((c) => {
-              const count = news.filter((n) => n.region === region && matchesCity(n, c)).length
-              return (
-                <button
-                  key={c}
-                  onClick={() => setCity(c)}
-                  aria-pressed={city === c}
-                  className={cn(
-                    'rounded-full px-2.5 py-1 text-[12px] font-semibold transition-colors',
-                    city === c
-                      ? 'bg-ink-900 text-white'
-                      : count === 0
-                        ? 'text-ink-300 hover:bg-line-soft'
-                        : 'text-ink-500 hover:bg-line-soft',
-                  )}
-                >
-                  {c}
-                  {count > 0 && <span className="ml-1 opacity-50">{count}</span>}
-                </button>
-              )
-            })}
-            <span className="ml-1 text-[11px] text-ink-300">省级政策会同时出现在下辖城市下</span>
-          </div>
-        )}
-
-        {/* 内容类型 */}
-        <div className="mt-3 flex flex-wrap items-center gap-4 border-b border-line pb-4">
-          {kindFilters.map((f) => (
-            <button
-              key={f.id}
-              onClick={() => setKind(f.id)}
-              aria-pressed={kind === f.id}
-              className={cn(
-                'relative text-[13px] font-semibold transition-colors',
-                kind === f.id ? 'text-brand-700' : 'text-ink-400 hover:text-ink-700',
-              )}
-            >
-              {f.label}
-              {kind === f.id && (
-                <span className="absolute -bottom-[17px] left-0 h-[2px] w-full rounded-full bg-brand-600" />
-              )}
-            </button>
-          ))}
-        </div>
-
         {list.length === 0 ? (
           <EmptyState
             icon={<Newspaper size={20} />}
-            title="这个地区还没有收录"
-            desc="换个地区或内容类型看看，我们每周补一次各地新发的政策。"
+            title="这个类型下还没有内容"
+            desc="换个内容类型看看，政策原文每周补一次，访谈与观察不定期更新。"
           />
         ) : (
-          <div className="mt-6 overflow-hidden rounded-[16px] border border-line bg-white">
-            {list.map((n, i) => {
-              const Icon = kindIcon[n.kind]
-              return (
-                <Link
-                  key={n.id}
-                  to={`/news/${n.id}`}
-                  className={cn(
-                    'group grid gap-3 p-5 transition-colors hover:bg-canvas/50 sm:grid-cols-[130px_minmax(0,1fr)_18px] sm:items-start sm:gap-6 sm:p-6',
-                    i > 0 && 'border-t border-line-soft',
-                  )}
-                >
-                  <div className="flex items-center gap-2 sm:flex-col sm:items-start sm:gap-1.5">
-                    <span className="font-mono text-[12px] font-bold tracking-tight text-ink-700">
-                      {newsDateLabel(n.date)}
-                    </span>
-                    <span className="flex items-center gap-1 rounded-full border border-line px-2 py-[2px] text-[11px] font-semibold text-ink-400">
-                      {n.city}
-                    </span>
-                  </div>
+          <div className="mt-6 space-y-4">
+            {featured && <FeaturedNews item={featured} />}
 
-                  <div className="min-w-0">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <span
-                        className={cn(
-                          'inline-flex items-center gap-1 rounded-full border px-2 py-[2px] text-[11px] font-bold',
-                          kindChip[n.kind],
-                        )}
-                      >
-                        <Icon size={11} />
-                        {NEWS_KIND_LABEL[n.kind]}
-                      </span>
-                      {n.doc && <span className="text-[11px] text-ink-300">{n.doc}</span>}
-                    </div>
-                    <h2 className="mt-2 text-[16px] font-bold leading-snug tracking-[-0.01em] text-ink-900 group-hover:text-brand-700 md:text-[17.5px]">
-                      {n.title}
-                    </h2>
-                    <p className="mt-1.5 line-clamp-2 text-[12.5px] leading-relaxed text-ink-400">
-                      {n.intro}
-                    </p>
-                    <p className="mt-2 text-[11.5px] text-ink-300">{n.issuer}</p>
+            {rows.length > 0 && (
+              <div className="overflow-hidden rounded-[16px] border border-line bg-white">
+                {rows.map((n, i) => (
+                  <div key={n.id} className={cn(i > 0 && 'border-t border-line-soft')}>
+                    <NewsRow item={n} />
                   </div>
-
-                  <ArrowRight
-                    size={15}
-                    className="hidden text-ink-200 transition-all group-hover:translate-x-0.5 group-hover:text-brand-600 sm:mt-6 sm:block"
-                  />
-                </Link>
-              )
-            })}
+                ))}
+              </div>
+            )}
           </div>
         )}
 
