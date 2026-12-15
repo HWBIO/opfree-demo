@@ -301,7 +301,7 @@ export function ChannelTitle({
 
 /**
  * 频道页头：标题在左、搜索框在右，两者同一行且垂直中线对齐。
- * 服务市场 / 工作大厅 / 匠人库共用同一套位置与尺寸 —— 移动端只吃一行高度。
+ * 服务市场 / 工作大厅 / 专家会员共用同一套位置与尺寸 —— 移动端只吃一行高度。
  */
 export function ChannelHead({
   eyebrow,

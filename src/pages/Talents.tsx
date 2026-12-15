@@ -66,7 +66,7 @@ export function Talents() {
         <div className="wrap py-6 md:py-10">
           <ChannelHead
             eyebrow="Verified talents"
-            title="匠人库"
+            title="专家会员"
             desc="身份、收款账户与历史交付全部人工核验。评分只来自真实成交订单，不接受刷单，也不接受用「刷量」换来的等级。"
             search={
               <ChannelSearch

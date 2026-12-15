@@ -156,7 +156,7 @@ export default function App() {
           <Route
             path="/u/:username"
             element={
-              <RequireLogin backTo="/talents" channel="匠人库">
+              <RequireLogin backTo="/talents" channel="专家会员">
                 <FreelancerProfile />
               </RequireLogin>
             }

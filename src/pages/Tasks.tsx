@@ -119,7 +119,7 @@ export function Tasks() {
     <div className="bg-canvas/30">
       <div className="border-b border-line bg-white">
         <div className="wrap py-6 md:py-9">
-          {/* 与服务市场、匠人库共用 ChannelHead：标题在左、搜索框在右，同一行居中对齐 */}
+          {/* 与服务市场、专家会员共用 ChannelHead：标题在左、搜索框在右，同一行居中对齐 */}
           <ChannelHead
             eyebrow="all jobs"
             title="工作大厅"

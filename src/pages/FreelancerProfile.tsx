@@ -37,7 +37,7 @@ export function FreelancerProfile() {
       <div className="wrap py-24 text-center">
         <p className="text-[15px] font-bold text-ink-900">匠人不存在</p>
         <Link to="/talents" className="mt-4 inline-block text-[13px] font-semibold text-brand-600">
-          返回匠人库
+          返回专家会员
         </Link>
       </div>
     )

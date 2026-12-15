@@ -155,7 +155,7 @@ export function News() {
             desc="全国各地 OPC 扶持政策原文，加上转载的项目访谈与行业观察。政策看原文，不看二手解读。"
           />
 
-          {/* 一级筛选：只保留内容类型，胶囊样式与匠人库一致 */}
+          {/* 一级筛选：只保留内容类型，胶囊样式与专家会员一致 */}
           <div className="no-scrollbar mt-6 flex gap-2 overflow-x-auto pb-1">
             {kindFilters.map((f) => (
               <button

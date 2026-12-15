@@ -177,7 +177,7 @@ export function Home() {
             desc="身份、收款账户与历史交付全部核验。评分只来自真实成交订单，不接受刷单。"
             action={
               <ButtonLink to="/talents" variant="secondary" size="sm">
-                匠人库 <ArrowRight size={14} />
+                专家会员 <ArrowRight size={14} />
               </ButtonLink>
             }
           />

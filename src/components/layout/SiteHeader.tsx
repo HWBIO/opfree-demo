@@ -27,7 +27,7 @@ import { Logo } from '../shared/Logo'
 const nav = [
   { to: '/services', label: '服务市场' },
   { to: '/tasks', label: '工作大厅' },
-  { to: '/talents', label: '匠人库' },
+  { to: '/talents', label: '专家会员' },
   { to: '/events', label: '参加活动' },
   { to: '/news', label: 'OPC资讯' },
   { to: '/about', label: '关于我们' },
@@ -324,7 +324,7 @@ export function SiteFooter() {
       links: [
         { label: '服务市场', to: '/services' },
         { label: '工作大厅', to: '/tasks' },
-        { label: '匠人库', to: '/talents' },
+        { label: '专家会员', to: '/talents' },
         { label: '参加活动', to: '/events' },
         { label: 'OPC资讯', to: '/news' },
         { label: '关于我们', to: '/about' },
