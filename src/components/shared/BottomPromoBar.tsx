@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
+import { asset } from '../../lib/asset'
 
 /* 底部常驻双入口条：1:1 复刻猪八戒首页 .home-ylc-fold（折叠态）
    ── 原站可测得的真实数值 ──
@@ -19,6 +20,16 @@ const skew =
    避免一次误点 ✕ 之后永久看不到这条双入口（原 localStorage 实现会一直隐藏）。
    键名带 v2，让旧的 opfree.promoBar.closed=1 不再生效。 */
 const KEY = 'opfree.promoBar.v2.closed'
+
+const IMG = {
+  titleEmployer: asset('/promo/title-employer.png'),
+  titleSeller: asset('/promo/title-seller.png'),
+  arrowEmployer: asset('/promo/arrow-employer.png'),
+  arrowSeller: asset('/promo/arrow-seller.png'),
+  close: asset('/promo/close.png'),
+  employer: asset('/promo/employer.png'),
+  seller: asset('/promo/seller.png'),
+}
 
 export function BottomPromoBar() {
   const [closed, setClosed] = useState(() => {
@@ -50,11 +61,11 @@ export function BottomPromoBar() {
           className="flex h-10 grow items-center gap-2 pl-4 pr-10"
         >
           <img
-            src="/promo/title-employer.png"
+            src={IMG.titleEmployer}
             alt="我想找人完成任务单"
             className="h-5 w-auto max-w-[calc(100%-28px)] object-contain object-left"
           />
-          <img src="/promo/arrow-employer.png" alt="" className="h-4 w-4 shrink-0" />
+          <img src={IMG.arrowEmployer} alt="" className="h-4 w-4 shrink-0" />
         </Link>
         <Link
           to="/register"
@@ -62,14 +73,14 @@ export function BottomPromoBar() {
           className="flex h-10 grow items-center gap-2 border-t border-white/15 pl-4 pr-10"
         >
           <img
-            src="/promo/title-seller.png"
+            src={IMG.titleSeller}
             alt="我想在平台赚钱"
             className="h-5 w-auto max-w-[calc(100%-28px)] object-contain object-left"
           />
-          <img src="/promo/arrow-seller.png" alt="" className="h-4 w-4 shrink-0" />
+          <img src={IMG.arrowSeller} alt="" className="h-4 w-4 shrink-0" />
         </Link>
         <img
-          src="/promo/close.png"
+          src={IMG.close}
           alt="关闭底部入口"
           onClick={close}
           className="absolute right-1 top-1 z-10 h-7 w-7 cursor-pointer opacity-80"
@@ -87,17 +98,17 @@ export function BottomPromoBar() {
             className="flex h-20 cursor-pointer items-start"
           >
             <img
-              src="/promo/employer.png"
+              src={IMG.employer}
               alt=""
               className="relative -top-4 h-[72px] w-auto shrink-0 min-[1200px]:-top-9 min-[1200px]:h-[116px]"
             />
             <img
-              src="/promo/title-employer.png"
+              src={IMG.titleEmployer}
               alt="我想找人完成任务单"
               className="relative top-4 h-8 w-auto min-w-0 max-w-[calc(100%-90px)] shrink object-contain object-left pl-0 pr-3 min-[1200px]:top-5 min-[1200px]:h-10 min-[1200px]:max-w-none min-[1200px]:pl-3 min-[1200px]:pr-5"
             />
             <img
-              src="/promo/arrow-employer.png"
+              src={IMG.arrowEmployer}
               alt=""
               className="relative top-[22px] h-5 w-5 shrink-0 min-[1200px]:top-[25px] min-[1200px]:h-7 min-[1200px]:w-7"
             />
@@ -118,17 +129,17 @@ export function BottomPromoBar() {
             className="flex h-20 cursor-pointer items-start"
           >
             <img
-              src="/promo/seller.png"
+              src={IMG.seller}
               alt=""
               className="relative -top-4 h-[72px] w-auto shrink-0 min-[1200px]:-top-9 min-[1200px]:h-[116px]"
             />
             <img
-              src="/promo/title-seller.png"
+              src={IMG.titleSeller}
               alt="我想在平台赚钱"
               className="relative top-4 h-8 w-auto min-w-0 max-w-[calc(100%-90px)] shrink object-contain object-left pl-0 pr-3 min-[1200px]:top-5 min-[1200px]:h-10 min-[1200px]:max-w-none min-[1200px]:pl-3 min-[1200px]:pr-5"
             />
             <img
-              src="/promo/arrow-seller.png"
+              src={IMG.arrowSeller}
               alt=""
               className="relative top-[22px] h-5 w-5 shrink-0 min-[1200px]:top-[25px] min-[1200px]:h-7 min-[1200px]:w-7"
             />
@@ -136,7 +147,7 @@ export function BottomPromoBar() {
         </div>
 
         <img
-          src="/promo/close.png"
+          src={IMG.close}
           alt="关闭底部入口"
           onClick={close}
           className="absolute right-0 top-0 z-10 h-[31px] w-[31px] cursor-pointer opacity-80 transition-opacity hover:opacity-100"

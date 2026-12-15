@@ -227,3 +227,19 @@ aboutVideo: [
 
 素材放 `public/banner/`：`banner-1.jpg`（冬季招聘，1100×414）、`banner-2.jpg`（最佳雇主，1100×909），都已压到 2 倍屏够用的宽度、JPEG 86–88 质量（155–180 KB）。换图只改文件名或替换同名文件即可。
 
+
+## 部署（GitHub Pages）
+
+仓库：https://github.com/HWBIO/opfree-demo ，线上地址：https://hwbio.github.io/opfree-demo/
+
+推送到 `main` 即自动部署，工作流在 `.github/workflows/deploy.yml`（`actions/upload-pages-artifact` + `actions/deploy-pages`）。仓库根目录就是应用根，`package.json` 在顶层。
+
+| 环节 | 做法 |
+| --- | --- |
+| 构建 base | 构建时注入 `VITE_BASE_PATH=/opfree-demo/`，`vite.config.ts` 里 `base: process.env.VITE_BASE_PATH \|\| '/'`（本地仍是 `/`） |
+| 路由 | `App.tsx` 的 `<BrowserRouter basename>` 取 `import.meta.env.BASE_URL`（去掉尾斜杠），站内 `<Link>` 自动带 `/opfree-demo/` 前缀 |
+| public 资源 | **不要手写 `src="/brand/..."`**，统一用 `lib/asset.ts` 的 `asset('/brand/x.png')`（拼 `import.meta.env.BASE_URL`）。已接入：`Logo.tsx`、`BottomPromoBar.tsx`、`banners.ts`；`index.html` 里的 favicon / og:image 由 Vite 自动改写，无需处理 |
+| SPA 深链 | 构建后 `cp dist/index.html dist/404.html`，刷新 `/opfree-demo/tasks/1` 这类路径由 404.html 接管再交给前端路由 |
+| 首次启用 | 仓库 Settings → Pages → Build and deployment → Source 选 **GitHub Actions**（只需点一次） |
+
+本地验证子路径：`VITE_BASE_PATH=/opfree-demo/ npm run build`，看 `dist/index.html` 里资源是否都带 `/opfree-demo/` 前缀；本地开发仍是 `npm run serve:dev`（http://127.0.0.1:5173/）。

@@ -13,6 +13,7 @@
  * 外链（`external: true`）会在新窗口打开。
  */
 import type { VideoSource } from '../components/shared/VideoEmbed'
+import { asset } from './asset'
 import { BRAND } from './mock'
 
 export interface HomeBanner {
@@ -59,7 +60,7 @@ const LIST: HomeBanner[] = [
     href: 'https://www.zhipin.com/kj/pc/?activityId=b50475eec7d71bc01XR50w~~&ka=banner-promotion-activity--banner-click--1-r2c2',
     external: true,
     theme: 'brand',
-    image: '/banner/banner-1.jpg',
+    image: asset('/banner/banner-1.jpg'),
     // 2.66:1 的宽幅雪景：直接裁切会把「冬日纳贤」标题切掉 → 图贴顶 + 文案带
     layout: 'band',
   },
@@ -72,7 +73,7 @@ const LIST: HomeBanner[] = [
     href: 'https://zlzpsxh.zhaopin.com/jobfair/company/18888?host=xmrc2026.zhaopin.com',
     external: true,
     theme: 'sky',
-    image: '/banner/banner-2.jpg',
+    image: asset('/banner/banner-2.jpg'),
     fit: 'contain',
   },
   {

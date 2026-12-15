@@ -73,9 +73,12 @@ function NotFound() {
   )
 }
 
+// 子路径部署（GitHub Pages /opfree-demo/）时，路由也要挂到同一个 basename 上
+const BASENAME = import.meta.env.BASE_URL.replace(/\/$/, '') || '/'
+
 export default function App() {
   return (
-    <BrowserRouter>
+    <BrowserRouter basename={BASENAME}>
       <ScrollToTop />
       <Routes>
         <Route element={<PublicLayout />}>

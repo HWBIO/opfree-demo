@@ -1,0 +1,60 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# GITHUB_TOKEN 最小权限：读代码 + 写 Pages + OIDC
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# 同一分支只跑一个部署；不取消正在进行的发布，避免半途换掉线上产物
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      # 仓库根目录即应用根（package.json 在顶层），所以无需 working-directory: ./web
+      - name: Build (base = /opfree-demo/)
+        run: npm run build
+        env:
+          VITE_BASE_PATH: /opfree-demo/
+
+      # GitHub Pages 无 SPA 回退：把 index.html 复制成 404.html，深链刷新由它接管
+      - name: SPA fallback (404.html)
+        run: cp dist/index.html dist/404.html
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
