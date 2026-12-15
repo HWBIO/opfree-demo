@@ -232,10 +232,38 @@ const posts: NewsItem[] = [
     region: '长三角',
     city: '杭州',
     title: '被 AI 淘汰后，他在杭州开了一家「一人公司」，月入数万',
-    issuer: '转载 · 杭州宣传网',
+    issuer: '转载 · 香港文汇报',
     date: '2026-09-01',
+    cover: asset('/news/peng-qingyun/01-forum.jpg'),
     intro:
       '35 岁的彭青云做过品牌设计，2023 年被 AI 浪潮挤出公司，投出几百份简历石沉大海。今年 1 月，他在上城区成立一人公司，做 AI 影视、AI 培训与智能体定制。',
+    media: {
+      type: 'images',
+      label: '报道橱窗 · 5 图',
+      items: [
+        {
+          src: asset('/news/peng-qingyun/01-forum.jpg'),
+          caption: '彭青云在杭州上城区 AIGC 视听产业创新生态大会上（香港文汇报发）',
+        },
+        {
+          src: asset('/news/peng-qingyun/02-expo.jpg'),
+          caption: 'AIGC 视听产业展区里，观众在巨幕前驻足观看（香港文汇报发）',
+        },
+        {
+          src: asset('/news/peng-qingyun/03-office.jpg'),
+          caption: 'AI 短剧公司的开放式办公区（香港文汇报发）',
+        },
+        {
+          src: asset('/news/peng-qingyun/04-paper-plane.jpg'),
+          caption:
+            '清明前夕刷屏的 AI 短片《纸飞机》：孩子攥着攒下的 15 块钱，想买一部「纸手机」烧给奶奶（香港文汇报浙江传真）',
+        },
+        {
+          src: asset('/news/peng-qingyun/05-paper.jpg'),
+          caption: '《香港文汇报》2026 年 6 月 3 日 A11 版见报版面（香港文汇报）',
+        },
+      ],
+    },
     sections: [
       {
         title: '三条业务线，一条现金牛',
@@ -274,9 +302,12 @@ const posts: NewsItem[] = [
         ],
       },
     ],
-    footer: ['本文为公开报道的摘编转载，版权归原作者与原发布机构所有。'],
-    sourceUrl: 'https://www.hzxcw.gov.cn/content_48729.html',
-    sourceName: '杭州宣传网',
+    footer: [
+      '本文为《香港文汇报》2026 年 6 月 3 日 A11 版报道的摘编转载（新浪财经转载），版权归原作者与原发布机构所有。',
+    ],
+    sourceUrl:
+      'https://finance.sina.cn/hkstock/gggd/2026-06-03/detail-iniacnus0914840.d.html',
+    sourceName: '香港文汇报 · 新浪财经',
     tags: ['访谈', 'AI 影视', '出海承制', '上城区'],
   },
   {
