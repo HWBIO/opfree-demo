@@ -1,11 +1,10 @@
 import { useMemo, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
-import { Check, ChevronDown, MapPin, Search, SlidersHorizontal, X } from 'lucide-react'
+import { Check, ChevronDown, Search, SlidersHorizontal, X } from 'lucide-react'
 import { useStore } from '../lib/store'
 import { categories } from '../lib/mock'
-import { cn, num, timeAgo } from '../lib/utils'
-import { ButtonLink } from '../components/ui/Button'
-import { Badge, Card, ChannelHead, ChannelSearch, EmptyState } from '../components/ui/primitives'
+import { cn, num } from '../lib/utils'
+import { Badge, ChannelHead, ChannelSearch, EmptyState } from '../components/ui/primitives'
 import { TaskRow } from '../components/shared/cards'
 import { CategoryIcon } from '../components/shared/visuals'
 
@@ -278,7 +277,7 @@ export function Tasks() {
         </div>
       </div>
 
-      <div className="wrap grid gap-7 py-8 xl:grid-cols-[1fr_300px]">
+      <div className="wrap py-8">
         <div className="min-w-0">
           <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
             <p className="text-[12.5px] text-ink-400">
@@ -319,56 +318,6 @@ export function Tasks() {
             </div>
           )}
         </div>
-
-        <aside className="hidden xl:block">
-          <div className="sticky top-[88px] space-y-3">
-            <Card tone="ink" className="p-5">
-              <p className="text-[15px] font-extrabold">还没想清楚怎么做？发任务单最快</p>
-              <p className="mt-1.5 text-[12px] leading-relaxed text-white/55">
-                描述不清、预算弹性的活儿，写成任务单让匠人带方案报价，平均 4 小时收到第一份。
-              </p>
-              <ButtonLink to="/publish" block size="md" className="mt-4 bg-white text-ink-900 hover:bg-white/90">
-                免费发布任务单
-              </ButtonLink>
-            </Card>
-
-            <Card className="p-4">
-              <p className="text-[12.5px] font-bold text-ink-900">投标成功率提示</p>
-              <ul className="mt-2.5 space-y-2 text-[11.5px] leading-relaxed text-ink-400">
-                <li className="flex gap-2">
-                  <span className="text-brand-600">·</span> 附带 2 个最相关案例的投标，回复率高 3.2 倍
-                </li>
-                <li className="flex gap-2">
-                  <span className="text-brand-600">·</span> 首句直接给方案思路，比自我介绍有效
-                </li>
-                <li className="flex gap-2">
-                  <span className="text-brand-600">·</span> 报价落在预算区间中位数的，成交率最高
-                </li>
-              </ul>
-            </Card>
-
-            <Card className="p-4">
-              <p className="text-[12.5px] font-bold text-ink-900">大厅数据</p>
-              <div className="mt-2.5 space-y-2 text-[11.5px]">
-                {[
-                  ['在招工作', num(open.length)],
-                  ['外包任务单', num(outCount)],
-                  ['兼职岗位', num(partCount)],
-                  ['全职岗位', num(fullCount)],
-                  ['最新发布', list.length ? timeAgo(list[0].postedAt) : '—'],
-                ].map(([k, v]) => (
-                  <div key={k} className="flex justify-between">
-                    <span className="text-ink-400">{k}</span>
-                    <span className="font-bold text-ink-900">{v}</span>
-                  </div>
-                ))}
-              </div>
-              <p className="mt-3 flex items-center gap-1 border-t border-line-soft pt-2.5 text-[11px] text-ink-300">
-                <MapPin size={11} /> 当前不按城市筛选 · 条目较少
-              </p>
-            </Card>
-          </div>
-        </aside>
       </div>
     </div>
   )
