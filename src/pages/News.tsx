@@ -150,7 +150,7 @@ export function News() {
       <div className="border-b border-line bg-white">
         <div className="wrap py-6 md:py-10">
           <ChannelHead
-            eyebrow="OPC intelligence"
+            eyebrow="OPC Information"
             title="OPC资讯"
             desc="全国各地 OPC 扶持政策原文，加上转载的项目访谈与行业观察。政策看原文，不看二手解读。"
           />
