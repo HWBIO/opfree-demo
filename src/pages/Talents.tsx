@@ -126,7 +126,7 @@ export function Talents() {
             to="/register"
             className="inline-flex h-11 shrink-0 items-center rounded-[8px] bg-brand-600 px-5 text-[13.5px] font-semibold text-white hover:bg-brand-700"
           >
-            创建匠人主页
+            创建会员主页
           </Link>
         </Card>
       </div>
