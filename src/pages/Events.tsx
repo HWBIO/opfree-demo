@@ -17,13 +17,10 @@ export function Events() {
   const [filter, setFilter] = useState<FilterId>('all')
 
   const list = useMemo(() => {
-    const open = events
-      .filter((e) => e.status === 'open')
-      .sort((a, b) => +new Date(a.startAt) - +new Date(b.startAt))
-    const closed = events
-      .filter((e) => e.status !== 'open')
-      .sort((a, b) => +new Date(b.startAt) - +new Date(a.startAt))
-    const sorted = [...open, ...closed]
+    // 全量按报名截止时间倒序（晚截止的在前，已结束的自然落在末尾），筛选只做过滤不改顺序
+    const sorted = [...events].sort(
+      (a, b) => +new Date(b.signupEndAt) - +new Date(a.signupEndAt),
+    )
     if (filter === 'open') return sorted.filter((e) => e.status === 'open')
     if (filter === 'closed') return sorted.filter((e) => e.status !== 'open')
     return sorted

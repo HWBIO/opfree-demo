@@ -183,7 +183,7 @@ src/
 列表页结构对齐 flcopc.com/act，详情页结构对齐活动行（huodongxing），视觉统一用 OPFree 令牌。
 
 - **数据**：`src/lib/mock.ts` 的 `events: EventItem[]`；字段（类型、价格、状态、标题、摘要、报名截止、主办方、城市+场馆、开始时间、已报名/容量、封面）在卡片与详情页**一一对应**，详情页只在此之上展开正文（`sections/highlights/agenda/guests/notices/faqs/host`）。
-- **状态**：`open`（报名中）· `full`（名额已满）· `ended`（活动已结束）；筛选把后两者归入「报名已结束」，排序为报名中按开始时间升序、已结束按开始时间降序。
+- **状态**：`open`（报名中）· `full`（名额已满）· `ended`（活动已结束）；筛选把后两者归入「报名已结束」，全量按报名截止时间（`signupEndAt`）倒序，筛选只过滤不重排。
 - **封面双模式**：`EventCover`（`components/shared/visuals.tsx`）接受 `src`。
   - **有真实头图**（`EventItem.cover`）：卡片按 16:9 `object-cover` 裁切（海报比例 1.7 左右，几乎不丢内容）；详情页 21:9 横幅比海报更扁，改用「模糊铺底 + `object-contain`」，海报完整呈现、不切掉时间地点。容器尺寸一律不动。
   - **无图或加载失败**：回落品牌四色构图——细网格 + 双径向光晕 + 日期块 + 巨型英文肌理，按文案散列换位。
