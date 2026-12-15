@@ -9,7 +9,7 @@ import {
   type NewsItem,
   type NewsKind,
 } from '../lib/news'
-import { ChannelTitle, EmptyState } from '../components/ui/primitives'
+import { ChannelHead, EmptyState } from '../components/ui/primitives'
 import { NewsCover } from '../components/shared/NewsCover'
 import { cn } from '../lib/utils'
 
@@ -149,14 +149,14 @@ export function News() {
     <div className="bg-canvas/30">
       <div className="border-b border-line bg-white">
         <div className="wrap py-6 md:py-10">
-          <ChannelTitle
+          <ChannelHead
             eyebrow="OPC intelligence"
             title="OPC资讯"
             desc="全国各地 OPC 扶持政策原文，加上转载的项目访谈与行业观察。政策看原文，不看二手解读。"
           />
 
           {/* 一级筛选：只保留内容类型，胶囊样式与专家会员一致 */}
-          <div className="no-scrollbar mt-6 flex gap-2 overflow-x-auto pb-1">
+          <div className="no-scrollbar mt-7 flex gap-2 overflow-x-auto pb-1">
             {kindFilters.map((f) => (
               <button
                 key={f.id}

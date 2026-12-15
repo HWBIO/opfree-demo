@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import { CalendarDays } from 'lucide-react'
 import { events } from '../lib/mock'
-import { ChannelTitle, EmptyState } from '../components/ui/primitives'
+import { ChannelHead, EmptyState } from '../components/ui/primitives'
 import { EventCard } from '../components/shared/cards'
 import { cn } from '../lib/utils'
 
@@ -31,14 +31,14 @@ export function Events() {
       {/* 页头：与专家会员、服务市场保持同一句式（白色带 + 小号大写 eyebrow + 标题下分类胶囊） */}
       <div className="border-b border-line bg-white">
         <div className="wrap py-6 md:py-10">
-          <ChannelTitle
+          <ChannelHead
             eyebrow="Event"
             title="参加活动"
             desc="线下沙龙、线上工作坊与行业分享会。OPFree 把匠人和用工方放到同一个场子里见面聊，比在聊天框里猜任务单快得多。"
           />
 
           {/* 分类胶囊：与专家会员一致的筛选组合 */}
-          <div className="no-scrollbar mt-6 flex gap-2 overflow-x-auto pb-1">
+          <div className="no-scrollbar mt-7 flex gap-2 overflow-x-auto pb-1">
             {filters.map((f) => (
               <button
                 key={f.id}

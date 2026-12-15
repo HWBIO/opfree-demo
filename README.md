@@ -95,6 +95,8 @@ npm run build    # 产物在 dist/
 
 覆盖：服务市场、任务大厅、专家会员、参加活动、关于我们、发布需求，以及会员中心 8 个内页（标题 24→20px）。
 
+- **页头统一标准**：服务市场 / 工作大厅 / 专家会员 / 参加活动 / OPC 资讯共用 `ChannelHead`（eyebrow 悬浮、标题与可选搜索同一行，行盒最小高度移动端 40px / 桌面 44px），页头带 `py-6 md:py-10`，标题下筛选胶囊统一 `mt-7`；参加活动与 OPC 资讯不带搜索框也保持同一行高与间距。
+
 > 两个和 `.eyebrow` 有关的坑（都在 `index.css` 的 `@layer utilities` 里）：
 > 1. **`display` 压不住**：`.eyebrow` 自带 `display:inline-block`，与 Tailwind 的 `hidden` 同层且声明在后，直接写 `className="eyebrow hidden …"` 会被覆盖失效 —— 必须用外层 `<div className="hidden md:block">` 收起。
 > 2. **`color` 曾经压不住（已修）**：`.eyebrow` 原来直接写 `color: brand-600`，深色区块写 `eyebrow text-brand-300` 时颜色改不动 —— 深蓝字贴在深蓝底上等于隐形。现在颜色单独放进 `:where(.eyebrow)`（特异性 0），`text-*` 可以正常覆盖。

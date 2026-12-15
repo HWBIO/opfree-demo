@@ -300,8 +300,9 @@ export function ChannelTitle({
 }
 
 /**
- * 频道页头：标题在左、搜索框在右，两者同一行且垂直中线对齐。
- * 服务市场 / 工作大厅 / 专家会员共用同一套位置与尺寸 —— 移动端只吃一行高度。
+ * 频道页头：标题在左、搜索框在右（搜索可选），两者同一行且垂直中线对齐。
+ * 服务市场 / 工作大厅 / 专家会员 / 参加活动 / OPC 资讯共用同一套位置与尺寸 —— 移动端只吃一行高度，
+ * 无搜索框的频道用 min-h-10 / md:min-h-11 占住与搜索框等高的行盒，保证各频道标题与筛选胶囊纵向对齐。
  */
 export function ChannelHead({
   eyebrow,
@@ -317,7 +318,7 @@ export function ChannelHead({
   search?: ReactNode
 }) {
   return (
-    <div className="flex items-center justify-between gap-3 md:gap-6">
+    <div className="flex min-h-10 items-center justify-between gap-3 md:min-h-11 md:gap-6">
       <ChannelTitle
         eyebrow={eyebrow}
         eyebrowCase={eyebrowCase}
