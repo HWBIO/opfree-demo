@@ -13,6 +13,7 @@ import type {
   Task,
 } from './types'
 import { daysFromNow } from './utils'
+import { asset } from './asset'
 
 export const BRAND = {
   name: 'OPFree',
@@ -1223,7 +1224,7 @@ export const events: EventItem[] = [
       '半天时间，把「线上聊三个月」变成「当面聊三小时」。匠人带着作品集来，用工方带着需求来，现场按技能分区自由对接，官方只做两件事：控场和牵线。',
     coverTone: 'blue',
     cover:
-      'https://img.36krcdn.com/hsossms/20261208/v2_3999e4c54ab449f38f63f3d58429597b@000000_oswg1351808oswg1125oswg630_img_png',
+      asset('/events/covers/01-open-day-sh.jpg'),
     startAt: '2026-12-20T13:30:00+08:00',
     endAt: '2026-12-20T17:30:00+08:00',
     signupEndAt: '2026-12-19T23:59:00+08:00',
@@ -1288,7 +1289,7 @@ export const events: EventItem[] = [
       '一天时间，把「会用 AI」变成「能用 AI 交付」。从需求拆解、提示词到验收标准，全程动手，带走一套可以直接卖给客户的工作流模板。',
     coverTone: 'ink',
     cover:
-      'https://wimg.huodongxing.com/logo/202309/9720236333122/795001642748628_v2large.jpg',
+      asset('/events/covers/02-ai-bootcamp-4.jpg'),
     startAt: '2027-01-09T09:30:00+08:00',
     endAt: '2027-01-09T17:00:00+08:00',
     signupEndAt: '2027-01-05T23:59:00+08:00',
@@ -1353,7 +1354,7 @@ export const events: EventItem[] = [
       '八个一人公司，每人八分钟，只讲产品不讲愿景。现场有投资人在，但更多是同行——你会发现卡住你的那个问题，别人三个月前就踩过了。',
     coverTone: 'ink',
     cover:
-      'https://wimg.huodongxing.com/logo/202511/5834912130322/455798001478017_v2large.jpg',
+      asset('/events/covers/03-demo-day.jpg'),
     startAt: '2027-01-16T14:00:00+08:00',
     endAt: '2027-01-16T18:00:00+08:00',
     signupEndAt: '2027-01-14T23:59:00+08:00',
@@ -1412,7 +1413,7 @@ export const events: EventItem[] = [
       '一天，四个分会场，只谈一件事：中国匠人怎么稳定地把服务卖给海外客户。收款、税务、合同、沟通，全是实操层面的硬骨头。',
     coverTone: 'sky',
     cover:
-      'https://wimg.huodongxing.com/logo/202206/5654604940422/324545868255584_v2large.jpg',
+      asset('/events/covers/04-cross-border-conf.jpg'),
     startAt: '2027-02-27T09:00:00+08:00',
     endAt: '2027-02-27T18:00:00+08:00',
     signupEndAt: '2027-02-20T23:59:00+08:00',
@@ -1478,7 +1479,7 @@ export const events: EventItem[] = [
       '不讲灵感，只讲结构。把一份报价方案拆成「判断、路径、证据、边界」四块，现场改你自己的真实提案，改完直接发给客户。',
     coverTone: 'flame',
     cover:
-      'https://wimg.huodongxing.com/logo/201908/5505641167500/323514575617401_v2large.jpg',
+      asset('/events/covers/05-proposal-workshop.jpg'),
     startAt: '2026-11-22T10:00:00+08:00',
     endAt: '2026-11-22T17:00:00+08:00',
     signupEndAt: '2026-11-20T23:59:00+08:00',
@@ -1528,7 +1529,7 @@ export const events: EventItem[] = [
       '不录音、不直播、不出通稿。20 个人围一张桌子，把「钱怎么回来」这件事讲到没有模糊地带。',
     coverTone: 'slate',
     cover:
-      'https://wimg.huodongxing.com/logo/202612/3890999945500/516187547676635_v2large.jpg',
+      asset('/events/covers/06-compliance-roundtable.jpg'),
     startAt: '2026-11-08T14:00:00+08:00',
     endAt: '2026-11-08T16:30:00+08:00',
     signupEndAt: '2026-11-06T23:59:00+08:00',
