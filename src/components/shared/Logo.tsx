@@ -3,13 +3,13 @@ import { asset } from '../../lib/asset'
 import { cn } from '../../lib/utils'
 
 const LOCKUP = {
-  /** 浅底：深蓝字标 */
-  dark: asset('/brand/opfree-lockup.png'),
-  /** 深底：白字标 + 彩色图形 */
-  light: asset('/brand/opfree-lockup-light.png'),
+  /** 浅底：深蓝字标 + 青绿 Free */
+  dark: asset('/brand/opfree-lockup.png?v=2'),
+  /** 深底：白字 OP + 青绿 Free + 彩色图形 */
+  light: asset('/brand/opfree-lockup-light.png?v=2'),
 }
 
-const MARK = asset('/brand/opfree-mark.png')
+const MARK = asset('/brand/opfree-mark.png?v=2')
 
 /**
  * 品牌字标。图形本身就是字母 O，后面是 PFree —— 所以整枚 logo 读作 OPFree。
