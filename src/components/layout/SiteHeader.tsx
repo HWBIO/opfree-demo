@@ -25,8 +25,8 @@ import { Portrait } from '../shared/visuals'
 import { Logo } from '../shared/Logo'
 
 const nav = [
-  { to: '/services', label: '服务市场' },
   { to: '/tasks', label: '工作大厅' },
+  { to: '/services', label: '服务市场' },
   { to: '/talents', label: '专家会员' },
   { to: '/events', label: '参加活动' },
   { to: '/news', label: 'OPC资讯' },
@@ -322,8 +322,8 @@ export function SiteFooter() {
     {
       title: '平台',
       links: [
-        { label: '服务市场', to: '/services' },
         { label: '工作大厅', to: '/tasks' },
+        { label: '服务市场', to: '/services' },
         { label: '专家会员', to: '/talents' },
         { label: '参加活动', to: '/events' },
         { label: 'OPC资讯', to: '/news' },
