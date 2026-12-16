@@ -311,16 +311,10 @@ export function Home() {
             现在，让第一个机会发生
           </h2>
           <p className="mx-auto mt-4 max-w-xl text-[14.5px] leading-relaxed text-ink-400">
-            0 会员费 · 0 行政费 · 0 项目抽成（0 佣金）；发布任务单、上架服务、投标报价全部免费。资金托管、里程碑验收，不满意可申请仲裁。
-          </p>
-          <p className="mx-auto mt-2 max-w-xl text-[11.5px] leading-relaxed text-ink-400">
-            {BRAND.feeNote}
+            我们致力于用互联网、AI 和 FinTech 技术，为全球 OPC／创业者提供外包任务交易、招聘求职、创业服务。帮助人才放大智力价值。
           </p>
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-            <ButtonLink to="/publish" size="lg">
-              发布任务单 <ArrowRight size={16} />
-            </ButtonLink>
-            <ButtonLink to="/register" variant="secondary" size="lg">
+            <ButtonLink to="/register" size="lg">
               成为认证会员
             </ButtonLink>
           </div>
