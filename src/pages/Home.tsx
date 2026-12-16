@@ -133,31 +133,6 @@ export function Home() {
             className="fade-up order-first h-full lg:order-none"
           />
         </div>
-        {/* 首屏下方信任条：三零承诺 + 托管 + 地域 */}
-        <div className="border-t border-white/60 bg-white/55">
-          <div className="wrap flex flex-wrap items-center gap-x-5 gap-y-2.5 py-3 text-[12px] text-ink-500">
-            <span className="inline-flex flex-wrap items-center gap-2">
-              <span className="rounded-full bg-flame-400 px-3 py-1 text-[11.5px] font-bold text-white">
-                0 会员费
-              </span>
-              <span className="rounded-full border border-flame-300 bg-white px-3 py-1 text-[11.5px] font-bold text-flame-500">
-                0 行政费
-              </span>
-              <span className="rounded-full border border-sky-300 bg-white px-3 py-1 text-[11.5px] font-bold text-brand-600">
-                0 项目抽成（0 佣金）
-              </span>
-            </span>
-            <span className="inline-flex items-center gap-1.5">
-              <CheckCircle2 size={13} className="text-ok" /> 资金托管 · 验收放款
-            </span>
-            <span className="inline-flex items-center gap-1.5">
-              <CheckCircle2 size={13} className="text-ok" /> 立足湾港澳 · 链接内地与东盟 · 面向全球
-            </span>
-          </div>
-          <div className="wrap -mt-1 pb-3 text-[11px] leading-relaxed text-ink-400">
-            {BRAND.feeNote}
-          </div>
-        </div>
       </section>
 
       {/* ── 精选服务 ── */}

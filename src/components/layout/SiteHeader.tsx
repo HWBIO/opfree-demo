@@ -365,12 +365,14 @@ export function SiteFooter() {
         <div className="grid gap-10 lg:grid-cols-[1.4fr_repeat(4,1fr)]">
           <div>
             <Logo height={30} />
-            <p className="mt-4 max-w-xs text-[13px] leading-relaxed text-ink-400">
+            <p className="mt-4 max-w-xs text-[11px] leading-relaxed text-ink-400">
               {BRAND.desc}
             </p>
-            <p className="mt-4 text-[12px] font-semibold text-ink-500">{BRAND.pricingTagline}</p>
+            <p className="mt-4 text-[11px] font-semibold leading-relaxed text-ink-500">
+              {BRAND.pricingTagline}
+            </p>
             <p className="mt-1.5 max-w-xs text-[11px] leading-relaxed text-ink-400">{BRAND.feeNote}</p>
-            <p className="mt-1.5 text-[11.5px] leading-relaxed text-ink-300">{BRAND.regionLine}</p>
+            <p className="mt-1.5 text-[11px] leading-relaxed text-ink-300">{BRAND.regionLine}</p>
           </div>
           {cols.map((c) => (
             <div key={c.title}>
