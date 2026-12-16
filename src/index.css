@@ -171,6 +171,15 @@
       #ffffff;
   }
 
+  /* 首页首屏：蓝 + 橙（对齐官方介绍文档封面配色） */
+  .mesh-hero {
+    background:
+      radial-gradient(60% 72% at 94% 6%, rgba(253, 225, 207, 0.55) 0%, rgba(253, 225, 207, 0) 62%),
+      radial-gradient(52% 64% at 72% 102%, rgba(216, 238, 251, 0.55) 0%, rgba(216, 238, 251, 0) 62%),
+      radial-gradient(70% 82% at 0% 100%, rgba(254, 242, 234, 0.7) 0%, rgba(254, 242, 234, 0) 62%),
+      #ffffff;
+  }
+
   .fade-up {
     animation: fadeUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
   }

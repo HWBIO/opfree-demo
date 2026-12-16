@@ -1,7 +1,6 @@
 import {
   ArrowRight,
   BadgeCheck,
-  Check,
   CircleDollarSign,
   Clock3,
   Gavel,
@@ -261,65 +260,128 @@ export function About() {
         </div>
       </section>
 
-      {/* 费用 */}
-      <section className="border-b border-line">
+      {/* 平台特色：官方介绍文档 P13「平台特色｜直接对接；自主合作」 */}
+      <section className="border-b border-line bg-canvas/40">
         <div className="wrap py-14">
-          <SectionHeading
-            eyebrow="Pricing"
-            title="0 会员费 · 0 行政费 · 0 项目抽成（0 佣金）"
-            desc="注册、浏览、搜索、发布任务单、上架服务、投标报价与成交，平台侧全部不抽项目佣金。"
-          />
+          <span className="eyebrow">Platform features</span>
+          <h2 className="mt-3 text-[28px] font-black leading-[1.16] tracking-[-0.03em] text-ink-900 sm:text-[34px]">
+            平台特色｜<span className="text-flame-400">直接对接；自主合作</span>
+          </h2>
+          <p className="mt-3 max-w-2xl text-[14px] leading-relaxed text-ink-400">
+            企业与青年互动交流，全力支援青年 OPC／Freelancer 迅速发展。
+          </p>
+
+          {/* 三零承诺：橙 / 亮蓝 / 深蓝（对齐官方 P13） */}
           <div className="mt-8 grid gap-4 md:grid-cols-3">
             {[
               {
-                title: '买家',
-                price: '0 会员费',
-                items: ['浏览、搜索免费', '发布任务单免费', '收到的报价全部可读', '标价透明，无平台隐藏加价'],
-                tone: 'white' as const,
+                label: '会员费',
+                hint: '零门槛加入青年发展社区',
+                bg: 'bg-gradient-to-br from-flame-400 to-flame-500',
               },
               {
-                title: '认证会员（服务商品）',
-                price: '0 项目抽成',
-                items: ['上架服务免费', '无月费、无年费', '成交不抽成，全额结算', '里程碑验收放款'],
-                tone: 'brand' as const,
+                label: '行政费',
+                hint: '无隐藏线索费或杂项收费',
+                bg: 'bg-gradient-to-br from-sky-400 to-sky-500',
               },
               {
-                title: '认证会员（外包任务）',
-                price: '0 项目抽成',
-                items: ['投标报价免费', '未中标不收费', '中标不抽成', '里程碑分期结算'],
-                tone: 'ink' as const,
+                label: '项目抽成',
+                hint: '青年全额保留自身劳动报酬',
+                bg: 'bg-gradient-to-br from-brand-500 to-brand-700',
               },
-            ].map((p) => (
-              <Card key={p.title} tone={p.tone} className="p-6">
-                <p
-                  className={`text-[11px] font-bold uppercase tracking-[0.14em] ${
-                    p.tone === 'ink' ? 'text-white/40' : 'text-ink-400'
-                  }`}
-                >
-                  {p.title}
-                </p>
-                <p
-                  className={`mt-2 text-[26px] font-black tracking-tight ${
-                    p.tone === 'ink' ? 'text-white' : 'text-ink-900'
-                  }`}
-                >
-                  {p.price}
-                </p>
-                <ul className="mt-4 space-y-2">
-                  {p.items.map((i) => (
-                    <li
-                      key={i}
-                      className={`flex gap-2 text-[12.5px] ${
-                        p.tone === 'ink' ? 'text-white/60' : 'text-ink-500'
-                      }`}
-                    >
-                      <Check size={13} className={`mt-[3px] shrink-0 ${p.tone === 'ink' ? 'text-brand-300' : 'text-ok'}`} />
-                      {i}
-                    </li>
-                  ))}
-                </ul>
-              </Card>
+            ].map((f) => (
+              <div
+                key={f.label}
+                className={`relative overflow-hidden rounded-[16px] p-6 text-white shadow-[0_18px_40px_-26px_rgba(2,42,103,0.55)] ${f.bg}`}
+              >
+                <div className="pointer-events-none absolute -right-7 -top-9 h-28 w-28 rounded-full bg-white/10" />
+                <div className="relative flex items-center gap-3">
+                  <span className="text-[54px] font-black leading-none tracking-[-0.04em]">0</span>
+                  <span className="text-[20px] font-extrabold tracking-tight">{f.label}</span>
+                </div>
+                <p className="relative mt-3 text-[12.5px] leading-relaxed text-white/85">{f.hint}</p>
+              </div>
             ))}
+          </div>
+          <p className="mt-3 text-[11.5px] leading-relaxed text-ink-400">{BRAND.feeNote}</p>
+
+          <div className="mt-6 grid gap-4 lg:grid-cols-[1.05fr_0.95fr]">
+            {/* 五大平台运作特色 */}
+            <Card className="border-l-4 border-l-flame-400 p-6">
+              <h3 className="text-[16px] font-extrabold text-ink-900">五大平台运作特色</h3>
+              <ul className="mt-4 space-y-3">
+                {[
+                  '聚焦 OPC 创业青年与 Freelancer 群体',
+                  '定期更新各地政策资讯与行业新闻',
+                  '企业与青年直接联系，自主沟通及合作',
+                  '平台提供人才与项目对接及全方位成长支援',
+                  '联动多个商会、高校与企业合作伙伴共同建设',
+                ].map((t) => (
+                  <li key={t} className="flex items-start gap-2.5 text-[13px] leading-relaxed text-ink-600">
+                    <span className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-flame-400" />
+                    {t}
+                  </li>
+                ))}
+              </ul>
+            </Card>
+
+            {/* 直接对接示意：企业需求方 ↔ 青年 OPC / Freelancer */}
+            <Card className="relative overflow-hidden p-6">
+              <div className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-flame-100/70 blur-2xl" />
+              <div className="pointer-events-none absolute -bottom-16 -left-12 h-44 w-44 rounded-full bg-sky-100/80 blur-2xl" />
+              <div className="relative flex h-full flex-col justify-between gap-5">
+                <div className="grid items-center gap-3 sm:grid-cols-[1fr_auto_1fr]">
+                  <div className="rounded-[12px] border border-brand-100 bg-brand-50/70 p-4">
+                    <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-brand-600 text-[12px] font-black text-white">
+                      企
+                    </span>
+                    <p className="mt-3 text-[13.5px] font-extrabold text-ink-900">企业需求方</p>
+                    <p className="mt-1 text-[11.5px] leading-relaxed text-ink-400">
+                      发布真实项目与岗位需求
+                    </p>
+                  </div>
+                  <div className="flex items-center justify-center gap-1.5">
+                    <span className="hidden h-px w-5 bg-gradient-to-r from-brand-200 to-flame-300 sm:block" />
+                    <span className="rounded-full border border-flame-200 bg-white px-2.5 py-1 text-[11px] font-bold text-flame-500">
+                      ↔
+                    </span>
+                    <span className="hidden h-px w-5 bg-gradient-to-r from-flame-300 to-brand-200 sm:block" />
+                  </div>
+                  <div className="rounded-[12px] border border-flame-100 bg-flame-50/70 p-4">
+                    <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-flame-400 text-[12px] font-black text-white">
+                      青
+                    </span>
+                    <p className="mt-3 text-[13.5px] font-extrabold text-ink-900">青年 OPC / Freelancer</p>
+                    <p className="mt-1 text-[11.5px] leading-relaxed text-ink-400">
+                      直接沟通，自主合作与交付
+                    </p>
+                  </div>
+                </div>
+                <div className="flex flex-wrap items-center gap-2">
+                  {['直接接触', '直接沟通', '自主合作'].map((t) => (
+                    <span
+                      key={t}
+                      className="rounded-full border border-line bg-white px-3 py-1 text-[11.5px] font-semibold text-ink-500"
+                    >
+                      {t}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </Card>
+          </div>
+
+          {/* 底部承诺条 */}
+          <div className="mt-6 flex flex-col items-start gap-3 rounded-[16px] border border-flame-200 bg-white px-6 py-4 md:flex-row md:items-center md:gap-5">
+            <p className="shrink-0 text-[14px] font-extrabold text-ink-900">
+              企业需求方 <span className="text-flame-400">↔</span> 青年 OPC / Freelancer
+            </p>
+            <span className="shrink-0 rounded-full bg-flame-400 px-4 py-1.5 text-[12px] font-bold text-white">
+              直接接触 · 沟通 · 合作
+            </span>
+            <p className="text-[12px] leading-relaxed text-ink-400 md:ml-auto">
+              平台设计承诺：以履约支援与服务基础，全力支援青年迅速发展。
+            </p>
           </div>
         </div>
       </section>

@@ -50,18 +50,23 @@ export function Home() {
   return (
     <>
       {/* ── 首屏 ── */}
-      <section className="relative overflow-hidden border-b border-line mesh-blue">
+      <section className="relative overflow-hidden border-b border-line mesh-hero">
         <div className="wrap grid items-stretch gap-14 py-16 lg:grid-cols-[1.05fr_0.95fr] lg:py-24">
           <div className="fade-up flex h-full flex-col">
             {/* 品牌名要保持 OPFree 大小写，所以不用 .eyebrow（它带 uppercase） */}
-            <span className="inline-block text-[11.5px] font-bold tracking-[0.16em] text-brand-600">
+            <span className="inline-flex w-fit items-center rounded-full bg-flame-50 px-3.5 py-1.5 text-[11.5px] font-bold tracking-[0.14em] text-flame-500">
               OPFree 在线社区 · 全球对接
             </span>
-            <h1 className="mt-5 text-[38px] font-black leading-[1.12] tracking-[-0.035em] text-ink-900 sm:text-[52px]">
+            <h1 className="mt-5 text-[38px] font-black leading-[1.12] tracking-[-0.035em] text-brand-600 sm:text-[52px]">
               让本地人才，
               <br />
-              <span className="text-brand-600">接全球项目</span>
+              <span className="text-flame-400">接全球项目</span>
             </h1>
+            <span className="mt-5 flex items-center gap-1.5" aria-hidden="true">
+              <span className="h-[3px] w-10 rounded-full bg-flame-400" />
+              <span className="h-[3px] w-4 rounded-full bg-flame-300" />
+              <span className="h-[3px] w-4 rounded-full bg-sky-400" />
+            </span>
             <p className="mt-5 max-w-[30rem] text-[15px] leading-[1.85] text-ink-400">
               {BRAND.positioning}
             </p>
@@ -130,9 +135,17 @@ export function Home() {
         </div>
         {/* 首屏下方信任条：三零承诺 + 托管 + 地域 */}
         <div className="border-t border-white/60 bg-white/55">
-          <div className="wrap flex flex-wrap items-center gap-x-6 gap-y-2 py-3 text-[12px] text-ink-500">
-            <span className="inline-flex items-center gap-1.5">
-              <CheckCircle2 size={13} className="text-ok" /> {BRAND.pricingTagline}
+          <div className="wrap flex flex-wrap items-center gap-x-5 gap-y-2.5 py-3 text-[12px] text-ink-500">
+            <span className="inline-flex flex-wrap items-center gap-2">
+              <span className="rounded-full bg-flame-400 px-3 py-1 text-[11.5px] font-bold text-white">
+                0 会员费
+              </span>
+              <span className="rounded-full border border-flame-300 bg-white px-3 py-1 text-[11.5px] font-bold text-flame-500">
+                0 行政费
+              </span>
+              <span className="rounded-full border border-sky-300 bg-white px-3 py-1 text-[11.5px] font-bold text-brand-600">
+                0 项目抽成（0 佣金）
+              </span>
             </span>
             <span className="inline-flex items-center gap-1.5">
               <CheckCircle2 size={13} className="text-ok" /> 资金托管 · 验收放款
