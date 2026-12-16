@@ -283,8 +283,8 @@ export function OrderDetail() {
             <div className="mt-3 space-y-2 text-[12px]">
               {[
                 ['订单金额', money(order.amount, currency)],
-                ['平台服务费', `- ${money(order.fee, currency)}`],
-                ['认证会员实收', money(order.amount - order.fee, currency)],
+                ['平台佣金', '0（不抽成）'],
+                ['认证会员实收', money(order.amount, currency)],
                 ['已放款', money(paid, currency)],
                 ['待验收冻结', money(inReview, currency)],
               ].map(([k, v]) => (
@@ -355,7 +355,7 @@ export function OrderDetail() {
         <div className="space-y-4">
           <div className="flex items-center gap-2 rounded-[10px] bg-ok-soft px-3 py-2.5">
             <CheckCircle2 size={14} className="text-ok" />
-            <p className="text-[12px] font-semibold text-ok">验收通过，{money(order.amount - order.fee, currency)} 已放款给认证会员</p>
+            <p className="text-[12px] font-semibold text-ok">验收通过，{money(order.amount, currency)} 已放款给认证会员</p>
           </div>
           <div>
             <p className="mb-2 text-[12.5px] font-semibold text-ink-700">你的评分</p>
@@ -386,7 +386,7 @@ export function OrderDetail() {
         open={disputeOpen}
         onClose={() => setDisputeOpen(false)}
         title="发起争议仲裁"
-        desc="争议将由平台介入裁定，平均 3 个工作日出具结论。"
+        desc="争议将由平台介入裁定，并依据沟通记录与交付物出具结论。"
         footer={
           <>
             <Button variant="ghost" onClick={() => setDisputeOpen(false)}>

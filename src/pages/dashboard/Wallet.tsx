@@ -24,7 +24,6 @@ const ledger = [
   { id: 'l3', type: 'in' as const, title: '外包中标 · 短视频剪辑', amount: 1200, at: '2025-11-24', status: '已结算' },
   { id: 'l4', type: 'out' as const, title: '提现 · 招商银行 8821', amount: -2400, at: '2025-11-20', status: '已到账' },
   { id: 'l5', type: 'in' as const, title: '服务收入 · UI 设计系统', amount: 4600, at: '2025-11-15', status: '已结算' },
-  { id: 'l6', type: 'out' as const, title: '平台服务费 · 6 笔订单', amount: -742, at: '2025-11-15', status: '已扣除' },
 ]
 
 export function Wallet() {
@@ -266,7 +265,7 @@ export function Wallet() {
           <div className="flex items-start gap-2 rounded-[8px] bg-brand-50 px-3 py-2.5">
             <CircleDollarSign size={13} className="mt-[2px] shrink-0 text-brand-600" />
             <p className="text-[11px] leading-relaxed text-brand-800/80">
-              演示环境不会产生真实转账。真实场景下跨行汇款手续费约 $2，从提现金额中扣除。
+              演示环境不会产生真实转账。真实场景下银行或支付通道可能按实际成本收取汇款手续费，以结算页公示为准。
             </p>
           </div>
         </div>

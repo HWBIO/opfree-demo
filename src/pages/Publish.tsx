@@ -66,13 +66,13 @@ export function Publish() {
           </span>
           <h1 className="mt-5 text-[24px] font-black tracking-tight text-ink-900">任务单已发布</h1>
           <p className="mt-2 text-[13.5px] leading-relaxed text-ink-400">
-            任务编号 <b className="font-mono text-ink-900">{code}</b>。符合技能方向的认证会员已收到推送，
-            平均 4 小时内收到第一份报价。
+            任务编号 <b className="font-mono text-ink-900">{code}</b>。符合技能方向的认证会员将收到推送，
+            你可以比较方案与报价后，再决定和谁开工。
           </p>
           <div className="mt-6 grid gap-3 text-left">
             {[
-              ['已推送认证会员', '2,140 位（匹配度 80%+）'],
-              ['预计首份报价', '4 小时内'],
+              ['推送范围', '按技能与地域匹配认证会员'],
+              ['报价方式', '认证会员按方案报价'],
               ['托管要求', '选定认证会员后资金进入托管'],
             ].map(([k, v]) => (
               <div key={k} className="flex items-center justify-between rounded-[10px] border border-line px-4 py-2.5">
@@ -101,7 +101,7 @@ export function Publish() {
           <ChannelTitle
             eyebrow="Post a brief"
             title="发布一条任务单"
-            desc="免费发布 · 平均 4 小时收到首份报价 · 报价不满意可以不开工"
+            desc="免费发布 · 0 会员费 · 0 行政费 · 0 项目抽成（0 佣金） · 报价不满意可以不开工"
           />
 
           <div className="mt-7 flex items-center gap-3">
@@ -283,14 +283,13 @@ export function Publish() {
               </div>
               <div className="rounded-[10px] border border-brand-100 bg-brand-50/60 p-4">
                 <p className="flex items-center gap-1.5 text-[12px] font-bold text-brand-800">
-                  <Sparkles size={13} /> 同类任务参考
+                  <Sparkles size={13} /> 填写建议
                 </p>
                 <p className="mt-1.5 text-[12px] leading-relaxed text-brand-700/80">
-                  过去 30 天，{categories.find((c) => c.id === form.categoryId)?.name} 分类共发布 84 个任务，
-                  预算中位数 {money(2100, currency)}，平均收到 9.2 份报价，中标周期 2.8 天。
+                  写清交付物、验收标准与时间节点；预算区间与 {categories.find((c) => c.id === form.categoryId)?.name} 分类需求匹配，更容易收到高质量报价。
                 </p>
               </div>
-              <Field label="附件" hint="支持参考图、任务单文档、现有素材链接。演示站点暂不上传真实文件。">
+              <Field label="附件" hint="支持参考图、任务单文档、现有素材链接。当前暂不上传真实文件。">
                 <div className="flex items-center gap-3 rounded-[10px] border border-dashed border-line bg-canvas/50 px-4 py-6">
                   <FileUp size={20} className="text-ink-300" />
                   <div>
@@ -367,7 +366,7 @@ export function Publish() {
               <div className="flex items-start gap-2 rounded-[8px] bg-ok-soft px-3.5 py-3">
                 <Info size={14} className="mt-[2px] shrink-0 text-ok" />
                 <p className="text-[11.5px] leading-relaxed text-ok">
-                  发布后平台会按技能与地域匹配度向 2,000+ 位认证会员推送。选定中标者后，资金进入托管，
+                  发布后平台会按技能与地域匹配度向认证会员推送。选定中标者后，资金进入托管，
                   按里程碑验收放款。
                 </p>
               </div>
@@ -435,9 +434,9 @@ export function Publish() {
               </p>
               <ul className="mt-3 space-y-2.5 text-[12px] leading-relaxed text-ink-500">
                 {[
+                  '0 会员费 · 0 行政费 · 0 项目抽成（0 佣金）',
                   '免费发布，报价不满意可以不开工',
-                  '平均 4 小时收到第一份报价',
-                  '平台按技能匹配度定向推送 2,000+ 认证会员',
+                  '平台按技能与地域匹配度定向推送认证会员',
                   '中标后资金托管，验收通过才放款',
                   '交付有争议可申请平台仲裁',
                 ].map((t) => (

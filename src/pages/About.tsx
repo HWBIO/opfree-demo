@@ -11,7 +11,6 @@ import {
   MessageSquare,
   ShieldCheck,
   Sparkles,
-  X,
   Zap,
 } from 'lucide-react'
 import { Link } from 'react-router-dom'
@@ -21,13 +20,14 @@ import { ButtonLink } from '../components/ui/Button'
 import { VideoEmbed } from '../components/shared/VideoEmbed'
 import { CategoryIcon } from '../components/shared/visuals'
 import { Card, SectionHeading } from '../components/ui/primitives'
+import { usePageMeta } from '../lib/seo'
 
 const compare = [
   { dim: '定价方式', service: '认证会员上架三档套餐，价格固定', task: '发布方给预算区间，认证会员报价' },
   { dim: '适合场景', service: '边界清晰、可标准化交付', task: '描述模糊、预算弹性大、需方案沟通' },
   { dim: '决策速度', service: '可直接下单，最快当天开工', task: '需比较 3–10 份报价后选定' },
   { dim: '修改次数', service: '套餐内约定轮次', task: '按里程碑协议约定' },
-  { dim: '平台服务费', service: `${BRAND.commissionService * 100}%（已含在标价内）`, task: `${BRAND.commissionTask * 100}%（成交后扣）` },
+  { dim: '平台佣金', service: '0%（不抽成）', task: '0%（不抽成）' },
 ]
 
 /** 自首页首屏 Our Core Value 面板迁入 */
@@ -73,14 +73,14 @@ const flow = [
   {
     icon: Gavel,
     title: '争议仲裁',
-    desc: '双方无法达成一致时提交仲裁。平台依据沟通记录与交付物裁定，平均 3 个工作日出具结论。',
+    desc: '双方无法达成一致时提交仲裁。平台依据沟通记录与交付物裁定，并出具处理结论。',
   },
 ]
 
 const faqs = [
   {
-    q: '平台服务费怎么收？',
-    a: `服务商品按成交额收取 ${BRAND.commissionService * 100}%，已含在标价内，买家看到的价格就是最终价格。外包任务按成交额收取 ${BRAND.commissionTask * 100}%，从认证会员收款中扣除。浏览、搜索、报价、发任务单全部免费。`,
+    q: 'OPFree 怎么收费？',
+    a: 'OPFree 实行 0 会员费 · 0 行政费 · 0 项目抽成（0 佣金）。注册、浏览、搜索、发布任务单、上架服务、投标报价与成交均不收取平台佣金，认证会员全额保留劳动报酬。',
   },
   {
     q: '资金托管是什么意思？钱什么时候到认证会员手里？',
@@ -100,18 +100,24 @@ const faqs = [
   },
   {
     q: '支持哪些货币和结算方式？',
-    a: '本站为演示站点，价格内部以美元计价，支持 USD / CNY 双币展示。真实业务场景下结算通道需按目标市场接入（大陆：微信支付 / 支付宝；台湾：蓝新 / 绿界；国际：Stripe / Wise）。',
+    a: '平台价格以美元为基准，支持 USD / CNY 双币展示；具体可用的支付与提现方式以结算页公示为准。',
   },
 ]
 
 const steps = [
-  { n: '01', title: '选购或发布', desc: '从 9,260 项明码标价的服务里挑，或直接发一条任务单。' },
+  { n: '01', title: '选购或发布', desc: '从明码标价的服务里挑，或直接发一条任务单。' },
   { n: '02', title: '对齐范围与预算', desc: '在站内聊清交付物、验收标准与时间，确认后自动生成合同条款。' },
   { n: '03', title: '托管并按里程碑交付', desc: '资金进入托管账户，按阶段验收，每一笔放款都有记录。' },
   { n: '04', title: '验收放款、互评', desc: '验收通过后 T+1 放款给认证会员，双方互评沉淀信用资产。' },
 ]
 
 export function About() {
+  usePageMeta({
+    title: '关于OPFree：让本地人才，接全球项目',
+    description:
+      'OPFree 是面向青年 OPC（一人公司）与 Freelancer 的发展平台，立足湾港澳，链接内地与东盟，面向全球。了解平台规则、资金托管与 0 佣金收费。',
+    path: '/about',
+  })
   const { services } = useStore()
 
   return (
@@ -123,11 +129,14 @@ export function About() {
               <span className="eyebrow">About OPFree</span>
             </div>
             <h1 className="text-[24px] font-black leading-[1.2] tracking-[-0.03em] text-ink-900 md:mt-4 md:text-[42px] md:leading-[1.14] md:tracking-[-0.035em]">
-              两条交易路径，一套托管机制
+              让本地人才，接全球项目
+              <span className="mt-2 block text-[14px] font-bold leading-snug tracking-normal text-brand-700 md:mt-3 md:text-[18px]">
+                青年 OPC × Freelancer 发展平台
+              </span>
             </h1>
             <p className="mt-2 hidden max-w-2xl text-[15px] leading-[1.85] text-ink-400 md:mt-5 md:block">
-              OPFree 不是「又一个发任务的网站」。我们把交易拆成两种形态，共用同一套资金托管与争议仲裁，
-              让你在「马上开工」和「先聊清楚」之间自由选择。
+              OPFree 是面向青年 OPC（一人公司）与 Freelancer 的在线社区与全球对接平台，立足湾港澳，链接内地与东盟，面向全球。
+              我们把交易拆成「服务商品」与「外包任务」两种形态，共用同一套资金托管与争议仲裁，让你在「马上开工」和「先聊清楚」之间自由选择。
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
               <ButtonLink to="/services" size="lg">
@@ -256,27 +265,27 @@ export function About() {
         <div className="wrap py-14">
           <SectionHeading
             eyebrow="Pricing"
-            title="只在成交时收钱"
-            desc="竞品普遍收 12–20% 的手续费，还叠加月费。我们把费用压到成交额的一部分，其余全部免费。"
+            title="0 会员费 · 0 行政费 · 0 项目抽成（0 佣金）"
+            desc="注册、浏览、搜索、发布任务单、上架服务、投标报价与成交，全部不抽项目佣金。"
           />
           <div className="mt-8 grid gap-4 md:grid-cols-3">
             {[
               {
                 title: '买家',
-                price: '0 服务费',
-                items: ['浏览、搜索免费', '发布任务单免费', '收到的报价全部可读', '价格已含平台费，无隐藏加价'],
+                price: '0 会员费',
+                items: ['浏览、搜索免费', '发布任务单免费', '收到的报价全部可读', '价格即最终价，无隐藏加价'],
                 tone: 'white' as const,
               },
               {
                 title: '认证会员（服务商品）',
-                price: `${BRAND.commissionService * 100}% 成交费`,
-                items: ['上架服务免费', '无月费、无年费', '仅在成交时扣除', '提现按通道成本收取'],
+                price: '0 项目抽成',
+                items: ['上架服务免费', '无月费、无年费', '成交不抽成，全额结算', '里程碑验收放款'],
                 tone: 'brand' as const,
               },
               {
                 title: '认证会员（外包任务）',
-                price: `${BRAND.commissionTask * 100}% 成交费`,
-                items: ['投标报价免费', '未中标不收费', '中标后才计算', '里程碑分期结算'],
+                price: '0 项目抽成',
+                items: ['投标报价免费', '未中标不收费', '中标不抽成', '里程碑分期结算'],
                 tone: 'ink' as const,
               },
             ].map((p) => (
@@ -438,9 +447,6 @@ export function About() {
               浏览服务
             </ButtonLink>
           </div>
-          <p className="mt-6 inline-flex items-center gap-1.5 text-[11.5px] text-ink-300">
-            <X size={12} /> 本站为演示站点，数据均为模拟内容
-          </p>
         </div>
       </section>
     </>

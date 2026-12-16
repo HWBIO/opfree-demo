@@ -18,7 +18,14 @@ import { asset } from './asset'
 export const BRAND = {
   name: 'OPFree',
   nameEn: 'OPFree',
-  tagline: '让天下没有闲置的人才',
+  tagline: '让本地人才，接全球项目',
+  /** 官网定位句（首屏与 SEO 共用） */
+  positioning: 'OPFree 是面向青年 OPC（一人公司）与 Freelancer 的发展平台。立足湾港澳，链接内地与东盟，面向全球——用真实跨境项目、资金托管与成长支持，让技能被看见、被信任，变成可持续的收入。',
+  /** 全站统一收费口径 */
+  pricingTagline: '0 会员费 · 0 行政费 · 0 项目抽成（0 佣金）',
+  /** 地域关键词行（页脚） */
+  regionLine: '粤港澳大湾区 · 港澳 · 内地与东盟 · 全球远程协作',
+  siteUrl: 'https://opfree.net',
   /**
    * 「关于我们」顶部 banner 视频位。
    * - 填 provider + id 即可；YouTube 填 watch?v= 后的 ID，Bilibili 填 BV 号
@@ -34,10 +41,10 @@ export const BRAND = {
       src: 'https://player.bilibili.com/player.html?isOutside=true&aid=115365975688302&bvid=BV13H4yzcEtX&cid=33038993783&p=1',
     },
   ],
-  desc: '我们致力于用互联网、AI 和 FinTech 技术，为全球 OPC／创业者提供外包任务交易、招聘求职、创业服务，帮助人才放大智力价值。',
+  desc: 'OPFree 是面向青年 OPC（一人公司）与 Freelancer 的在线社区与全球对接平台，立足湾港澳，链接内地与东盟，面向全球。',
   email: 'hello@opfree.io',
-  commissionService: 0.1,
-  commissionTask: 0.08,
+  commissionService: 0,
+  commissionTask: 0,
 }
 
 export const categories: Category[] = [
@@ -894,7 +901,7 @@ export const orders: Order[] = [
     sellerId: 's1',
     buyerName: '我',
     amount: 5600,
-    fee: 560,
+    fee: 0,
     status: 'active',
     createdAt: daysFromNow(-9),
     dueAt: daysFromNow(19),
@@ -915,7 +922,7 @@ export const orders: Order[] = [
     sellerId: 's2',
     buyerName: '我',
     amount: 9600,
-    fee: 960,
+    fee: 0,
     status: 'delivered',
     createdAt: daysFromNow(-32),
     dueAt: daysFromNow(-1),
@@ -936,7 +943,7 @@ export const orders: Order[] = [
     sellerId: 's4',
     buyerName: '我',
     amount: 1200,
-    fee: 96,
+    fee: 0,
     status: 'completed',
     createdAt: daysFromNow(-48),
     dueAt: daysFromNow(-28),
@@ -956,7 +963,7 @@ export const orders: Order[] = [
     sellerId: 's3',
     buyerName: 'Lumen Labs',
     amount: 860,
-    fee: 86,
+    fee: 0,
     status: 'active',
     createdAt: daysFromNow(-5),
     dueAt: daysFromNow(4),
@@ -976,7 +983,7 @@ export const orders: Order[] = [
     sellerId: 's6',
     buyerName: 'Arcline',
     amount: 5200,
-    fee: 520,
+    fee: 0,
     status: 'disputed',
     createdAt: daysFromNow(-26),
     dueAt: daysFromNow(-2),
@@ -997,7 +1004,7 @@ export const orders: Order[] = [
     sellerId: 's5',
     buyerName: '我',
     amount: 1980,
-    fee: 198,
+    fee: 0,
     status: 'pending',
     createdAt: daysFromNow(0),
     dueAt: daysFromNow(12),
@@ -1014,7 +1021,7 @@ export const orders: Order[] = [
     sellerId: 's5',
     buyerName: 'Arcline',
     amount: 3400,
-    fee: 272,
+    fee: 0,
     status: 'completed',
     createdAt: daysFromNow(-62),
     dueAt: daysFromNow(-34),
@@ -1646,18 +1653,18 @@ export const events: EventItem[] = [
 ]
 
 export const revenueSeries: RevenuePoint[] = [
-  { month: '2025-01', gmv: 186000, revenue: 17200, orders: 214 },
-  { month: '2025-02', gmv: 154000, revenue: 14300, orders: 178 },
-  { month: '2025-03', gmv: 221000, revenue: 20900, orders: 256 },
-  { month: '2025-04', gmv: 248000, revenue: 23600, orders: 291 },
-  { month: '2025-05', gmv: 236000, revenue: 22400, orders: 272 },
-  { month: '2025-06', gmv: 289000, revenue: 27800, orders: 318 },
-  { month: '2025-07', gmv: 312000, revenue: 30100, orders: 341 },
-  { month: '2025-08', gmv: 298000, revenue: 28800, orders: 329 },
-  { month: '2025-09', gmv: 356000, revenue: 34600, orders: 387 },
-  { month: '2025-10', gmv: 402000, revenue: 39100, orders: 428 },
-  { month: '2025-11', gmv: 438000, revenue: 42700, orders: 462 },
-  { month: '2025-12', gmv: 386000, revenue: 37600, orders: 401 },
+  { month: '2025-01', gmv: 186000, revenue: 0, orders: 214 },
+  { month: '2025-02', gmv: 154000, revenue: 0, orders: 178 },
+  { month: '2025-03', gmv: 221000, revenue: 0, orders: 256 },
+  { month: '2025-04', gmv: 248000, revenue: 0, orders: 291 },
+  { month: '2025-05', gmv: 236000, revenue: 0, orders: 272 },
+  { month: '2025-06', gmv: 289000, revenue: 0, orders: 318 },
+  { month: '2025-07', gmv: 312000, revenue: 0, orders: 341 },
+  { month: '2025-08', gmv: 298000, revenue: 0, orders: 329 },
+  { month: '2025-09', gmv: 356000, revenue: 0, orders: 387 },
+  { month: '2025-10', gmv: 402000, revenue: 0, orders: 428 },
+  { month: '2025-11', gmv: 438000, revenue: 0, orders: 462 },
+  { month: '2025-12', gmv: 386000, revenue: 0, orders: 401 },
 ]
 
 export const payouts: PayoutRow[] = [

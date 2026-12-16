@@ -162,8 +162,8 @@ export function TaskDetail() {
 
             <div className="mt-4 space-y-2.5 border-t border-line-soft pt-4 text-[12px]">
               <div className="flex justify-between">
-                <span className="text-ink-400">平台服务费</span>
-                <span className="font-bold text-ink-900">8%（成交后扣）</span>
+                <span className="text-ink-400">平台佣金</span>
+                <span className="font-bold text-ink-900">0（不抽成）</span>
               </div>
               <div className="flex justify-between">
                 <span className="text-ink-400">资金托管</span>
@@ -225,7 +225,7 @@ export function TaskDetail() {
         open={open}
         onClose={() => setOpen(false)}
         title="提交报价"
-        desc="报价免费，中标后才收取 8% 服务费。"
+        desc="报价免费，中标后平台不抽成，认证会员全额保留劳动报酬。"
         footer={
           <>
             <Button variant="ghost" onClick={() => setOpen(false)}>

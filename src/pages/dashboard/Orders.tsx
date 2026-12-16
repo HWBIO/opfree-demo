@@ -143,7 +143,7 @@ export function Orders() {
                       <p className="text-[17px] font-extrabold tracking-tight text-ink-900">
                         {money(o.amount, currency)}
                       </p>
-                      <p className="text-[10.5px] text-ink-300">含平台费 {money(o.fee, currency)}</p>
+                      <p className="text-[10.5px] text-ink-300">0 佣金 · 不抽成</p>
                     </div>
                     <Link
                       to={`/dashboard/orders/${o.id}`}

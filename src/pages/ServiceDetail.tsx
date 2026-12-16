@@ -314,7 +314,7 @@ export function ServiceDetail() {
                   '认证会员实名与收款账户已核验',
                   '逾期未交付自动全额退款',
                   '交付争议可申请平台仲裁',
-                  '平台服务费 10%，已含在标价中',
+                  '0 项目抽成，认证会员全额保留劳动报酬',
                 ].map((t) => (
                   <p key={t} className="flex items-start gap-2 text-[11.5px] text-ink-400">
                     <ShieldCheck size={12} className="mt-[3px] shrink-0 text-brand-500" />

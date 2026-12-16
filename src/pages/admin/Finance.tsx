@@ -20,13 +20,13 @@ import { Tabs } from '../../components/ui/Tabs'
 import { cn } from '../../lib/utils'
 
 const byCategory = [
-  { id: 'design', gmv: 148000, fee: 0.1 },
-  { id: 'dev', gmv: 126000, fee: 0.1 },
-  { id: 'ai', gmv: 88000, fee: 0.1 },
-  { id: 'video', gmv: 54000, fee: 0.1 },
-  { id: 'copy', gmv: 46000, fee: 0.1 },
-  { id: 'biz', gmv: 38000, fee: 0.08 },
-  { id: 'growth', gmv: 32000, fee: 0.08 },
+  { id: 'design', gmv: 148000 },
+  { id: 'dev', gmv: 126000 },
+  { id: 'ai', gmv: 88000 },
+  { id: 'video', gmv: 54000 },
+  { id: 'copy', gmv: 46000 },
+  { id: 'biz', gmv: 38000 },
+  { id: 'growth', gmv: 32000 },
 ]
 
 const batches = [
@@ -41,16 +41,15 @@ export function AdminFinance() {
   const [tab, setTab] = useState('month')
 
   const totalGmv = revenueSeries.reduce((a, r) => a + r.gmv, 0)
-  const totalRevenue = revenueSeries.reduce((a, r) => a + r.revenue, 0)
   const totalOrders = revenueSeries.reduce((a, r) => a + r.orders, 0)
 
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="text-[20px] font-black tracking-[-0.02em] text-ink-900">抽成与结算</h1>
+          <h1 className="text-[20px] font-black tracking-[-0.02em] text-ink-900">结算与出款</h1>
           <p className="mt-1 text-[12px] text-ink-400">
-            服务商品抽成 10%、外包任务 8%，仅对已完成订单计费。退款订单不计抽成。
+            0 会员费 · 0 行政费 · 0 项目抽成（0 佣金）。已完成订单全额结算给认证会员，平台不抽取项目佣金。
           </p>
         </div>
         <Button variant="secondary" size="sm">
@@ -61,7 +60,7 @@ export function AdminFinance() {
       <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
         {[
           ['近 12 月 GMV', money(totalGmv, currency), '含全部成交'],
-          ['平台收入', money(totalRevenue, currency), `综合费率 ${((totalRevenue / totalGmv) * 100).toFixed(1)}%`],
+          ['认证会员结算', money(totalGmv, currency), '0 佣金，全额结算'],
           ['订单总数', num(totalOrders), '已完成订单'],
           ['客单价', money(totalGmv / totalOrders, currency), '较上月 +4.2%'],
         ].map(([l, v, h]) => (
@@ -77,11 +76,11 @@ export function AdminFinance() {
         <Card className="p-5">
           <div className="mb-3 flex items-center justify-between">
             <div>
-              <h2 className="text-[13.5px] font-extrabold text-ink-900">月度收入趋势</h2>
-              <p className="text-[10.5px] text-ink-300">平台抽成收入 · 单位美元</p>
+              <h2 className="text-[13.5px] font-extrabold text-ink-900">月度 GMV 趋势</h2>
+              <p className="text-[10.5px] text-ink-300">近 12 个月成交额 · 单位美元</p>
             </div>
             <Badge tone="ok">
-              <TrendingUp size={10} /> 持续增长
+              <TrendingUp size={10} /> 0 佣金
             </Badge>
           </div>
           <div className="h-[200px]">
@@ -91,13 +90,13 @@ export function AdminFinance() {
                 <XAxis dataKey="month" tickFormatter={monthLabel} tick={{ fontSize: 10, fill: '#8B9BAE' }} axisLine={false} tickLine={false} />
                 <YAxis tickFormatter={(v) => `${v / 1000}K`} tick={{ fontSize: 10, fill: '#8B9BAE' }} axisLine={false} tickLine={false} />
                 <Tooltip
-                  formatter={(v: any) => [`$${num(v)}`, '平台收入']}
+                  formatter={(v: any) => [`$${num(v)}`, 'GMV']}
                   labelFormatter={(m: any) => monthLabel(String(m))}
                   contentStyle={{ borderRadius: 10, border: '1px solid #E3E9F2' }}
                   itemStyle={{ fontSize: 12 }}
                   labelStyle={{ fontSize: 11, color: '#6B7E94' }}
                 />
-                <Line type="monotone" dataKey="revenue" stroke="#022A67" strokeWidth={2} dot={{ r: 2 }} isAnimationActive={false} />
+                <Line type="monotone" dataKey="gmv" stroke="#022A67" strokeWidth={2} dot={{ r: 2 }} isAnimationActive={false} />
               </LineChart>
             </ResponsiveContainer>
           </div>
@@ -105,7 +104,7 @@ export function AdminFinance() {
 
         <Card className="p-5">
           <div className="mb-3">
-            <h2 className="text-[13.5px] font-extrabold text-ink-900">分类 GMV 与抽成</h2>
+            <h2 className="text-[13.5px] font-extrabold text-ink-900">分类 GMV 分布</h2>
             <p className="text-[10.5px] text-ink-300">本月 · 单位美元</p>
           </div>
           <div className="h-[200px]">
@@ -156,9 +155,9 @@ export function AdminFinance() {
                 <tr className="border-b border-line bg-canvas/60 text-[10.5px] font-bold uppercase tracking-[0.08em] text-ink-400">
                   <th className="w-[16%] px-5 py-2.5">月份</th>
                   <th className="w-[24%] px-5 py-2.5 text-right">GMV</th>
-                  <th className="w-[22%] px-5 py-2.5 text-right">平台收入</th>
+                  <th className="w-[24%] px-5 py-2.5 text-right">认证会员结算</th>
                   <th className="w-[18%] px-5 py-2.5 text-right">订单数</th>
-                  <th className="w-[20%] px-5 py-2.5 text-right">综合费率</th>
+                  <th className="w-[18%] px-5 py-2.5 text-right">平台佣金</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-line-soft">
@@ -166,11 +165,9 @@ export function AdminFinance() {
                   <tr key={r.month} className="hover:bg-canvas/40">
                     <td className="px-5 py-2.5 font-semibold text-ink-900">{monthLabel(r.month)}</td>
                     <td className="px-5 py-2.5 text-right text-ink-600">{money(r.gmv, currency)}</td>
-                    <td className="px-5 py-2.5 text-right font-bold text-ink-900">{money(r.revenue, currency)}</td>
+                    <td className="px-5 py-2.5 text-right font-bold text-ink-900">{money(r.gmv, currency)}</td>
                     <td className="px-5 py-2.5 text-right text-ink-600">{num(r.orders)}</td>
-                    <td className="px-5 py-2.5 text-right text-ink-600">
-                      {((r.revenue / r.gmv) * 100).toFixed(1)}%
-                    </td>
+                    <td className="px-5 py-2.5 text-right text-ink-600">0%</td>
                   </tr>
                 ))}
               </tbody>
@@ -184,7 +181,7 @@ export function AdminFinance() {
                   <th className="w-[22%] px-5 py-2.5">分类</th>
                   <th className="w-[24%] px-5 py-2.5 text-right">GMV</th>
                   <th className="w-[16%] px-5 py-2.5 text-right">抽成比例</th>
-                  <th className="w-[22%] px-5 py-2.5 text-right">平台收入</th>
+                  <th className="w-[22%] px-5 py-2.5 text-right">认证会员结算</th>
                   <th className="w-[14%] px-5 py-2.5 text-right">占比</th>
                 </tr>
               </thead>
@@ -197,9 +194,9 @@ export function AdminFinance() {
                         {categories.find((x) => x.id === c.id)?.name}
                       </td>
                       <td className="px-5 py-2.5 text-right text-ink-600">{money(c.gmv, currency)}</td>
-                      <td className="px-5 py-2.5 text-right text-ink-600">{c.fee * 100}%</td>
+                      <td className="px-5 py-2.5 text-right text-ink-600">0%</td>
                       <td className="px-5 py-2.5 text-right font-bold text-ink-900">
-                        {money(c.gmv * c.fee, currency)}
+                        {money(c.gmv, currency)}
                       </td>
                       <td className="px-5 py-2.5 text-right">
                         <span className={cn('font-semibold text-ink-600')}>

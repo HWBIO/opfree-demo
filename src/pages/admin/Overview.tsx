@@ -41,12 +41,15 @@ export function AdminOverview() {
   const thisMonth = revenueSeries[revenueSeries.length - 1]
   const prev = revenueSeries[revenueSeries.length - 2]
   const gmvGrowth = ((thisMonth.gmv - prev.gmv) / prev.gmv) * 100
+  const avgOrder = thisMonth.gmv / thisMonth.orders
+  const prevAvgOrder = prev.gmv / prev.orders
+  const avgOrderGrowth = ((avgOrder - prevAvgOrder) / prevAvgOrder) * 100
   const pendingKyc = adminUsers.filter((u) => u.kyc === '待审核')
   const disputes = orders.filter((o) => o.status === 'disputed')
 
   const kpis = [
     { label: '本月 GMV', value: compact(thisMonth.gmv, currency), delta: `${gmvGrowth.toFixed(1)}%`, icon: CircleDollarSign, hint: `上月 ${compact(prev.gmv, currency)}` },
-    { label: '平台收入', value: compact(thisMonth.revenue, currency), delta: `${(((thisMonth.revenue - prev.revenue) / prev.revenue) * 100).toFixed(1)}%`, icon: TrendingUp, hint: '服务费 + 佣金' },
+    { label: '平均客单价', value: money(avgOrder, currency), delta: `${avgOrderGrowth.toFixed(1)}%`, icon: TrendingUp, hint: `上月 ${money(prevAvgOrder, currency)}` },
     { label: '本月订单', value: num(thisMonth.orders), delta: `${(((thisMonth.orders - prev.orders) / prev.orders) * 100).toFixed(1)}%`, icon: ShieldCheck, hint: `上月 ${num(prev.orders)} 单` },
     { label: '活跃认证会员', value: num(4120), delta: '3.4%', icon: Users, hint: '近 30 天有成交' },
   ]
@@ -128,15 +131,12 @@ export function AdminOverview() {
         <Card className="p-5">
           <div className="mb-4 flex items-center justify-between">
             <div>
-              <h2 className="text-[14px] font-extrabold text-ink-900">GMV 与平台收入</h2>
-              <p className="mt-0.5 text-[11px] text-ink-300">近 12 个月 · 单位：美元</p>
+              <h2 className="text-[14px] font-extrabold text-ink-900">GMV 趋势</h2>
+              <p className="mt-0.5 text-[11px] text-ink-300">近 12 个月 · 单位：美元 · 0 佣金，全额结算给认证会员</p>
             </div>
             <div className="flex items-center gap-3 text-[10.5px]">
               <span className="inline-flex items-center gap-1.5">
                 <span className="h-2 w-2 rounded-full bg-brand-600" /> GMV
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <span className="h-2 w-2 rounded-full bg-ink-900" /> 收入
               </span>
             </div>
           </div>
@@ -164,19 +164,8 @@ export function AdminOverview() {
                   axisLine={false}
                   tickLine={false}
                 />
-                <YAxis
-                  yAxisId="right"
-                  orientation="right"
-                  tickFormatter={(v) => `${v / 1000}K`}
-                  tick={{ fontSize: 10, fill: '#8B9BAE' }}
-                  axisLine={false}
-                  tickLine={false}
-                />
                 <Tooltip
-                  formatter={(v: any, name: any) => [
-                    `$${num(v)}`,
-                    name === 'gmv' ? 'GMV' : '平台收入',
-                  ]}
+                  formatter={(v: any) => [`$${num(v)}`, 'GMV']}
                   labelFormatter={(m: any) => monthLabel(String(m))}
                   contentStyle={{
                     borderRadius: 10,
@@ -195,16 +184,6 @@ export function AdminOverview() {
                   stroke="#022A67"
                   strokeWidth={2}
                   fill="url(#gmvFill)"
-                />
-                <Area
-                  type="monotone"
-                  yAxisId="right"
-                  dataKey="revenue"
-                  isAnimationActive={false}
-                  stroke="#3FA3DC"
-                  strokeWidth={1.5}
-                  fill="transparent"
-                  strokeDasharray="4 3"
                 />
               </AreaChart>
             </ResponsiveContainer>
@@ -297,31 +276,21 @@ export function AdminOverview() {
           </div>
         </Card>
 
-        {/* 分类构成 */}
+        {/* 收费口径 */}
         <Card className="p-5">
-          <h2 className="text-[14px] font-extrabold text-ink-900">收入构成</h2>
-          <p className="mt-0.5 text-[11px] text-ink-300">按业务模式拆分</p>
-          <div className="mt-4 space-y-3.5">
-            {[
-              { label: '服务商品成交费（10%）', value: 26800, pct: 71, tone: 'bg-brand-600' },
-              { label: '外包任务成交费（8%）', value: 8200, pct: 22, tone: 'bg-ink-900' },
-              { label: '认证会员增值服务订阅', value: 2600, pct: 7, tone: 'bg-brand-300' },
-            ].map((r) => (
-              <div key={r.label}>
-                <div className="flex items-center justify-between text-[11.5px]">
-                  <span className="text-ink-600">{r.label}</span>
-                  <span className="font-bold text-ink-900">{money(r.value, currency)}</span>
-                </div>
-                <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-line-soft">
-                  <div className={`h-full rounded-full ${r.tone}`} style={{ width: `${r.pct}%` }} />
-                </div>
-                <p className="mt-1 text-[10px] text-ink-300">占比 {r.pct}%</p>
+          <h2 className="text-[14px] font-extrabold text-ink-900">平台收费项</h2>
+          <p className="mt-0.5 text-[11px] text-ink-300">统一 0 佣金口径</p>
+          <div className="mt-4 divide-y divide-line-soft">
+            {['会员费', '行政费', '项目抽成'].map((label) => (
+              <div key={label} className="flex items-center justify-between py-3 text-[12px]">
+                <span className="text-ink-600">{label}</span>
+                <span className="font-bold text-ink-900">{money(0, currency)}</span>
               </div>
             ))}
           </div>
           <div className="mt-5 flex items-center justify-between rounded-[10px] bg-canvas/70 px-3.5 py-3">
-            <span className="text-[11.5px] text-ink-500">本月收入合计</span>
-            <span className="text-[16px] font-black text-ink-900">{money(37600, currency)}</span>
+            <span className="text-[11.5px] text-ink-500">本月成交额（全额结算给认证会员）</span>
+            <span className="text-[16px] font-black text-ink-900">{money(thisMonth.gmv, currency)}</span>
           </div>
         </Card>
       </div>

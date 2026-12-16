@@ -38,6 +38,8 @@ jobs:
         run: npm run build
         env:
           VITE_BASE_PATH: /opfree-demo/
+          # 演示站（github.io）不被搜索引擎收录；正式官网构建不设此变量
+          VITE_NOINDEX: '1'
 
       # GitHub Pages 无 SPA 回退：把 index.html 复制成 404.html，深链刷新由它接管
       - name: SPA fallback (404.html)

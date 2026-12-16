@@ -1,6 +1,6 @@
 # OPFree
 
-双模式自由职业交易平台（任务外包网站）前端高保真工程。
+OPFree 官网前端高保真工程：面向青年 OPC（一人公司）与 Freelancer 的在线社区与全球对接平台，立足湾港澳，链接内地与东盟，面向全球。
 
 - **业务参照**：Fiverr/tabao式“服务商品”、发案+接案+里程碑托管
 - **视觉参照**：科技感：亮白底、大留白、细边框卡片、极小阴影、小号大写英文标签；配色：OPFree品牌四色
@@ -18,6 +18,14 @@
 - **logo 资产**：`public/brand/opfree-lockup.png`（浅底）、`opfree-lockup-light.png`（深底）、`opfree-mark.png`（仅图形）、`opfree-mark-512.png`、`public/favicon.png`
 - **用法**：`import { Logo, LogoMark } from '../shared/Logo'` → `<Logo height={30} />` / `<Logo variant="light" />`
 - **双轨色彩语义**：服务商品轨＝深蓝，外包任务轨＝橙，红只用于紧迫/风险（逾期、争议、退款）
+
+## 品牌文案与收费口径（全站统一）
+
+- **主 Slogan**：`让本地人才，接全球项目`（暂不设副 Slogan）
+- **定位**：青年 OPC（一人公司）× Freelancer 发展平台 / 在线社区 · 全球对接；立足湾港澳，链接内地与东盟，面向全球
+- **收费口径**：`0 会员费 · 0 行政费 · 0 项目抽成（0 佣金）`。`BRAND.commissionService` / `BRAND.commissionTask` 均为 0；订单 `fee`、会员中心收入结算、运营后台概览与结算页均按 0 佣金展示。旧 localStorage 订单加载时自动将 `fee` 归零。
+- **SEO**：正式域名为 `https://opfree.net`。`index.html` 提供默认 title / description / canonical / OG / Organization+WebSite JSON-LD；公共主频道通过 `lib/seo.ts` 的 `usePageMeta` 写入路由级标题、描述与 canonical；`public/robots.txt`、`public/sitemap.xml` 已按正式域名配置。演示站部署（GitHub Actions）注入 `VITE_NOINDEX=1` 自动加 `noindex,nofollow`；正式官网构建不要设置该变量。上线前仍需预渲染（SSG）以适配不执行 JS 的中国搜索引擎。
+- **暂缓内容**：官方介绍文档中的顾问/合作伙伴名单、RWA·Token 相关内容按合规要求暂不上线。
 
 ## 启动
 
@@ -37,7 +45,7 @@ npm run build    # 产物在 dist/
 
 | 路由 | 页面 |
 |---|---|
-| `/` | 首页（首屏双模式搜索、双轨入口、精选服务 8 条、在招外包任务 8 条、专家会员、数据、评价、CTA） |
+| `/` | 首页（首屏双模式搜索 + 首屏信任条、双轨入口、精选服务 8 条、在招外包任务 8 条、专家会员、三零承诺、评价、CTA） |
 | `/ask` | **Wade 对话式检索**（意图解析 → 理解标签 → 服务/任务/人才结果 → 可多轮追问） |
 | `/services` | 服务市场（分类/预算/在线/工期筛选 + 排序 + 搜索） |
 | `/services/:id` | 服务详情（画廊封面、三档套餐切换、交付清单、FAQ、评价、下单弹窗） |
@@ -51,7 +59,7 @@ npm run build    # 产物在 dist/
 | `/u/:username` | 会员主页（可靠性指标、在售服务、作品集、评价） |
 | `/news` | OPC 资讯（内容类型一级筛选；置顶大图卡 + 左图右文「图 + 标 + 导语」信息流） |
 | `/news/:id` | 资讯详情（发文机关/来源、日期、原文外链、摘要区图片橱窗/视频容器、分节正文、补贴高亮、同类条目；公开可读） |
-| `/about` | 关于我们（双轨对比表、托管流程、费用、7 分类、四步流程、FAQ；旧 `/how-it-works` 自动 301 到此处） |
+| `/about` | 关于我们（定位首屏、双轨对比表、托管流程、0 佣金费用、7 分类、四步流程、FAQ；旧 `/how-it-works` 自动 301 到此处） |
 | `/login` `/register` | 登录 / 注册 |
 
 **详情页 / 发布页访问控制**
@@ -107,7 +115,7 @@ npm run build    # 产物在 dist/
 
 **运营后台**（`/admin/*`）
 
-运营概览（GMV/收入 KPI + 双轴趋势图 + 分类柱状图）· 用户与认证 · 服务审核 · 订单仲裁 · 抽成与结算（月份/分类/批次三视图）· 提现审批
+运营概览（GMV/客单价 KPI + GMV 趋势图 + 分类柱状图 + 平台收费项）· 用户与认证 · 服务审核 · 订单仲裁 · 结算与出款（月份/分类/批次三视图，0 佣金口径）· 提现审批
 
 ## 架构
 
@@ -189,7 +197,7 @@ src/
 - **封面双模式**：`EventCover`（`components/shared/visuals.tsx`）接受 `src`。
   - **有真实头图**（`EventItem.cover`）：卡片按 16:9 `object-cover` 裁切（海报比例 1.7 左右，几乎不丢内容）；详情页 21:9 横幅比海报更扁，改用「模糊铺底 + `object-contain`」，海报完整呈现、不切掉时间地点。容器尺寸一律不动。
   - **无图或加载失败**：回落品牌四色构图——细网格 + 双径向光晕 + 日期块 + 巨型英文肌理，按文案散列换位。
-  - 现有 6 场活动均已配外链头图（36kr CDN / 活动行 CDN）；换图只改 `cover` 字段，`coverTone` 作为兜底背景色保留。
+  - 现有 7 场活动均已配站内头图（`public/events/covers/`）；换图只改 `cover` 字段，`coverTone` 作为兜底背景色保留。
 - **报名**：纯前端演示，点击后名额 +1、按钮转「已报名」并出现成功提示；无真实票务与短信。
 
 ## 「关于我们」视频位

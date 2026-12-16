@@ -1,9 +1,8 @@
 import { useEffect, useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { ArrowRight, Check, Eye, EyeOff, Mail, ShieldCheck, Wallet } from 'lucide-react'
-import { platformStats } from '../lib/mock'
 import { useStore } from '../lib/store'
-import { cn, num } from '../lib/utils'
+import { cn } from '../lib/utils'
 import { Button } from '../components/ui/Button'
 import { Field, Input } from '../components/ui/Field'
 import { Logo } from '../components/shared/Logo'
@@ -99,14 +98,14 @@ export function Login() {
         desc: 'OPFree 同时支持买服务与发外包任务两种方式，资金全程托管，验收通过才放款。',
         points: [
           '明码标价的服务包，价格与交付物全部可查',
-          '发一条外包任务，平均 4 小时收到第一份报价',
-          '里程碑托管，钱不经过任何一方的手',
-          '交付争议可申请平台仲裁，平均 3 个工作日',
+          '发一条外包任务，认证会员带着方案来报价',
+          '里程碑托管，验收通过才放款',
+          '交付争议可申请平台仲裁',
         ],
         stat: [
-          ['认证会员', num(platformStats.freelancers)],
-          ['在售服务', num(platformStats.services)],
-          ['满意度', `${platformStats.satisfaction}%`],
+          ['会员费', '0'],
+          ['行政费', '0'],
+          ['项目抽成', '0'],
         ],
       }}
     >
@@ -260,16 +259,17 @@ export function Register() {
     <AuthShell
       side={{
         title: '注册只要一分钟，剩下的交给流程',
-        desc: '无论你是想找人干活，还是想接活赚钱，同一个账号两种身份都能开。',
+        desc: '面向青年 OPC 与 Freelancer，同一个账号既能找人干活，也能上架服务、接跨境外包。',
         points: [
           '邮箱验证码注册，一个账号买家与认证会员身份都能开',
-          '卖家：发任务单免费，报价免费，成交才产生费用',
-          '认证会员：上架服务、投标外包任务，成交收 8–10% 服务费',
+          '买家：发布任务单免费，报价免费，0 会员费',
+          '认证会员：上架服务、投标外包任务，0 项目抽成',
           '资金托管 + 里程碑放款，双方都有保障',
         ],
         stat: [
-          ['平均交付', `${platformStats.avgDelivery} 天`],
-          ['复购率', '58%'],
+          ['会员费', '0'],
+          ['行政费', '0'],
+          ['项目抽成', '0'],
         ],
       }}
     >
@@ -398,7 +398,7 @@ export function Register() {
                 }}
                 className="mt-[3px] h-3.5 w-3.5 accent-brand-600"
               />
-              我已阅读并同意《服务条款》与《隐私政策》，理解平台仅在成交时收取 8–10% 服务费。
+              我已阅读并同意《服务条款》与《隐私政策》，理解平台实行 0 会员费 · 0 行政费 · 0 项目抽成（0 佣金）。
             </label>
             {errors.agree && <p className="mt-1.5 text-[12px] text-danger">{errors.agree}</p>}
           </div>

@@ -12,6 +12,7 @@ import {
 import { ChannelHead, EmptyState } from '../components/ui/primitives'
 import { NewsCover } from '../components/shared/NewsCover'
 import { cn } from '../lib/utils'
+import { usePageMeta } from '../lib/seo'
 
 const kindFilters: Array<{ id: 'all' | NewsKind; label: string }> = [
   { id: 'all', label: '全部' },
@@ -130,6 +131,12 @@ function NewsRow({ item }: { item: NewsItem }) {
 }
 
 export function News() {
+  usePageMeta({
+    title: 'OPC政策资讯 · 全国OPC扶持政策与创业指南 – OPFree',
+    description:
+      '全国 OPC（一人公司）扶持政策原文，粤港澳大湾区、港澳与东盟创业补贴、税务合规与项目访谈。政策看原文，不看二手解读。',
+    path: '/news',
+  })
   const [kind, setKind] = useState<'all' | NewsKind>('all')
 
   const list = useMemo(
@@ -152,7 +159,7 @@ export function News() {
           <ChannelHead
             eyebrow="OPC Information"
             title="OPC资讯"
-            desc="全国各地 OPC 扶持政策原文，加上转载的项目访谈与行业观察。政策看原文，不看二手解读。"
+            desc="全国 OPC（一人公司）扶持政策原文，粤港澳大湾区、港澳与东盟创业补贴、税务合规与项目访谈。政策看原文，不看二手解读。"
           />
 
           {/* 一级筛选：只保留内容类型，胶囊样式与专家会员一致 */}

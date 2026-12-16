@@ -7,6 +7,7 @@ import { cn, num } from '../lib/utils'
 import { Badge, ChannelHead, ChannelSearch, EmptyState } from '../components/ui/primitives'
 import { TaskRow } from '../components/shared/cards'
 import { CategoryIcon } from '../components/shared/visuals'
+import { usePageMeta } from '../lib/seo'
 
 /** 一级分类：互斥单选。全部 / 外包（任务单）/ 兼职 / 全职
     其中「外包」按 kind 判定，「兼职 / 全职」只看招聘职位，四者互不重叠 */
@@ -25,6 +26,12 @@ const sorts = [
 ]
 
 export function Tasks() {
+  usePageMeta({
+    title: '跨境外包任务与远程工作大厅 – OPFree',
+    description:
+      '汇集粤港澳大湾区、内地与东盟企业的真实外包项目、远程全职、兼职与实习机会。免费发布、免费投标、0 项目抽成。',
+    path: '/tasks',
+  })
   const { tasks } = useStore()
   const [params, setParams] = useSearchParams()
   const rawType = params.get('type')
@@ -120,8 +127,9 @@ export function Tasks() {
         <div className="wrap py-6 md:py-9">
           {/* 与服务市场、专家会员共用 ChannelHead：标题在左、搜索框在右，同一行居中对齐 */}
           <ChannelHead
-            eyebrow="all jobs"
+            eyebrow="Work hall"
             title="工作大厅"
+            desc="汇集粤港澳大湾区、内地与东盟企业的真实外包项目、远程全职、兼职与实习机会。免费发布、免费投标、0 项目抽成。"
             search={
               <ChannelSearch
                 value={keyword}

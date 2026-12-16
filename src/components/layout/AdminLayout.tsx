@@ -19,7 +19,7 @@ const items: { to: string; label: string; icon: LucideIcon; end?: boolean }[] = 
   { to: '/admin/users', label: '用户与认证', icon: Users },
   { to: '/admin/services', label: '服务审核', icon: ShieldCheck },
   { to: '/admin/orders', label: '订单仲裁', icon: Gavel },
-  { to: '/admin/finance', label: '抽成与结算', icon: BarChart3 },
+  { to: '/admin/finance', label: '结算与出款', icon: BarChart3 },
   { to: '/admin/payouts', label: '提现审批', icon: Wallet },
 ]
 

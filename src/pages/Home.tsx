@@ -10,8 +10,8 @@ import {
   Zap,
 } from 'lucide-react'
 import { useStore } from '../lib/store'
-import { platformStats, reviews, sellers } from '../lib/mock'
-import { num } from '../lib/utils'
+import { BRAND, reviews, sellers } from '../lib/mock'
+import { usePageMeta } from '../lib/seo'
 import { ButtonLink } from '../components/ui/Button'
 import { Card, SectionHeading, Stars, Stat } from '../components/ui/primitives'
 import { ServiceCard, SellerCard, TaskCard } from '../components/shared/cards'
@@ -22,6 +22,12 @@ import { HOMEBANNERS } from '../lib/banners'
 import { useMemberBarState } from '../components/shared/MemberBar'
 
 export function Home() {
+  usePageMeta({
+    title: 'OPFree 青年OPC×Freelancer发展平台｜让本地人才，接全球项目',
+    description:
+      'OPFree 是面向青年 OPC（一人公司）与 Freelancer 的全球对接平台，立足湾港澳、链接内地与东盟。0 会员费 · 0 行政费 · 0 项目抽成（0 佣金），提供跨境外包项目、远程全职/兼职实习、认证会员服务、创业政策资讯与活动，帮助本地人才接全球项目。',
+    path: '/',
+  })
   const { services, tasks, sellerOf } = useStore()
   const { visible: memberBar } = useMemberBarState()
   const navigate = useNavigate()
@@ -49,16 +55,15 @@ export function Home() {
           <div className="fade-up flex h-full flex-col">
             {/* 品牌名要保持 OPFree 大小写，所以不用 .eyebrow（它带 uppercase） */}
             <span className="inline-block text-[11.5px] font-bold tracking-[0.16em] text-brand-600">
-              OPFree 在线社区
+              OPFree 在线社区 · 全球对接
             </span>
             <h1 className="mt-5 text-[38px] font-black leading-[1.12] tracking-[-0.035em] text-ink-900 sm:text-[52px]">
-              让天下没有
+              让本地人才，
               <br />
-              <span className="text-brand-600">闲置的人才</span>
+              <span className="text-brand-600">接全球项目</span>
             </h1>
             <p className="mt-5 max-w-[30rem] text-[15px] leading-[1.85] text-ink-400">
-              我们致力于用互联网、AI 和 FinTech 技术，为全球 OPC／创业者提供外包任务交易、招聘求职、创业服务。
-              帮助人才放大智力价值。
+              {BRAND.positioning}
             </p>
 
             {/* 搜索：交给 Wade 做意图识别，提交后进对话页。
@@ -74,7 +79,7 @@ export function Home() {
                 </span>
                 <span className="shrink-0 text-[12.5px] font-bold text-white">问问wade</span>
                 <span className="min-w-0 truncate text-[11.5px] text-white/55">
-                  接任务、找专家、创业？
+                  找跨境项目、找认证会员、查创业政策？
                 </span>
               </div>
 
@@ -123,18 +128,32 @@ export function Home() {
             className="fade-up order-first h-full lg:order-none"
           />
         </div>
+        {/* 首屏下方信任条：三零承诺 + 托管 + 地域 */}
+        <div className="border-t border-white/60 bg-white/55">
+          <div className="wrap flex flex-wrap items-center gap-x-6 gap-y-2 py-3 text-[12px] text-ink-500">
+            <span className="inline-flex items-center gap-1.5">
+              <CheckCircle2 size={13} className="text-ok" /> {BRAND.pricingTagline}
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <CheckCircle2 size={13} className="text-ok" /> 资金托管 · 验收放款
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <CheckCircle2 size={13} className="text-ok" /> 立足湾港澳 · 链接内地与东盟 · 面向全球
+            </span>
+          </div>
+        </div>
       </section>
 
       {/* ── 精选服务 ── */}
       <section className="border-b border-line bg-canvas/40">
         <div className="wrap py-14">
           <SectionHeading
-            eyebrow="Curated services"
-            title="本周精选服务"
-            desc="按成交满意度、交付准时率与复购率综合排序，每周更新一次。"
+            eyebrow="Service marketplace"
+            title="服务市场：明码标价的跨境专业服务"
+            desc="设计、开发、AI、内容与营销等跨境服务，价格与交付物全部可查；0 会员费 · 0 行政费 · 0 项目抽成（0 佣金）。"
             action={
               <ButtonLink to="/services" variant="secondary" size="sm">
-                全部 {num(platformStats.services)} 项服务 <ArrowRight size={14} />
+                进入服务市场 <ArrowRight size={14} />
               </ButtonLink>
             }
           />
@@ -150,13 +169,12 @@ export function Home() {
       <section className="border-b border-line">
         <div className="wrap py-14">
           <SectionHeading
-            eyebrow="all jobs"
-            eyebrowCase="none"
-            title="正在招人的外包任务"
-            desc="任务单公开发布，报价免费。投递时附上你最相关的两个案例，回复率会高很多。"
+            eyebrow="Work hall"
+            title="工作大厅：跨境外包项目与远程机会"
+            desc="汇集粤港澳大湾区、内地与东盟企业的真实外包项目、远程全职与兼职实习。免费发布、免费投标，中标不抽成。"
             action={
               <ButtonLink to="/tasks" variant="secondary" size="sm">
-                工作大厅 <ArrowRight size={14} />
+                进入工作大厅 <ArrowRight size={14} />
               </ButtonLink>
             }
           />
@@ -173,11 +191,11 @@ export function Home() {
         <div className="wrap py-14">
           <SectionHeading
             eyebrow="Verified talents"
-            title="实名核验的认证会员"
+            title="专家会员：实名核验的青年 OPC 与 Freelancer"
             desc="身份、收款账户与历史交付全部核验。评分只来自真实成交订单，不接受刷单。"
             action={
               <ButtonLink to="/talents" variant="secondary" size="sm">
-                专家会员 <ArrowRight size={14} />
+                查看专家会员 <ArrowRight size={14} />
               </ButtonLink>
             }
           />
@@ -189,13 +207,13 @@ export function Home() {
         </div>
       </section>
 
-      {/* ── 数据 ── */}
+      {/* ── 三零承诺（替代未核实的平台数字） ── */}
       <section className="border-b border-line bg-canvas/50">
         <div className="wrap py-14">
           <div className="grid gap-4 sm:grid-cols-3">
-            <Stat label="认证会员" value={num(platformStats.freelancers)} hint="覆盖 43 个国家与地区" icon={<Users size={16} />} tone="brand" />
-            <Stat label="在售服务" value={num(platformStats.services)} hint="全部经过人工审核" icon={<Layers size={16} />} />
-            <Stat label="本月在招外包" value={num(platformStats.tasksOpen)} hint="平均收到 9 份报价" icon={<Zap size={16} />} />
+            <Stat label="会员费" value="0" hint="注册、浏览、搜索不收会员费" icon={<Users size={16} />} tone="brand" />
+            <Stat label="行政费" value="0" hint="发布任务单、上架服务不收行政费" icon={<Layers size={16} />} />
+            <Stat label="项目抽成" value="0" hint="成交不抽佣，认证会员全额保留劳动报酬" icon={<Zap size={16} />} />
           </div>
         </div>
       </section>
@@ -255,15 +273,10 @@ export function Home() {
                 价格、工期、交付物全部明码标价。适合边界清晰、想马上开工的任务单。
               </p>
               <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-1.5 border-t border-line-soft pt-4 text-[12px] text-ink-400">
-                <span className="whitespace-nowrap">
-                  <b className="text-[15px] text-ink-900">{num(platformStats.services)}</b> 项服务
-                </span>
-                <span className="whitespace-nowrap">
-                  <b className="text-[15px] text-ink-900">{num(platformStats.freelancers)}</b> 位认证会员
-                </span>
-                <span className="whitespace-nowrap">
-                  平均 <b className="text-[15px] text-ink-900">{platformStats.avgDelivery}</b> 天交付
-                </span>
+                <span className="whitespace-nowrap">明码标价</span>
+                <span className="whitespace-nowrap">资金托管</span>
+                <span className="whitespace-nowrap">验收放款</span>
+                <span className="whitespace-nowrap">0 项目抽成</span>
               </div>
             </div>
           </Link>
@@ -289,15 +302,10 @@ export function Home() {
                 描述模糊、预算弹性大的任务单走这条。免费发布，收到报价后再决定要不要开工。
               </p>
               <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-1.5 border-t border-white/10 pt-4 text-[12px] text-white/50">
-                <span className="whitespace-nowrap">
-                  <b className="text-[15px] text-white">{num(platformStats.tasksOpen)}</b> 个在招
-                </span>
-                <span className="whitespace-nowrap">
-                  平均 <b className="text-[15px] text-white">9</b> 份报价
-                </span>
-                <span className="whitespace-nowrap">
-                  首份报价 <b className="text-[15px] text-white">4h</b> 内
-                </span>
+                <span className="whitespace-nowrap">免费发布</span>
+                <span className="whitespace-nowrap">免费报价</span>
+                <span className="whitespace-nowrap">资金托管</span>
+                <span className="whitespace-nowrap">中标不抽成</span>
               </div>
             </div>
           </Link>
@@ -307,30 +315,30 @@ export function Home() {
       {/* ── 底部 CTA ── */}
       <section className="mesh-blue">
         <div className="wrap py-20 text-center">
-          <span className="eyebrow">Start in minutes</span>
+          <span className="eyebrow">Join OPFree</span>
           <h2 className="mx-auto mt-4 max-w-2xl text-[30px] font-black tracking-[-0.03em] text-ink-900 sm:text-[40px]">
-            今天就把那件拖了三个月的事交出去
+            现在，让第一个机会发生
           </h2>
           <p className="mx-auto mt-4 max-w-xl text-[14.5px] leading-relaxed text-ink-400">
-            发布任务单免费，报价免费，只有成交才收服务费。不满意可申请仲裁退款。
+            0 会员费 · 0 行政费 · 0 项目抽成（0 佣金）；发布任务单、上架服务、投标报价全部免费。资金托管、里程碑验收，不满意可申请仲裁。
           </p>
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
             <ButtonLink to="/publish" size="lg">
               发布任务单 <ArrowRight size={16} />
             </ButtonLink>
-            <ButtonLink to="/services" variant="secondary" size="lg">
-              先看看服务
+            <ButtonLink to="/register" variant="secondary" size="lg">
+              成为认证会员
             </ButtonLink>
           </div>
           <p className="mt-6 inline-flex items-center gap-4 text-[12px] text-ink-300">
             <span className="inline-flex items-center gap-1.5">
-              <CheckCircle2 size={13} className="text-ok" /> 无需信用卡
+              <CheckCircle2 size={13} className="text-ok" /> 0 会员费
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <CheckCircle2 size={13} className="text-ok" /> 3 分钟发布
+              <CheckCircle2 size={13} className="text-ok" /> 0 项目抽成
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <CheckCircle2 size={13} className="text-ok" /> 不满意可退款
+              <CheckCircle2 size={13} className="text-ok" /> 资金托管
             </span>
           </p>
         </div>

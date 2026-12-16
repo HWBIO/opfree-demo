@@ -162,7 +162,7 @@ export function Portfolio() {
         open={open}
         onClose={() => setOpen(false)}
         title={items.some((p) => p.id === editing?.id) ? '编辑案例' : '添加案例'}
-        desc="案例图片用于演示站点，此处不接入真实上传。"
+        desc="案例图片当前不接入真实上传。"
         footer={
           <>
             <Button variant="ghost" onClick={() => setOpen(false)}>

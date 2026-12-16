@@ -4,6 +4,7 @@ import { events } from '../lib/mock'
 import { ChannelHead, EmptyState } from '../components/ui/primitives'
 import { EventCard } from '../components/shared/cards'
 import { cn } from '../lib/utils'
+import { usePageMeta } from '../lib/seo'
 
 const filters = [
   { id: 'all', label: '全部' },
@@ -14,6 +15,12 @@ const filters = [
 type FilterId = (typeof filters)[number]['id']
 
 export function Events() {
+  usePageMeta({
+    title: '粤港澳大湾区创业活动与创业比赛 – OPFree',
+    description:
+      '跨境创业比赛、AI 实训营、城市开放日、企业需求对接会与青年社群。连接导师、企业与同路人。',
+    path: '/events',
+  })
   const [filter, setFilter] = useState<FilterId>('all')
 
   const list = useMemo(() => {
@@ -34,7 +41,7 @@ export function Events() {
           <ChannelHead
             eyebrow="Event"
             title="参加活动"
-            desc="线下沙龙、线上工作坊与行业分享会。OPFree 把认证会员和用工方放到同一个场子里见面聊，比在聊天框里猜任务单快得多。"
+            desc="跨境创业比赛、AI 实训营、城市开放日、企业需求对接会与青年社群。连接导师、企业与同路人。"
           />
 
           {/* 分类胶囊：与专家会员一致的筛选组合 */}

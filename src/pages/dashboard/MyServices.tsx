@@ -17,7 +17,7 @@ export function MyServices() {
   const [open, setOpen] = useState(false)
   const [form, setForm] = useState({ title: '', price: '', days: '7', cat: 'design', desc: '' })
 
-  const revenue = mine.reduce((a, s) => a + s.price * s.orders * 0.9, 0)
+  const revenue = mine.reduce((a, s) => a + s.price * s.orders, 0)
 
   return (
     <div className="space-y-5">
@@ -26,7 +26,7 @@ export function MyServices() {
           <div className="hidden md:block"><span className="eyebrow">My services</span></div>
           <h1 className="text-[20px] font-black tracking-[-0.03em] text-ink-900 md:mt-2.5 md:text-[24px]">我的服务</h1>
           <p className="mt-1.5 hidden text-[12.5px] text-ink-400 md:block">
-            服务上架免费，成交后收 10% 服务费。修改价格不会影响已进行中的订单。
+            服务上架免费，成交后 0 项目抽成。修改价格不会影响已进行中的订单。
           </p>
         </div>
         <Button onClick={() => setOpen(true)}>
@@ -37,7 +37,7 @@ export function MyServices() {
       <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
         <Stat label="在售服务" value={mine.length - paused.length} hint={`共 ${mine.length} 项，${paused.length} 项已下架`} />
         <Stat label="累计成交" value={num(mine.reduce((a, s) => a + s.orders, 0))} hint="近 24 个月" />
-        <Stat label="累计收入" value={money(revenue, currency)} hint="已扣除平台服务费" tone="brand" />
+        <Stat label="累计收入" value={money(revenue, currency)} hint="按成交全额结算" tone="brand" />
         <Stat label="平均评分" value="4.9" hint={`${num(mine.reduce((a, s) => a + s.reviews, 0))} 条评价`} />
       </div>
 
@@ -109,7 +109,7 @@ export function MyServices() {
             <Users size={14} className="text-brand-600" /> 外包竞标也能赚钱
           </p>
           <p className="mt-1 text-[12px] text-ink-400">
-            除了挂服务，你也可以去工作大厅投标。中标后按 8% 收取服务费，未中标不收费。
+            除了挂服务，你也可以去工作大厅投标。中标后平台不抽成，未中标不收费。
           </p>
         </div>
         <Link

@@ -4,6 +4,7 @@ import { NEWS_KIND_LABEL, news, newsById, newsDateLabel, type NewsItem } from '.
 import { ButtonLink } from '../components/ui/Button'
 import { EmptyState } from '../components/ui/primitives'
 import { MediaShowcase } from '../components/shared/MediaShowcase'
+import { usePageMeta } from '../lib/seo'
 
 const kindChip: Record<NewsItem['kind'], string> = {
   policy: 'border-brand-200 bg-brand-50 text-brand-700',
@@ -14,6 +15,11 @@ const kindChip: Record<NewsItem['kind'], string> = {
 export function NewsDetail() {
   const { id } = useParams()
   const item = id ? newsById(id) : undefined
+  usePageMeta({
+    title: item ? `${item.title} – OPFree OPC资讯` : '资讯未找到 – OPFree',
+    description: item?.intro ?? 'OPC（一人公司）扶持政策原文、创业补贴与项目访谈。',
+    path: item ? `/news/${item.id}` : '/news',
+  })
 
   if (!item) {
     return (

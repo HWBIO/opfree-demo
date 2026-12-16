@@ -368,10 +368,8 @@ export function SiteFooter() {
             <p className="mt-4 max-w-xs text-[13px] leading-relaxed text-ink-400">
               {BRAND.desc}
             </p>
-            <p className="mt-4 text-[12px] text-ink-300">
-              平台服务费：服务商品 {BRAND.commissionService * 100}% · 外包任务{' '}
-              {BRAND.commissionTask * 100}%
-            </p>
+            <p className="mt-4 text-[12px] font-semibold text-ink-500">{BRAND.pricingTagline}</p>
+            <p className="mt-1.5 text-[11.5px] leading-relaxed text-ink-300">{BRAND.regionLine}</p>
           </div>
           {cols.map((c) => (
             <div key={c.title}>
@@ -394,7 +392,7 @@ export function SiteFooter() {
           ))}
         </div>
         <div className="mt-12 flex flex-col gap-3 border-t border-line pt-6 text-[12px] text-ink-300 sm:flex-row sm:items-center sm:justify-between">
-          <p>© 2026 {BRAND.nameEn} · 演示站点，全部数据为模拟内容</p>
+          <p>© 2026 {BRAND.nameEn} · 青年 OPC × Freelancer 发展平台</p>
           <p className="flex items-center gap-4">
             <span className="flex items-center gap-2">
               <button

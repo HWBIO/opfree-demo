@@ -9,6 +9,7 @@ import { Badge, ChannelHead, ChannelSearch, EmptyState } from '../components/ui/
 import { ServiceCard } from '../components/shared/cards'
 import { CategoryIcon } from '../components/shared/visuals'
 import { Toggle } from '../components/ui/Field'
+import { usePageMeta } from '../lib/seo'
 
 const sorts = [
   { id: 'recommend', label: '综合推荐' },
@@ -26,6 +27,12 @@ const priceBands = [
 ]
 
 export function Services() {
+  usePageMeta({
+    title: '跨境专业服务市场｜设计开发AI外包 – OPFree',
+    description:
+      '设计、开发、AI、内容、营销等跨境专业服务，明码标价、资金托管、验收放款。0 会员费 · 0 行政费 · 0 项目抽成（0 佣金）。',
+    path: '/services',
+  })
   const { services, sellerOf, currency } = useStore()
   const [params, setParams] = useSearchParams()
   const cat = params.get('cat') ?? 'all'
@@ -88,10 +95,12 @@ export function Services() {
         <div className="wrap py-6 md:py-10">
           <ChannelHead
             eyebrow="Service marketplace"
-            title={activeCat ? activeCat.name : '全部服务'}
+            title={activeCat ? activeCat.name : '服务市场'}
             desc={
               <>
-                {activeCat ? activeCat.desc : '明码标价的专业服务，价格与交付物全部可查'}
+                {activeCat
+                  ? `${activeCat.desc} · 0 项目抽成`
+                  : '设计、开发、AI、内容、营销等跨境专业服务，明码标价、资金托管、验收放款。0 会员费 · 0 行政费 · 0 项目抽成（0 佣金）。'}
                 <span className="ml-2 text-ink-300">共 {num(filtered.length)} 项</span>
               </>
             }

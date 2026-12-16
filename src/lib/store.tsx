@@ -169,7 +169,8 @@ function load(): Persisted {
     return {
       services: parsed.services ?? base.services,
       tasks: mergeJobs(parsed.tasks ?? base.tasks),
-      orders: parsed.orders ?? base.orders,
+      // 0 佣金口径：兼容旧本地缓存里的订单，平台佣金统一归零
+      orders: (parsed.orders ?? base.orders).map((o) => ({ ...o, fee: 0 })),
       conversations: parsed.conversations ?? base.conversations,
       pendingServices: parsed.pendingServices ?? base.pendingServices,
       adminUsers: parsed.adminUsers ?? base.adminUsers,
@@ -243,7 +244,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
         sellerId: service.sellerId,
         buyerName: '我',
         amount,
-        fee: Math.round(amount * 0.1),
+        fee: 0,
         status: 'pending',
         createdAt: new Date().toISOString(),
         dueAt: new Date(Date.now() + pkg.days * 86400000).toISOString(),

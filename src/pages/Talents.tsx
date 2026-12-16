@@ -5,6 +5,7 @@ import { sellers } from '../lib/mock'
 import { Card, ChannelHead, ChannelSearch, EmptyState, SectionHeading } from '../components/ui/primitives'
 import { SellerCard } from '../components/shared/cards'
 import { cn } from '../lib/utils'
+import { usePageMeta } from '../lib/seo'
 
 const filters = [
   { id: 'all', label: '全部' },
@@ -28,6 +29,12 @@ const skillMap: Record<string, string[]> = {
 }
 
 export function Talents() {
+  usePageMeta({
+    title: '认证会员 · 青年OPC与Freelancer专家库 – OPFree',
+    description:
+      '实名核验的青年 OPC 与 Freelancer，覆盖设计、开发、AI、内容、营销与金融等技能。看作品集与真实成交评价，直接合作。',
+    path: '/talents',
+  })
   const [params, setParams] = useSearchParams()
   const [filter, setFilter] = useState('all')
   const q = params.get('q') ?? ''
@@ -67,7 +74,7 @@ export function Talents() {
           <ChannelHead
             eyebrow="Verified talents"
             title="专家会员"
-            desc="身份、收款账户与历史交付全部人工核验。评分只来自真实成交订单，不接受刷单，也不接受用「刷量」换来的等级。"
+            desc="实名核验的青年 OPC 与 Freelancer，覆盖设计、开发、AI、内容、营销与金融等技能。看作品集与真实成交评价，直接合作。"
             search={
               <ChannelSearch
                 value={keyword}
@@ -120,7 +127,7 @@ export function Talents() {
 
         <Card className="mt-8 flex flex-col items-start justify-between gap-4 p-6 sm:flex-row sm:items-center">
           <div>
-            <SectionHeading eyebrow="Join as a talent" title="你也是认证会员？" desc="上架服务、接外包报价，成交才收 8–10% 服务费。" />
+            <SectionHeading eyebrow="Join as a talent" title="你也是认证会员？" desc="上架服务、接外包报价，0 会员费 · 0 行政费 · 0 项目抽成（0 佣金）。" />
           </div>
           <Link
             to="/register"

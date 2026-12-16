@@ -27,7 +27,7 @@ function SupportWidget() {
             >
               <MessageCircle size={13} /> {BRAND.email}
             </a>
-            <p className="text-[11px] text-ink-300">平均响应 12 分钟 · 满意度 98.4%</p>
+            <p className="text-[11px] text-ink-300">工作日内回复 · 支持邮件与站内消息</p>
           </div>
         </div>
       )}

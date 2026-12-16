@@ -38,7 +38,7 @@ const PERKS: Record<KycKind, Array<[typeof Wallet, string, string]>> = {
   personal: [
     [FileCheck2, '查看详情与投标', '进入任务单 / 服务详情，投标接活'],
     [Wallet, '接单与结算', '里程碑放款、T+1 结算是单独绑卡后的能力'],
-    [ShieldCheck, '争议保障', '可申请平台仲裁，平均 3 个工作日'],
+    [ShieldCheck, '争议保障', '可申请平台仲裁'],
     [Sparkles, '优先曝光', '专家会员排名与报价单优先展示'],
   ],
   company: [
