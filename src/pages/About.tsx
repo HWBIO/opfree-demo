@@ -20,6 +20,7 @@ import { VideoEmbed } from '../components/shared/VideoEmbed'
 import { CategoryIcon } from '../components/shared/visuals'
 import { Card, SectionHeading } from '../components/ui/primitives'
 import { usePageMeta } from '../lib/seo'
+import { asset } from '../lib/asset'
 
 const compare = [
   { dim: '定价方式', service: '认证会员上架三档套餐，价格固定', task: '发布方给预算区间，认证会员报价' },
@@ -305,7 +306,7 @@ export function About() {
           </div>
           <p className="mt-3 text-[11.5px] leading-relaxed text-ink-400">{BRAND.feeNote}</p>
 
-          <div className="mt-6 grid gap-4 lg:grid-cols-[1.05fr_0.95fr]">
+          <div className="mt-6 grid items-center gap-4 lg:grid-cols-[1.05fr_0.95fr]">
             {/* 五大平台运作特色 */}
             <Card className="border-l-4 border-l-flame-400 p-6">
               <h3 className="text-[16px] font-extrabold text-ink-900">五大平台运作特色</h3>
@@ -325,50 +326,18 @@ export function About() {
               </ul>
             </Card>
 
-            {/* 直接对接示意：企业需求方 ↔ 青年 OPC / Freelancer */}
-            <Card className="relative overflow-hidden p-6">
-              <div className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-flame-100/70 blur-2xl" />
-              <div className="pointer-events-none absolute -bottom-16 -left-12 h-44 w-44 rounded-full bg-sky-100/80 blur-2xl" />
-              <div className="relative flex h-full flex-col justify-between gap-5">
-                <div className="grid items-center gap-3 sm:grid-cols-[1fr_auto_1fr]">
-                  <div className="rounded-[12px] border border-brand-100 bg-brand-50/70 p-4">
-                    <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-brand-600 text-[12px] font-black text-white">
-                      企
-                    </span>
-                    <p className="mt-3 text-[13.5px] font-extrabold text-ink-900">企业需求方</p>
-                    <p className="mt-1 text-[11.5px] leading-relaxed text-ink-400">
-                      发布真实项目与岗位需求
-                    </p>
-                  </div>
-                  <div className="flex items-center justify-center gap-1.5">
-                    <span className="hidden h-px w-5 bg-gradient-to-r from-brand-200 to-flame-300 sm:block" />
-                    <span className="rounded-full border border-flame-200 bg-white px-2.5 py-1 text-[11px] font-bold text-flame-500">
-                      ↔
-                    </span>
-                    <span className="hidden h-px w-5 bg-gradient-to-r from-flame-300 to-brand-200 sm:block" />
-                  </div>
-                  <div className="rounded-[12px] border border-flame-100 bg-flame-50/70 p-4">
-                    <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-flame-400 text-[12px] font-black text-white">
-                      青
-                    </span>
-                    <p className="mt-3 text-[13.5px] font-extrabold text-ink-900">青年 OPC / Freelancer</p>
-                    <p className="mt-1 text-[11.5px] leading-relaxed text-ink-400">
-                      直接沟通，自主合作与交付
-                    </p>
-                  </div>
-                </div>
-                <div className="flex flex-wrap items-center gap-2">
-                  {['直接接触', '直接沟通', '自主合作'].map((t) => (
-                    <span
-                      key={t}
-                      className="rounded-full border border-line bg-white px-3 py-1 text-[11.5px] font-semibold text-ink-500"
-                    >
-                      {t}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            </Card>
+            {/* 官方介绍文档 P13 插画：企业需求方与青年 OPC / Freelancer 面对面直接交流 */}
+            <figure className="self-center overflow-hidden rounded-[18px] border border-line bg-white p-2 shadow-[0_18px_40px_-30px_rgba(2,42,103,0.35)]">
+              <img
+                src={asset('/illustrations/platform-direct.png')}
+                alt="企业需求方与青年 OPC、Freelancer 同桌面对面沟通，直接对接项目需求、自主合作"
+                width={1200}
+                height={691}
+                loading="lazy"
+                decoding="async"
+                className="block aspect-[1200/691] h-auto w-full rounded-[12px] object-cover"
+              />
+            </figure>
           </div>
 
           {/* 底部承诺条 */}
