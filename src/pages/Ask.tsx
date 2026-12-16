@@ -266,7 +266,7 @@ export function Ask() {
           <span className="inline-flex items-center gap-1.5 text-[13px] font-bold text-ink-900">
             <Sparkles size={14} className="text-brand-600" /> Wade
           </span>
-          <span className="text-[12px] text-ink-400">说任务单，我来找</span>
+          <span className="text-[12px] text-ink-400">说外包，我来找</span>
         </div>
       </div>
 

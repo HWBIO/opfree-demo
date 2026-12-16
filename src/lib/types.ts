@@ -82,7 +82,7 @@ export interface Client {
   since: string
 }
 
-/** 用工性质：全职 / 兼职。外包任务单默认兼职 */
+/** 用工性质：全职 / 兼职。外包默认兼职 */
 export type EmploymentType = 'full' | 'part'
 
 /** 职位 JD 分块：职责 / 资历 / 待遇 / 申请方式 / 纯正文 */
@@ -110,13 +110,13 @@ export interface Task {
   status: 'open' | 'closed'
   urgent: boolean
   /**
-   * 大厅条目类型：task = 平台外包任务单（默认），job = 外部招聘职位。
+   * 大厅条目类型：task = 平台外包（默认），job = 外部招聘职位。
    * 两者共用「工作大厅」的筛选、搜索与列表，详情页分开渲染。
    */
   kind?: 'task' | 'job'
   /** 用工性质，缺省按兼职处理 */
   employmentType?: EmploymentType
-  /** 以下为职位（kind=job）专有字段，任务单不填 */
+  /** 以下为职位（kind=job）专有字段，外包不填 */
   city?: string
   salaryText?: string
   employerName?: string

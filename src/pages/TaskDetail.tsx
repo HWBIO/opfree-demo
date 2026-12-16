@@ -39,7 +39,7 @@ export function TaskDetail() {
     )
   }
 
-  // 招聘职位走 /jobs/:id，这里只列同类外包任务单
+  // 招聘职位走 /jobs/:id，这里只列同类外包
   const similar = tasks
     .filter((t) => t.id !== task.id && t.kind !== 'job' && t.categoryId === task.categoryId)
     .slice(0, 3)
@@ -51,7 +51,7 @@ export function TaskDetail() {
           <div>
             <div className="mb-3 flex flex-wrap items-center gap-2">
               <span className="inline-flex items-center rounded-md bg-ink-900 px-2 py-1 text-[10.5px] font-bold tracking-wide text-white">
-                外包任务单
+                外包
               </span>
               <span className="inline-flex items-center gap-1.5 text-[12px] font-medium text-ink-400">
                 <CategoryIcon categoryId={task.categoryId} size={12} />
@@ -87,7 +87,7 @@ export function TaskDetail() {
           </div>
 
           <Card className="p-6">
-            <h2 className="text-[15px] font-extrabold text-ink-900">任务单描述</h2>
+            <h2 className="text-[15px] font-extrabold text-ink-900">外包描述</h2>
             <div className="mt-3 space-y-3.5 text-[13.5px] leading-[1.85] text-ink-500">
               {task.description.split('\n\n').map((p, i) => (
                 <p key={i}>{p}</p>

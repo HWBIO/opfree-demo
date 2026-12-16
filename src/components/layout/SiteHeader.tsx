@@ -271,7 +271,7 @@ export function SiteHeader() {
               onClick={() => setMobileOpen(false)}
               className="rounded-[7px] px-3 py-2.5 text-[14px] font-semibold text-brand-700 hover:bg-brand-50"
             >
-              发布任务单
+              发布外包
             </Link>
             {!user && (
               <div className="mt-2 flex gap-2">
@@ -342,7 +342,7 @@ export function SiteFooter() {
     {
       title: '用工方',
       links: [
-        { label: '发布任务单', to: '/publish' },
+        { label: '发布外包', to: '/publish' },
         { label: '订单管理', to: '/dashboard/orders' },
         { label: '资金托管说明', to: '/about' },
         { label: '争议处理', to: '/about' },

@@ -36,13 +36,13 @@ import { KycForm } from '../../components/kyc/KycForm'
 /* 会员权益：认证后解锁的能力，个人 / 企业各有侧重（收款已拆成独立认证，这里不重复） */
 const PERKS: Record<KycKind, Array<[typeof Wallet, string, string]>> = {
   personal: [
-    [FileCheck2, '查看详情与投标', '进入任务单 / 服务详情，投标接活'],
+    [FileCheck2, '查看详情与投标', '进入外包 / 服务详情，投标接活'],
     [Wallet, '接单与结算', '里程碑放款、T+1 结算是单独绑卡后的能力'],
     [ShieldCheck, '争议保障', '可申请平台仲裁'],
     [Sparkles, '优先曝光', '专家会员排名与报价单优先展示'],
   ],
   company: [
-    [FileCheck2, '发布任务单', '发布外包任务与招人岗位'],
+    [FileCheck2, '发布外包', '发布外包任务与招人岗位'],
     [Building2, '企业主页', '专属企业主页与团队协作席位'],
     [ShieldCheck, '电子合同', '在线签署服务协议与保密协议'],
     [Sparkles, '优先匹配', '需求优先推送给认证会员'],
@@ -64,7 +64,7 @@ export function Kyc() {
       <div>
         <h1 className="text-[20px] font-black tracking-[-0.02em] text-ink-900 md:text-[24px]">会员认证</h1>
         <p className="mt-1 max-w-2xl text-[12.5px] leading-relaxed text-ink-400">
-          登录只是拿到账号。完成会员认证后，才能看详情、发布任务单、投标接活。
+          登录只是拿到账号。完成会员认证后，才能看详情、发布外包、投标接活。
           个人与企业两份档案同时保留，界面一次只展示一份；收款账户是独立认证，通过后再单独绑定。
         </p>
       </div>

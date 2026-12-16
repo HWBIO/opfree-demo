@@ -9,13 +9,13 @@ import { RequireLogin } from './LoginGate'
 
 const POINTS: Array<[typeof ShieldCheck, string]> = [
   [FileCheck2, '详情里有真实报价、交付周期与联系方式，只对已认证会员开放'],
-  [ShieldCheck, '发布任务单涉及托管资金，需要能追溯到具体的人或企业'],
+  [ShieldCheck, '发布外包涉及托管资金，需要能追溯到具体的人或企业'],
   [Wallet, '认证一次即可，收款账户随后单独绑定，不用重复填实名'],
 ]
 
 /**
  * 会员闸门：未登录 → 先登录；已登录但未认证 → 引导去做会员认证。
- * ── 用于任务 / 服务 / 职位详情页与「发布任务单」
+ * ── 用于任务 / 服务 / 职位详情页与「发布外包」
  * ── 审核中的用户给「查看审核进度」，不让他们以为卡住了
  */
 export function RequireMember({

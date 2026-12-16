@@ -159,7 +159,7 @@ export function TaskCard({ task }: { task: Task }) {
     <Card hover as="article" className="group flex h-full flex-col p-5">
       <div className="mb-3 flex items-center gap-2">
         <span className="inline-flex items-center gap-1.5 rounded-md bg-ink-900 px-2 py-1 text-[10.5px] font-bold tracking-wide text-white">
-          {task.kind === 'job' ? '职位' : '任务单'}
+          {task.kind === 'job' ? '职位' : '外包'}
         </span>
         <span className="inline-flex items-center gap-1.5 text-[11.5px] font-medium text-ink-400">
           <CategoryIcon categoryId={task.categoryId} size={12} />

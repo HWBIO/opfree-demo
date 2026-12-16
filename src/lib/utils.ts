@@ -37,8 +37,8 @@ export function num(value: number) {
 }
 
 /**
- * 工作大厅里同时有「外包任务单」和「招聘职位」两种条目，
- * 详情路由不同：职位走 /jobs/:id，任务单走 /tasks/:id。
+ * 工作大厅里同时有「外包」和「招聘职位」两种条目，
+ * 详情路由不同：职位走 /jobs/:id，外包走 /tasks/:id。
  */
 export function workHref(item: { id: string; kind?: 'task' | 'job' }) {
   return item.kind === 'job' ? `/jobs/${item.id}` : `/tasks/${item.id}`

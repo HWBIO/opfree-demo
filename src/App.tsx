@@ -96,7 +96,7 @@ export default function App() {
             }
           />
           <Route path="/tasks" element={<Tasks />} />
-          {/* 工作大厅里两种条目：外包任务单走 /tasks/:id，招聘职位走 /jobs/:id */}
+          {/* 工作大厅里两种条目：外包走 /tasks/:id，招聘职位走 /jobs/:id */}
           <Route
             path="/tasks/:id"
             element={
@@ -117,21 +117,21 @@ export default function App() {
               </RequireMember>
             }
           />
-          {/* 发任务单需登录：未登录不允许进入发布页 */}
+          {/* 发外包需登录：未登录不允许进入发布页 */}
           <Route
             path="/publish"
             element={
               <RequireMember
                 backTo="/"
-                channel="发布任务单"
-                title="发布任务单需要先完成会员认证"
-                body="任务单会推送给匹配的认证会员，报价、里程碑与结算都挂在这个账号下——认证后才能发布，也能避免无效任务单与恶意压价。"
-                loginTitle="登录后才能发布任务单"
-                loginDesc="发布任务单需要一个实名账号，报价与结算才落得到你手里。"
-                loginBody="任务单会推送给匹配的认证会员，报价、里程碑与结算也都挂在这个账号下——所以先确认你是谁，再写任务单。"
+                channel="发布外包"
+                title="发布外包需要先完成会员认证"
+                body="外包需求会推送给匹配的认证会员，报价、里程碑与结算都挂在这个账号下——认证后才能发布，也能避免无效外包与恶意压价。"
+                loginTitle="登录后才能发布外包"
+                loginDesc="发布外包需要一个实名账号，报价与结算才落得到你手里。"
+                loginBody="外包需求会推送给匹配的认证会员，报价、里程碑与结算也都挂在这个账号下——所以先确认你是谁，再写外包。"
                 loginPoints={[
-                  [ShieldCheck, '任务单内容、预算区间与截止时间仅登录后填写'],
-                  [UserCheck, '实名认证后才能发布，避免无效任务单与恶意压价'],
+                  [ShieldCheck, '外包内容、预算区间与截止时间仅登录后填写'],
+                  [UserCheck, '实名认证后才能发布，避免无效外包与恶意压价'],
                   [WalletIcon, '托管付款走你的账户，验收与退款记录全程留痕'],
                 ]}
               >

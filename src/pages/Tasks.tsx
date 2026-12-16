@@ -9,7 +9,7 @@ import { TaskRow } from '../components/shared/cards'
 import { CategoryIcon } from '../components/shared/visuals'
 import { usePageMeta } from '../lib/seo'
 
-/** 一级分类：互斥单选。全部 / 外包（任务单）/ 兼职 / 全职
+/** 一级分类：互斥单选。全部 / 外包 / 兼职 / 全职
     其中「外包」按 kind 判定，「兼职 / 全职」只看招聘职位，四者互不重叠 */
 const PRIMARY = [
   { id: 'all', label: '全部' },
@@ -316,7 +316,7 @@ export function Tasks() {
             <EmptyState
               icon={<Search size={20} />}
               title="暂时没有匹配的工作"
-              desc="换个用工性质或二级分类试试。有新任务单或职位发布时，符合你技能的方向会优先推送。"
+              desc="换个用工性质或二级分类试试。有新的外包或职位发布时，符合你技能的方向会优先推送。"
             />
           ) : (
             <div className="space-y-3">

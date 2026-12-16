@@ -225,7 +225,7 @@ export const PERSONAL_STEPS: KycStep[] = [
   {
     key: 'career',
     title: '职业信息',
-    desc: '决定你在专家会员中的展示位置，也帮我们匹配合适的任务单。',
+    desc: '决定你在专家会员中的展示位置，也帮我们匹配合适的外包。',
     icon: Briefcase,
     fields: [
       {

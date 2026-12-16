@@ -12,7 +12,7 @@ const DEFAULT_POINTS: Array<[typeof ShieldCheck, string]> = [
 ]
 
 /**
- * 登录拦截：除「关于我们」外，四个频道的详情页与「发布任务单」只对登录用户开放。
+ * 登录拦截：除「关于我们」外，四个频道的详情页与「发布外包」只对登录用户开放。
  * 未登录时用对话框拦住，关闭对话框等同于退回退路页，登录后回到原本要访问的地址。
  */
 export function RequireLogin({

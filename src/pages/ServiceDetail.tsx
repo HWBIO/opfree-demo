@@ -394,7 +394,7 @@ export function ServiceDetail() {
             </div>
           </div>
           <Field
-            label="任务单说明"
+            label="外包说明"
             hint="写清交付物、验收标准与参考资料，能显著减少返工。"
             required
           >
@@ -434,7 +434,7 @@ export function ServiceDetail() {
         }
       >
         <p className="text-[13px] leading-relaxed text-ink-500">
-          订单号 <b className="font-mono text-ink-900">{placed}</b> 已生成。认证会员确认任务单后会开始推进，
+          订单号 <b className="font-mono text-ink-900">{placed}</b> 已生成。认证会员确认外包需求后会开始推进，
           你可以在订单详情里查看里程碑进度、下载交付物，或随时发起站内沟通。
         </p>
       </Modal>

@@ -34,7 +34,7 @@ export function Home() {
   const [keyword, setKeyword] = useState('')
 
   const featured = services.filter((s) => s.featured && s.status === 'active').slice(0, 8)
-  // 最新 8 条：任务单与职位混排，按发布时间倒序
+  // 最新 8 条：外包与职位混排，按发布时间倒序
   const latestTasks = [...tasks]
     .filter((t) => t.status === 'open')
     .sort((a, b) => +new Date(b.postedAt) - +new Date(a.postedAt))
@@ -156,7 +156,7 @@ export function Home() {
         </div>
       </section>
 
-      {/* ── 外包任务单 ── */}
+      {/* ── 外包 ── */}
       <section className="border-b border-line">
         <div className="wrap py-14">
           <SectionHeading
@@ -203,7 +203,7 @@ export function Home() {
         <div className="wrap py-14">
           <div className="grid gap-4 sm:grid-cols-3">
             <Stat label="会员费" value="0" hint="注册、浏览、搜索不收会员费" icon={<Users size={16} />} tone="brand" />
-            <Stat label="行政费" value="0" hint="发布任务单、上架服务不收行政费" icon={<Layers size={16} />} />
+            <Stat label="行政费" value="0" hint="发布外包、上架服务不收行政费" icon={<Layers size={16} />} />
             <Stat label="项目抽成" value="0" hint="成交不抽佣，认证会员全额保留劳动报酬" icon={<Zap size={16} />} />
           </div>
         </div>
@@ -261,7 +261,7 @@ export function Home() {
                 挑一个现成的服务包，直接下单
               </h3>
               <p className="mt-2 max-w-md text-[13.5px] leading-relaxed text-ink-400">
-                价格、工期、交付物全部明码标价。适合边界清晰、想马上开工的任务单。
+                价格、工期、交付物全部明码标价。适合边界清晰、想马上开工的外包。
               </p>
               <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-1.5 border-t border-line-soft pt-4 text-[12px] text-ink-400">
                 <span className="whitespace-nowrap">明码标价</span>
@@ -284,13 +284,13 @@ export function Home() {
                 />
               </div>
               <span className="mt-4 block text-[11px] font-bold uppercase tracking-[0.14em] text-flame-300">
-                我要发任务单
+                我要发外包
               </span>
               <h3 className="mt-2 text-[22px] font-extrabold tracking-tight text-white">
-                发一条外包任务，等认证会员带方案报价
+                发一条外包需求，等认证会员带方案报价
               </h3>
               <p className="mt-2 max-w-md text-[13.5px] leading-relaxed text-white/55">
-                描述模糊、预算弹性大的任务单走这条。免费发布，收到报价后再决定要不要开工。
+                描述模糊、预算弹性大的外包走这条。免费发布，收到报价后再决定要不要开工。
               </p>
               <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-1.5 border-t border-white/10 pt-4 text-[12px] text-white/50">
                 <span className="whitespace-nowrap">免费发布</span>

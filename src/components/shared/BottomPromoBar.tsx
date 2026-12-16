@@ -57,12 +57,12 @@ export function BottomPromoBar() {
       <div className="flex h-20 flex-col md:hidden">
         <Link
           to="/publish"
-          aria-label="我想找人完成任务单"
+          aria-label="我想找人做外包"
           className="flex h-10 grow items-center gap-2 pl-4 pr-10"
         >
           <img
             src={IMG.titleEmployer}
-            alt="我想找人完成任务单"
+            alt="我想找人做外包"
             className="h-5 w-auto max-w-[calc(100%-28px)] object-contain object-left"
           />
           <img src={IMG.arrowEmployer} alt="" className="h-4 w-4 shrink-0" />
@@ -90,11 +90,11 @@ export function BottomPromoBar() {
       {/* ── PC：≥1200 为 1:1 原版；768–1199 收掉小人、文案降到 32px（原站 is-no-active 的做法），避免 595px 半区塞不下 ── */}
       <div className="relative mx-auto hidden h-20 w-full max-w-[1190px] md:block">
 
-        {/* 左：我想找人完成任务单 */}
+        {/* 左：我想找人做外包 */}
         <div className="absolute left-0 top-0 h-full w-1/2 pl-4 min-[1200px]:pl-0">
           <Link
             to="/publish"
-            aria-label="我想找人完成任务单"
+            aria-label="我想找人做外包"
             className="flex h-20 cursor-pointer items-start"
           >
             <img
@@ -104,7 +104,7 @@ export function BottomPromoBar() {
             />
             <img
               src={IMG.titleEmployer}
-              alt="我想找人完成任务单"
+              alt="我想找人做外包"
               className="relative top-4 h-8 w-auto min-w-0 max-w-[calc(100%-90px)] shrink object-contain object-left pl-0 pr-3 min-[1200px]:top-5 min-[1200px]:h-10 min-[1200px]:max-w-none min-[1200px]:pl-3 min-[1200px]:pr-5"
             />
             <img

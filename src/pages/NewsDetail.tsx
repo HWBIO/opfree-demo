@@ -216,7 +216,7 @@ export function NewsDetail() {
                 政策条款落到申报还有距离。发布一条外包任务，让熟悉当地流程的认证会员帮你把材料理清楚。
               </p>
               <ButtonLink to="/publish" size="sm" className="mt-3 w-full">
-                发布任务单
+                发布外包
               </ButtonLink>
             </div>
           </aside>

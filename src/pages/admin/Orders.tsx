@@ -86,7 +86,7 @@ export function AdminOrders() {
                     <AlertTriangle size={12} /> 买家主张
                   </p>
                   <p className="text-[11.5px] leading-relaxed text-ink-600">
-                    第 2 阶段交付的 Vi 手册缺少色彩规范章节，与任务单说明不符，要求退回该阶段款项。
+                    第 2 阶段交付的 Vi 手册缺少色彩规范章节，与外包说明不符，要求退回该阶段款项。
                   </p>
                   <div className="mt-1 flex flex-wrap gap-3 text-[10.5px] text-ink-400">
                     <span className="inline-flex items-center gap-1">
@@ -181,7 +181,7 @@ export function AdminOrders() {
                 rows={4}
                 value={note}
                 onChange={(e) => setNote(e.target.value)}
-                placeholder="经核对任务单说明第 3 条与交付物目录，色彩规范章节缺失属实，支持买家退回该阶段款项…"
+                placeholder="经核对外包说明第 3 条与交付物目录，色彩规范章节缺失属实，支持买家退回该阶段款项…"
               />
             </Field>
             <p className="flex items-start gap-1.5 rounded-[8px] bg-warn-soft px-3 py-2.5 text-[11px] leading-relaxed text-warn">

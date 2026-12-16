@@ -223,9 +223,9 @@ export function OrderDetail() {
             </div>
           </Card>
 
-          {/* 任务单与沟通 */}
+          {/* 外包与沟通 */}
           <Card className="p-5">
-            <h2 className="mb-3 text-[14.5px] font-extrabold text-ink-900">任务单说明</h2>
+            <h2 className="mb-3 text-[14.5px] font-extrabold text-ink-900">外包说明</h2>
             <p className="text-[12.5px] leading-[1.85] text-ink-500">
               我们是做户外装备的出海品牌，需要一套能直接用在包装与亚马逊详情页的视觉系统。
               品牌调性偏冷静克制，不要活泼色。交付需含 Vi 手册与全部源文件。
@@ -416,7 +416,7 @@ export function OrderDetail() {
               rows={5}
               value={reason}
               onChange={(e) => setReason(e.target.value)}
-              placeholder="例如：第 2 阶段交付的 Vi 手册缺少色彩规范章节，与任务单说明不符…"
+              placeholder="例如：第 2 阶段交付的 Vi 手册缺少色彩规范章节，与外包说明不符…"
             />
           </Field>
         </div>

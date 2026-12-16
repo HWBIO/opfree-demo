@@ -193,7 +193,7 @@ export function Services() {
                 to="/publish"
                 className="mt-3 inline-flex h-8 items-center rounded-[7px] bg-brand-600 px-3 text-[12px] font-semibold text-white hover:bg-brand-700"
               >
-                发布任务单
+                发布外包
               </Link>
             </div>
           </div>
@@ -246,7 +246,7 @@ export function Services() {
                   to="/publish"
                   className="inline-flex h-10 items-center rounded-[8px] bg-brand-600 px-4 text-[13px] font-semibold text-white"
                 >
-                  发布任务单
+                  发布外包
                 </Link>
               }
             />

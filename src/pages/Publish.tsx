@@ -21,7 +21,7 @@ import { Field, Input, Select, Textarea } from '../components/ui/Field'
 import { CategoryIcon } from '../components/shared/visuals'
 
 const steps = [
-  { id: 1, label: '任务单内容' },
+  { id: 1, label: '外包内容' },
   { id: 2, label: '预算与周期' },
   { id: 3, label: '确认发布' },
 ]
@@ -64,7 +64,7 @@ export function Publish() {
           <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-ok-soft text-ok">
             <CircleCheck size={28} />
           </span>
-          <h1 className="mt-5 text-[24px] font-black tracking-tight text-ink-900">任务单已发布</h1>
+          <h1 className="mt-5 text-[24px] font-black tracking-tight text-ink-900">外包已发布</h1>
           <p className="mt-2 text-[13.5px] leading-relaxed text-ink-400">
             任务编号 <b className="font-mono text-ink-900">{code}</b>。符合技能方向的认证会员将收到推送，
             你可以比较方案与报价后，再决定和谁开工。
@@ -86,7 +86,7 @@ export function Publish() {
               去工作大厅
             </Button>
             <Button block onClick={() => navigate('/dashboard')}>
-              查看我的任务单
+              查看我的外包
             </Button>
           </div>
         </Card>
@@ -100,7 +100,7 @@ export function Publish() {
         <div className="wrap py-6 md:py-9">
           <ChannelTitle
             eyebrow="Post a brief"
-            title="发布一条任务单"
+            title="发布一条外包需求"
             desc="免费发布 · 0 会员费 · 0 行政费 · 0 项目抽成（0 佣金） · 报价不满意可以不开工"
           />
 
@@ -151,7 +151,7 @@ export function Publish() {
                   标题写得越具体，匹配到的认证会员越准。避免「需要设计师」这类模糊描述。
                 </p>
               </div>
-              <Field label="任务单标题" required hint="一句话讲清交付物与场景，例如「把 12 页 SaaS 后台改成深色主题」。">
+              <Field label="外包标题" required hint="一句话讲清交付物与场景，例如「把 12 页 SaaS 后台改成深色主题」。">
                 <Input
                   value={form.title}
                   onChange={(e) => set('title', e.target.value)}
@@ -159,7 +159,7 @@ export function Publish() {
                   maxLength={80}
                 />
               </Field>
-              <Field label="任务单分类" required>
+              <Field label="外包分类" required>
                 <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
                   {categories.map((c) => (
                     <button
@@ -190,7 +190,7 @@ export function Publish() {
                 </div>
               </Field>
               <Field
-                label="任务单描述"
+                label="外包描述"
                 required
                 hint="建议包含：背景、具体要做什么、交付格式、验收标准。"
               >
@@ -289,7 +289,7 @@ export function Publish() {
                   写清交付物、验收标准与时间节点；预算区间与 {categories.find((c) => c.id === form.categoryId)?.name} 分类需求匹配，更容易收到高质量报价。
                 </p>
               </div>
-              <Field label="附件" hint="支持参考图、任务单文档、现有素材链接。当前暂不上传真实文件。">
+              <Field label="附件" hint="支持参考图、外包文档、现有素材链接。当前暂不上传真实文件。">
                 <div className="flex items-center gap-3 rounded-[10px] border border-dashed border-line bg-canvas/50 px-4 py-6">
                   <FileUp size={20} className="text-ink-300" />
                   <div>
@@ -453,7 +453,7 @@ export function Publish() {
             <Card tone="ink" className="p-5">
               <p className="text-[13px] font-extrabold">不想等报价？</p>
               <p className="mt-1.5 text-[11.5px] leading-relaxed text-white/55">
-                如果任务单边界清晰，直接去服务市场买现成的服务包更快。
+                如果外包边界清晰，直接去服务市场买现成的服务包更快。
               </p>
               <Link
                 to="/services"

@@ -80,7 +80,7 @@ const flow = [
 const faqs = [
   {
     q: 'OPFree 怎么收费？',
-    a: 'OPFree 实行 0 会员费 · 0 行政费 · 0 项目抽成（0 佣金）。注册、浏览、搜索、发布任务单、上架服务、投标报价与成交均不收取平台佣金，认证会员全额保留劳动报酬。平台侧不收取项目佣金，但支付、提现等环节产生的第三方通道成本真实存在，由用户按实际发生额承担，平台不代垫。',
+    a: 'OPFree 实行 0 会员费 · 0 行政费 · 0 项目抽成（0 佣金）。注册、浏览、搜索、发布外包、上架服务、投标报价与成交均不收取平台佣金，认证会员全额保留劳动报酬。平台侧不收取项目佣金，但支付、提现等环节产生的第三方通道成本真实存在，由用户按实际发生额承担，平台不代垫。',
   },
   {
     q: '资金托管是什么意思？钱什么时候到认证会员手里？',
@@ -105,7 +105,7 @@ const faqs = [
 ]
 
 const steps = [
-  { n: '01', title: '选购或发布', desc: '从明码标价的服务里挑，或直接发一条任务单。' },
+  { n: '01', title: '选购或发布', desc: '从明码标价的服务里挑，或直接发一条外包需求。' },
   { n: '02', title: '对齐范围与预算', desc: '在站内聊清交付物、验收标准与时间，确认后自动生成合同条款。' },
   { n: '03', title: '托管并按里程碑交付', desc: '资金进入托管账户，按阶段验收，每一笔放款都有记录。' },
   { n: '04', title: '验收放款、互评', desc: '验收通过后 T+1 放款给认证会员，双方互评沉淀信用资产。' },
@@ -143,7 +143,7 @@ export function About() {
                 逛服务市场 <ArrowRight size={16} />
               </ButtonLink>
               <ButtonLink to="/publish" variant="secondary" size="lg">
-                发布一条任务单
+                发布一条外包需求
               </ButtonLink>
             </div>
           </div>
@@ -200,8 +200,8 @@ export function About() {
         <div className="wrap py-14">
           <SectionHeading
             eyebrow="Two modes"
-            title="选哪条路，取决于任务单清不清楚"
-            desc="同一个任务单，两条路都能走通，但成本与速度不同。"
+            title="选哪条路，取决于外包需求清不清楚"
+            desc="同一个外包需求，两条路都能走通，但成本与速度不同。"
           />
           <Card className="mt-8 overflow-hidden">
             <div className="grid grid-cols-3 border-b border-line bg-canvas/60">
@@ -214,7 +214,7 @@ export function About() {
               </div>
               <div className="px-5 py-3.5">
                 <p className="text-[12.5px] font-extrabold text-ink-900">外包任务</p>
-                <p className="text-[11px] text-ink-300">发任务单，等报价</p>
+                <p className="text-[11px] text-ink-300">发外包，等报价</p>
               </div>
             </div>
             {compare.map((row, i) => (
@@ -365,7 +365,7 @@ export function About() {
         <div className="wrap py-14">
           <SectionHeading
             eyebrow="Browse by category"
-            title="七个主赛道，覆盖出海团队的常见外包任务单"
+            title="七个主赛道，覆盖出海团队的常见外包需求"
             desc="每个分类下的服务都由平台审核后上架，价格与交付物标准化呈现。"
             action={
               <ButtonLink to="/services" variant="secondary" size="sm">
@@ -443,7 +443,7 @@ export function About() {
               size="md"
               className="border border-white/20 bg-transparent text-white hover:bg-white/10"
             >
-              发布第一条任务单
+              发布第一条外包需求
             </ButtonLink>
             <ButtonLink to="/services" variant="secondary" size="md" className="bg-white">
               先看看服务 <ArrowRight size={14} />
@@ -478,7 +478,7 @@ export function About() {
           </h2>
           <div className="mt-6 flex flex-wrap justify-center gap-3">
             <ButtonLink to="/publish" size="lg">
-              发布任务单
+              发布外包
             </ButtonLink>
             <ButtonLink to="/services" variant="secondary" size="lg">
               浏览服务
