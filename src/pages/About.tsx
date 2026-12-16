@@ -306,11 +306,13 @@ export function About() {
           </div>
           <p className="mt-3 text-[11.5px] leading-relaxed text-ink-400">{BRAND.feeNote}</p>
 
-          <div className="mt-6 grid items-center gap-4 lg:grid-cols-[1.05fr_0.95fr]">
-            {/* 五大平台运作特色 */}
-            <Card className="border-l-4 border-l-flame-400 p-6">
-              <h3 className="text-[16px] font-extrabold text-ink-900">五大平台运作特色</h3>
-              <ul className="mt-4 space-y-3">
+          <div className="mt-6 grid items-stretch gap-4 lg:grid-cols-[1.05fr_0.95fr]">
+            {/* 五大平台运作特色（高度跟随右侧插画卡，字号随断点放大） */}
+            <Card className="flex h-full flex-col justify-center border-l-4 border-l-flame-400 p-6 min-[1200px]:p-8">
+              <h3 className="text-[16px] font-extrabold leading-snug text-ink-900 min-[1200px]:text-[19px]">
+                五大平台运作特色
+              </h3>
+              <ul className="mt-4 space-y-3 min-[1200px]:mt-6 min-[1200px]:space-y-4">
                 {[
                   '聚焦 OPC 创业青年与 Freelancer 群体',
                   '定期更新各地政策资讯与行业新闻',
@@ -318,8 +320,11 @@ export function About() {
                   '平台提供人才与项目对接及全方位成长支援',
                   '联动多个商会、高校与企业合作伙伴共同建设',
                 ].map((t) => (
-                  <li key={t} className="flex items-start gap-2.5 text-[13px] leading-relaxed text-ink-600">
-                    <span className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-flame-400" />
+                  <li
+                    key={t}
+                    className="flex items-start gap-2.5 text-[13px] leading-[1.7] text-ink-600 min-[1200px]:gap-3 min-[1200px]:text-[15px] min-[1200px]:leading-[1.75]"
+                  >
+                    <span className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-flame-400 min-[1200px]:mt-[9px]" />
                     {t}
                   </li>
                 ))}
@@ -327,7 +332,7 @@ export function About() {
             </Card>
 
             {/* 官方介绍文档 P13 插画：企业需求方与青年 OPC / Freelancer 面对面直接交流 */}
-            <figure className="self-center overflow-hidden rounded-[18px] border border-line bg-white p-2 shadow-[0_18px_40px_-30px_rgba(2,42,103,0.35)]">
+            <figure className="flex h-full items-center overflow-hidden rounded-[18px] border border-line bg-white p-2 shadow-[0_18px_40px_-30px_rgba(2,42,103,0.35)]">
               <img
                 src={asset('/illustrations/platform-direct.png')}
                 alt="企业需求方与青年 OPC、Freelancer 同桌面对面沟通，直接对接项目需求、自主合作"
