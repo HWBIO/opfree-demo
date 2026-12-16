@@ -22,7 +22,7 @@ import {
   Users,
 } from 'lucide-react'
 import { useStore } from '../../lib/store'
-import { revenueSeries, categories } from '../../lib/mock'
+import { BRAND, revenueSeries, categories } from '../../lib/mock'
 import { compact, money, monthLabel, num } from '../../lib/utils'
 import { Badge, Card, Progress } from '../../components/ui/primitives'
 
@@ -292,6 +292,7 @@ export function AdminOverview() {
             <span className="text-[11.5px] text-ink-500">本月成交额（全额结算给认证会员）</span>
             <span className="text-[16px] font-black text-ink-900">{money(thisMonth.gmv, currency)}</span>
           </div>
+          <p className="mt-3 text-[11px] leading-relaxed text-ink-400">{BRAND.feeNote}</p>
         </Card>
       </div>
 

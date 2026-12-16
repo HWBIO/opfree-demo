@@ -24,6 +24,9 @@ OPFree 官网前端高保真工程：面向青年 OPC（一人公司）与 Freel
 - **主 Slogan**：`让本地人才，接全球项目`（暂不设副 Slogan）
 - **定位**：青年 OPC（一人公司）× Freelancer 发展平台 / 在线社区 · 全球对接；立足湾港澳，链接内地与东盟，面向全球
 - **收费口径**：`0 会员费 · 0 行政费 · 0 项目抽成（0 佣金）`。`BRAND.commissionService` / `BRAND.commissionTask` 均为 0；订单 `fee`、会员中心收入结算、运营后台概览与结算页均按 0 佣金展示。旧 localStorage 订单加载时自动将 `fee` 归零。
+- **第三方通道成本**：平台侧不收取项目佣金；支付、提现等环节产生的第三方通道成本由用户按实际发生额承担，平台不代垫。统一文案见 `BRAND.feeNote`，已展示于首页信任条与底部 CTA、关于页费用区与 FAQ、页脚、注册协议、任务/服务详情、提现弹窗与后台财务页。
+- **联系邮箱**：`hello@opfree.net`（`BRAND.email`，用于页脚、报价单与活动通知）。
+- **频道命名**：维持现状（`OPC资讯`、`专家会员` 频道名与 `认证会员` 身份名不变）。演示环境提示待接入真实后端后处理；首页 mock 评价、案例/成员数据与 Banner 按现方案保留。正式 `opfree.net` 上线另配正式构建与部署环境（不注入 `VITE_NOINDEX`）。
 - **SEO**：正式域名为 `https://opfree.net`。`index.html` 提供默认 title / description / canonical / OG / Organization+WebSite JSON-LD；公共主频道通过 `lib/seo.ts` 的 `usePageMeta` 写入路由级标题、描述与 canonical；`public/robots.txt`、`public/sitemap.xml` 已按正式域名配置。演示站部署（GitHub Actions）注入 `VITE_NOINDEX=1` 自动加 `noindex,nofollow`；正式官网构建不要设置该变量。上线前仍需预渲染（SSG）以适配不执行 JS 的中国搜索引擎。
 - **暂缓内容**：官方介绍文档中的顾问/合作伙伴名单、RWA·Token 相关内容按合规要求暂不上线。
 

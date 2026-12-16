@@ -398,7 +398,7 @@ export function Register() {
                 }}
                 className="mt-[3px] h-3.5 w-3.5 accent-brand-600"
               />
-              我已阅读并同意《服务条款》与《隐私政策》，理解平台实行 0 会员费 · 0 行政费 · 0 项目抽成（0 佣金）。
+              我已阅读并同意《服务条款》与《隐私政策》，理解平台实行 0 会员费 · 0 行政费 · 0 项目抽成（0 佣金）；支付、提现产生的第三方通道成本由用户承担，平台不代垫。
             </label>
             {errors.agree && <p className="mt-1.5 text-[12px] text-danger">{errors.agree}</p>}
           </div>

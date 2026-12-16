@@ -369,6 +369,7 @@ export function SiteFooter() {
               {BRAND.desc}
             </p>
             <p className="mt-4 text-[12px] font-semibold text-ink-500">{BRAND.pricingTagline}</p>
+            <p className="mt-1.5 max-w-xs text-[11px] leading-relaxed text-ink-400">{BRAND.feeNote}</p>
             <p className="mt-1.5 text-[11.5px] leading-relaxed text-ink-300">{BRAND.regionLine}</p>
           </div>
           {cols.map((c) => (

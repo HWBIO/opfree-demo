@@ -315,6 +315,7 @@ export function ServiceDetail() {
                   '逾期未交付自动全额退款',
                   '交付争议可申请平台仲裁',
                   '0 项目抽成，认证会员全额保留劳动报酬',
+                  '第三方支付/提现通道成本由用户承担，平台不代垫',
                 ].map((t) => (
                   <p key={t} className="flex items-start gap-2 text-[11.5px] text-ink-400">
                     <ShieldCheck size={12} className="mt-[3px] shrink-0 text-brand-500" />

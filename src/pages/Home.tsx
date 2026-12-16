@@ -141,6 +141,9 @@ export function Home() {
               <CheckCircle2 size={13} className="text-ok" /> 立足湾港澳 · 链接内地与东盟 · 面向全球
             </span>
           </div>
+          <div className="wrap -mt-1 pb-3 text-[11px] leading-relaxed text-ink-400">
+            {BRAND.feeNote}
+          </div>
         </div>
       </section>
 
@@ -321,6 +324,9 @@ export function Home() {
           </h2>
           <p className="mx-auto mt-4 max-w-xl text-[14.5px] leading-relaxed text-ink-400">
             0 会员费 · 0 行政费 · 0 项目抽成（0 佣金）；发布任务单、上架服务、投标报价全部免费。资金托管、里程碑验收，不满意可申请仲裁。
+          </p>
+          <p className="mx-auto mt-2 max-w-xl text-[11.5px] leading-relaxed text-ink-400">
+            {BRAND.feeNote}
           </p>
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
             <ButtonLink to="/publish" size="lg">

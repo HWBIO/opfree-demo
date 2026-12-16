@@ -446,6 +446,9 @@ export function Publish() {
                   </li>
                 ))}
               </ul>
+              <p className="mt-3 border-t border-line-soft pt-3 text-[11px] leading-relaxed text-ink-400">
+                第三方支付/提现通道成本由用户按实际发生额承担，平台不代垫。
+              </p>
             </Card>
             <Card tone="ink" className="p-5">
               <p className="text-[13px] font-extrabold">不想等报价？</p>

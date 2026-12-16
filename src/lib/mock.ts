@@ -23,6 +23,8 @@ export const BRAND = {
   positioning: 'OPFree 是面向青年 OPC（一人公司）与 Freelancer 的发展平台。立足湾港澳，链接内地与东盟，面向全球——用真实跨境项目、资金托管与成长支持，让技能被看见、被信任，变成可持续的收入。',
   /** 全站统一收费口径 */
   pricingTagline: '0 会员费 · 0 行政费 · 0 项目抽成（0 佣金）',
+  /** 第三方通道成本说明（支付/提现环节，平台不代垫） */
+  feeNote: '平台侧不收取项目佣金；支付、提现等环节产生的第三方通道成本由用户按实际发生额承担，平台不代垫。',
   /** 地域关键词行（页脚） */
   regionLine: '粤港澳大湾区 · 港澳 · 内地与东盟 · 全球远程协作',
   siteUrl: 'https://opfree.net',
@@ -42,7 +44,7 @@ export const BRAND = {
     },
   ],
   desc: 'OPFree 是面向青年 OPC（一人公司）与 Freelancer 的在线社区与全球对接平台，立足湾港澳，链接内地与东盟，面向全球。',
-  email: 'hello@opfree.io',
+  email: 'hello@opfree.net',
   commissionService: 0,
   commissionTask: 0,
 }
@@ -1462,7 +1464,7 @@ export const events: EventItem[] = [
     ],
     notices: [
       '票价含全天通票、午餐与资料包，不含差旅住宿。',
-      '同一公司 3 人以上可申请团体票，联系 hello@opfree.io。',
+      '同一公司 3 人以上可申请团体票，联系 hello@opfree.net。',
       '开课前 7 天可退款 80%，之后不支持退款，可转让一次。',
       '分会场座位先到先得，不单独售票。',
     ],

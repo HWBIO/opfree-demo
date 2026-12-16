@@ -265,7 +265,7 @@ export function Wallet() {
           <div className="flex items-start gap-2 rounded-[8px] bg-brand-50 px-3 py-2.5">
             <CircleDollarSign size={13} className="mt-[2px] shrink-0 text-brand-600" />
             <p className="text-[11px] leading-relaxed text-brand-800/80">
-              演示环境不会产生真实转账。真实场景下银行或支付通道可能按实际成本收取汇款手续费，以结算页公示为准。
+              演示环境不会产生真实转账。平台不收取提现佣金；银行或支付通道按实际成本收取的第三方通道费用由用户承担，平台不代垫，具体金额以结算页公示为准。
             </p>
           </div>
         </div>

@@ -166,6 +166,10 @@ export function TaskDetail() {
                 <span className="font-bold text-ink-900">0（不抽成）</span>
               </div>
               <div className="flex justify-between">
+                <span className="text-ink-400">第三方通道费</span>
+                <span className="font-bold text-ink-900">按实际由用户承担</span>
+              </div>
+              <div className="flex justify-between">
                 <span className="text-ink-400">资金托管</span>
                 <span className="font-bold text-ink-900">是</span>
               </div>
@@ -225,7 +229,7 @@ export function TaskDetail() {
         open={open}
         onClose={() => setOpen(false)}
         title="提交报价"
-        desc="报价免费，中标后平台不抽成，认证会员全额保留劳动报酬。"
+        desc="报价免费，中标后平台不抽成。支付、提现的第三方通道成本由用户按实际发生额承担，平台不代垫。"
         footer={
           <>
             <Button variant="ghost" onClick={() => setOpen(false)}>

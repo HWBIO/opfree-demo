@@ -49,7 +49,7 @@ export function AdminFinance() {
         <div>
           <h1 className="text-[20px] font-black tracking-[-0.02em] text-ink-900">结算与出款</h1>
           <p className="mt-1 text-[12px] text-ink-400">
-            0 会员费 · 0 行政费 · 0 项目抽成（0 佣金）。已完成订单全额结算给认证会员，平台不抽取项目佣金。
+            0 会员费 · 0 行政费 · 0 项目抽成（0 佣金）。已完成订单全额结算给认证会员，平台不抽取项目佣金；第三方支付/提现通道成本由用户承担，平台不代垫。
           </p>
         </div>
         <Button variant="secondary" size="sm">

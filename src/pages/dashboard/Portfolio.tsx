@@ -86,7 +86,7 @@ export function Portfolio() {
           <div>
             <p className="text-[12.5px] font-bold text-ink-900">主页地址</p>
             <p className="text-[11.5px] text-ink-400">
-              opfree.io/u/{user?.username ?? 'zhenghao'} · 已公开
+              opfree.net/u/{user?.username ?? 'zhenghao'} · 已公开
             </p>
           </div>
         </div>
