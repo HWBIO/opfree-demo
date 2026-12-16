@@ -101,7 +101,7 @@ export function Talents() {
       <div className="wrap py-8">
         <div className="mb-5 flex items-center justify-between">
           <p className="text-[12.5px] text-ink-400">
-            {list.length} 位匠人 · 按评分排序
+            {list.length} 位认证会员 · 按评分排序
           </p>
           <p className="inline-flex items-center gap-1.5 text-[11.5px] text-ink-300">
             <ShieldCheck size={13} className="text-brand-500" /> 全部通过实名与收款账户核验
@@ -109,7 +109,7 @@ export function Talents() {
         </div>
 
         {list.length === 0 ? (
-          <EmptyState icon={<Search size={20} />} title="没有匹配的匠人" desc="换个技能关键词试试，或发布外包任务让匠人主动找你。" />
+          <EmptyState icon={<Search size={20} />} title="没有匹配的认证会员" desc="换个技能关键词试试，或发布外包任务让认证会员主动找你。" />
         ) : (
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {list.map((s) => (
@@ -120,7 +120,7 @@ export function Talents() {
 
         <Card className="mt-8 flex flex-col items-start justify-between gap-4 p-6 sm:flex-row sm:items-center">
           <div>
-            <SectionHeading eyebrow="Join as a talent" title="你也是匠人？" desc="上架服务、接外包报价，成交才收 8–10% 服务费。" />
+            <SectionHeading eyebrow="Join as a talent" title="你也是认证会员？" desc="上架服务、接外包报价，成交才收 8–10% 服务费。" />
           </div>
           <Link
             to="/register"

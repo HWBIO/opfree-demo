@@ -178,7 +178,7 @@ export function Services() {
             <div className="rounded-[14px] border border-brand-100 bg-brand-50/60 p-4">
               <p className="text-[12.5px] font-bold text-brand-800">不确定要买哪个？</p>
               <p className="mt-1.5 text-[11.5px] leading-relaxed text-brand-700/75">
-                发一条外包任务，写清场景和预算，让匠人带着方案来找你。
+                发一条外包任务，写清场景和预算，让认证会员带着方案来找你。
               </p>
               <Link
                 to="/publish"
@@ -231,7 +231,7 @@ export function Services() {
             <EmptyState
               icon={<Search size={20} />}
               title="没有匹配的服务"
-              desc="换个关键词或放宽预算区间试试。也可以直接发一条外包任务，让匠人来找你。"
+              desc="换个关键词或放宽预算区间试试。也可以直接发一条外包任务，让认证会员来找你。"
               action={
                 <Link
                   to="/publish"

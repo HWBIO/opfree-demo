@@ -35,7 +35,7 @@ export function FreelancerProfile() {
   if (!seller) {
     return (
       <div className="wrap py-24 text-center">
-        <p className="text-[15px] font-bold text-ink-900">匠人不存在</p>
+        <p className="text-[15px] font-bold text-ink-900">认证会员不存在</p>
         <Link to="/talents" className="mt-4 inline-block text-[13px] font-semibold text-brand-600">
           返回专家会员
         </Link>
@@ -237,7 +237,7 @@ export function FreelancerProfile() {
 
           <Card className="mt-3 bg-brand-50 p-5">
             <p className="flex items-center gap-1.5 text-[12px] font-bold text-brand-800">
-              <TrendingUp size={13} /> 该匠人近 30 天
+              <TrendingUp size={13} /> 该认证会员近 30 天
             </p>
             <div className="mt-2.5 space-y-1.5 text-[11.5px] text-brand-800/80">
               <p className="flex justify-between">

@@ -48,7 +48,7 @@ export function AdminOverview() {
     { label: '本月 GMV', value: compact(thisMonth.gmv, currency), delta: `${gmvGrowth.toFixed(1)}%`, icon: CircleDollarSign, hint: `上月 ${compact(prev.gmv, currency)}` },
     { label: '平台收入', value: compact(thisMonth.revenue, currency), delta: `${(((thisMonth.revenue - prev.revenue) / prev.revenue) * 100).toFixed(1)}%`, icon: TrendingUp, hint: '服务费 + 佣金' },
     { label: '本月订单', value: num(thisMonth.orders), delta: `${(((thisMonth.orders - prev.orders) / prev.orders) * 100).toFixed(1)}%`, icon: ShieldCheck, hint: `上月 ${num(prev.orders)} 单` },
-    { label: '活跃匠人', value: num(4120), delta: '3.4%', icon: Users, hint: '近 30 天有成交' },
+    { label: '活跃认证会员', value: num(4120), delta: '3.4%', icon: Users, hint: '近 30 天有成交' },
   ]
 
   return (
@@ -305,7 +305,7 @@ export function AdminOverview() {
             {[
               { label: '服务商品成交费（10%）', value: 26800, pct: 71, tone: 'bg-brand-600' },
               { label: '外包任务成交费（8%）', value: 8200, pct: 22, tone: 'bg-ink-900' },
-              { label: '匠人增值服务订阅', value: 2600, pct: 7, tone: 'bg-brand-300' },
+              { label: '认证会员增值服务订阅', value: 2600, pct: 7, tone: 'bg-brand-300' },
             ].map((r) => (
               <div key={r.label}>
                 <div className="flex items-center justify-between text-[11.5px]">

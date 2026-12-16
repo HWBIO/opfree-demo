@@ -385,7 +385,7 @@ export function askWade(query: string, data: WadeData): WadeAnswer {
     if (wantTask) {
       reply = `你想接单 —— 这是当前开放的 ${taskList.length} 个外包任务，挑一个投方案就行。`
     } else if (wantTalent) {
-      reply = `你要招人 —— 下面是平台上能接活的 ${talents.length} 位匠人，点开能看作品与评价。`
+      reply = `你要招人 —— 下面是平台上能接活的 ${talents.length} 位认证会员，点开能看作品与评价。`
     } else {
       reply = '我还没太确定你的方向。你可以直接说「做个品牌 VI，预算 1 万内，两周要」，或者从下面挑一个开始。'
     }

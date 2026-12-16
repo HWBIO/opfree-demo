@@ -61,7 +61,7 @@ export function Orders() {
         <div className="hidden md:block"><span className="eyebrow">Orders</span></div>
         <h1 className="text-[20px] font-black tracking-[-0.03em] text-ink-900 md:mt-2.5 md:text-[24px]">我的订单</h1>
         <p className="mt-1.5 hidden text-[12.5px] text-ink-400 md:block">
-          资金托管状态、里程碑进度与交付物都在这里。验收通过后才会放款给匠人。
+          资金托管状态、里程碑进度与交付物都在这里。验收通过后才会放款给认证会员。
         </p>
       </div>
 
@@ -91,7 +91,7 @@ export function Orders() {
         <EmptyState
           icon={<FolderKanban size={20} />}
           title="这里还没有订单"
-          desc="去服务市场挑一个现成的服务，或发布外包任务让匠人来找你。"
+          desc="去服务市场挑一个现成的服务，或发布外包任务让认证会员来找你。"
           action={
             <Link
               to="/services"
@@ -125,7 +125,7 @@ export function Orders() {
                         {o.title}
                       </Link>
                       <p className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11.5px] text-ink-400">
-                        <span>匠人：{seller?.name ?? '—'}</span>
+                        <span>认证会员：{seller?.name ?? '—'}</span>
                         <span className="text-ink-200">·</span>
                         <span>下单 {fmtDate(o.createdAt)}</span>
                         <span className="text-ink-200">·</span>

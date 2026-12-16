@@ -45,7 +45,7 @@ const PERKS: Record<KycKind, Array<[typeof Wallet, string, string]>> = {
     [FileCheck2, '发布任务单', '发布外包任务与招人岗位'],
     [Building2, '企业主页', '专属企业主页与团队协作席位'],
     [ShieldCheck, '电子合同', '在线签署服务协议与保密协议'],
-    [Sparkles, '优先匹配', '需求优先推送给已认证匠人'],
+    [Sparkles, '优先匹配', '需求优先推送给认证会员'],
   ],
 }
 

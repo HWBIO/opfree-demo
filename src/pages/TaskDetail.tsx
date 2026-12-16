@@ -157,7 +157,7 @@ export function TaskDetail() {
               {money(task.budgetMin, currency)} – {money(task.budgetMax, currency)}
             </p>
             <p className="mt-1 text-[11.5px] text-ink-400">
-              报价免费 · 已有 {task.proposals} 位匠人投标
+              报价免费 · 已有 {task.proposals} 位认证会员投标
             </p>
 
             <div className="mt-4 space-y-2.5 border-t border-line-soft pt-4 text-[12px]">

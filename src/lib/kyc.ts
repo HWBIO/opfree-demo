@@ -259,7 +259,7 @@ export const PERSONAL_STEPS: KycStep[] = [
         placeholder: '用逗号分隔，如 Figma, 品牌 VI, 动态设计',
         optional: true,
         maxLength: 80,
-        hint: '选填，最多 6 个，会展示在匠人卡片上。',
+        hint: '选填，最多 6 个，会展示在认证会员卡片上。',
       },
       {
         name: 'bio',

@@ -168,12 +168,12 @@ export function Home() {
         </div>
       </section>
 
-      {/* ── 匠人 ── */}
+      {/* ── 认证会员 ── */}
       <section className="border-b border-line">
         <div className="wrap py-14">
           <SectionHeading
             eyebrow="Verified talents"
-            title="实名认证的匠人"
+            title="实名核验的认证会员"
             desc="身份、收款账户与历史交付全部核验。评分只来自真实成交订单，不接受刷单。"
             action={
               <ButtonLink to="/talents" variant="secondary" size="sm">
@@ -193,7 +193,7 @@ export function Home() {
       <section className="border-b border-line bg-canvas/50">
         <div className="wrap py-14">
           <div className="grid gap-4 sm:grid-cols-3">
-            <Stat label="注册匠人" value={num(platformStats.freelancers)} hint="覆盖 43 个国家与地区" icon={<Users size={16} />} tone="brand" />
+            <Stat label="认证会员" value={num(platformStats.freelancers)} hint="覆盖 43 个国家与地区" icon={<Users size={16} />} tone="brand" />
             <Stat label="在售服务" value={num(platformStats.services)} hint="全部经过人工审核" icon={<Layers size={16} />} />
             <Stat label="本月在招外包" value={num(platformStats.tasksOpen)} hint="平均收到 9 份报价" icon={<Zap size={16} />} />
           </div>
@@ -259,7 +259,7 @@ export function Home() {
                   <b className="text-[15px] text-ink-900">{num(platformStats.services)}</b> 项服务
                 </span>
                 <span className="whitespace-nowrap">
-                  <b className="text-[15px] text-ink-900">{num(platformStats.freelancers)}</b> 位匠人
+                  <b className="text-[15px] text-ink-900">{num(platformStats.freelancers)}</b> 位认证会员
                 </span>
                 <span className="whitespace-nowrap">
                   平均 <b className="text-[15px] text-ink-900">{platformStats.avgDelivery}</b> 天交付
@@ -283,7 +283,7 @@ export function Home() {
                 我要发任务单
               </span>
               <h3 className="mt-2 text-[22px] font-extrabold tracking-tight text-white">
-                发一条外包任务，等匠人带方案报价
+                发一条外包任务，等认证会员带方案报价
               </h3>
               <p className="mt-2 max-w-md text-[13.5px] leading-relaxed text-white/55">
                 描述模糊、预算弹性大的任务单走这条。免费发布，收到报价后再决定要不要开工。

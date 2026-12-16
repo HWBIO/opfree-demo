@@ -333,7 +333,7 @@ export function SiteFooter() {
     {
       title: '接单方',
       links: [
-        { label: '成为匠人', to: '/register' },
+        { label: '成为认证会员', to: '/register' },
         { label: '发布服务', to: '/dashboard/services' },
         { label: '作品集设置', to: '/dashboard/portfolio' },
         { label: '报价单工具', to: '/dashboard/quotes' },

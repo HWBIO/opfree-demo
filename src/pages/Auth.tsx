@@ -104,7 +104,7 @@ export function Login() {
           '交付争议可申请平台仲裁，平均 3 个工作日',
         ],
         stat: [
-          ['注册匠人', num(platformStats.freelancers)],
+          ['认证会员', num(platformStats.freelancers)],
           ['在售服务', num(platformStats.services)],
           ['满意度', `${platformStats.satisfaction}%`],
         ],
@@ -262,9 +262,9 @@ export function Register() {
         title: '注册只要一分钟，剩下的交给流程',
         desc: '无论你是想找人干活，还是想接活赚钱，同一个账号两种身份都能开。',
         points: [
-          '邮箱验证码注册，一个账号买家与匠人身份都能开',
+          '邮箱验证码注册，一个账号买家与认证会员身份都能开',
           '卖家：发任务单免费，报价免费，成交才产生费用',
-          '匠人：上架服务、投标外包任务，成交收 8–10% 服务费',
+          '认证会员：上架服务、投标外包任务，成交收 8–10% 服务费',
           '资金托管 + 里程碑放款，双方都有保障',
         ],
         stat: [

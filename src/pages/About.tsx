@@ -23,7 +23,7 @@ import { CategoryIcon } from '../components/shared/visuals'
 import { Card, SectionHeading } from '../components/ui/primitives'
 
 const compare = [
-  { dim: '定价方式', service: '匠人上架三档套餐，价格固定', task: '发布方给预算区间，匠人报价' },
+  { dim: '定价方式', service: '认证会员上架三档套餐，价格固定', task: '发布方给预算区间，认证会员报价' },
   { dim: '适合场景', service: '边界清晰、可标准化交付', task: '描述模糊、预算弹性大、需方案沟通' },
   { dim: '决策速度', service: '可直接下单，最快当天开工', task: '需比较 3–10 份报价后选定' },
   { dim: '修改次数', service: '套餐内约定轮次', task: '按里程碑协议约定' },
@@ -63,7 +63,7 @@ const flow = [
   {
     icon: Lock,
     title: '资金托管',
-    desc: '款项进入平台托管账户冻结，匠人看到「已托管」才开始推进。任何一方都无法单方面提走。',
+    desc: '款项进入平台托管账户冻结，认证会员看到「已托管」才开始推进。任何一方都无法单方面提走。',
   },
   {
     icon: Clock3,
@@ -80,11 +80,11 @@ const flow = [
 const faqs = [
   {
     q: '平台服务费怎么收？',
-    a: `服务商品按成交额收取 ${BRAND.commissionService * 100}%，已含在标价内，买家看到的价格就是最终价格。外包任务按成交额收取 ${BRAND.commissionTask * 100}%，从匠人收款中扣除。浏览、搜索、报价、发任务单全部免费。`,
+    a: `服务商品按成交额收取 ${BRAND.commissionService * 100}%，已含在标价内，买家看到的价格就是最终价格。外包任务按成交额收取 ${BRAND.commissionTask * 100}%，从认证会员收款中扣除。浏览、搜索、报价、发任务单全部免费。`,
   },
   {
-    q: '资金托管是什么意思？钱什么时候到匠人手里？',
-    a: '买家付款后，钱进入平台的第三方托管账户，处于冻结状态。匠人交付、买家验收通过后，该阶段金额才会解冻并结算给匠人（T+1 到账）。若匠人逾期未交付，买家可一键申请全额退款。',
+    q: '资金托管是什么意思？钱什么时候到认证会员手里？',
+    a: '买家付款后，钱进入平台的第三方托管账户，处于冻结状态。认证会员交付、买家验收通过后，该阶段金额才会解冻并结算给认证会员（T+1 到账）。若认证会员逾期未交付，买家可一键申请全额退款。',
   },
   {
     q: '交付不满意怎么办？',
@@ -92,11 +92,11 @@ const faqs = [
   },
   {
     q: '平台会不会偏袒某一方？',
-    a: '仲裁只看两样东西：你们事先约定的验收标准，以及实际交付物是否满足它。所以我们强烈建议在开工前把验收标准写清楚——这既是保护买家，也是保护匠人。',
+    a: '仲裁只看两样东西：你们事先约定的验收标准，以及实际交付物是否满足它。所以我们强烈建议在开工前把验收标准写清楚——这既是保护买家，也是保护认证会员。',
   },
   {
-    q: '匠人是如何认证的？',
-    a: '实名身份、收款账户、作品原创性三项核验。评分只来自真实成交订单，不接受刷单，也无法通过付费购买等级。新入驻匠人需要先通过 1 单观察期才能升级。',
+    q: '认证会员需要经过哪些核验？',
+    a: '实名身份、收款账户、作品原创性三项核验。评分只来自真实成交订单，不接受刷单，也无法通过付费购买等级。新入驻的认证会员需要先通过 1 单观察期才能升级。',
   },
   {
     q: '支持哪些货币和结算方式？',
@@ -108,7 +108,7 @@ const steps = [
   { n: '01', title: '选购或发布', desc: '从 9,260 项明码标价的服务里挑，或直接发一条任务单。' },
   { n: '02', title: '对齐范围与预算', desc: '在站内聊清交付物、验收标准与时间，确认后自动生成合同条款。' },
   { n: '03', title: '托管并按里程碑交付', desc: '资金进入托管账户，按阶段验收，每一笔放款都有记录。' },
-  { n: '04', title: '验收放款、互评', desc: '验收通过后 T+1 放款给匠人，双方互评沉淀信用资产。' },
+  { n: '04', title: '验收放款、互评', desc: '验收通过后 T+1 放款给认证会员，双方互评沉淀信用资产。' },
 ]
 
 export function About() {
@@ -177,7 +177,7 @@ export function About() {
               <ShieldCheck size={13} className="text-brand-600" /> 资金第三方托管
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <BadgeCheck size={13} className="text-brand-600" /> 匠人实名认证
+              <BadgeCheck size={13} className="text-brand-600" /> 认证会员实名核验
             </span>
             <span className="inline-flex items-center gap-1.5">
               <Clock3 size={13} className="text-brand-600" /> 逾期自动退款
@@ -268,13 +268,13 @@ export function About() {
                 tone: 'white' as const,
               },
               {
-                title: '匠人（服务商品）',
+                title: '认证会员（服务商品）',
                 price: `${BRAND.commissionService * 100}% 成交费`,
                 items: ['上架服务免费', '无月费、无年费', '仅在成交时扣除', '提现按通道成本收取'],
                 tone: 'brand' as const,
               },
               {
-                title: '匠人（外包任务）',
+                title: '认证会员（外包任务）',
                 price: `${BRAND.commissionTask * 100}% 成交费`,
                 items: ['投标报价免费', '未中标不收费', '中标后才计算', '里程碑分期结算'],
                 tone: 'ink' as const,
@@ -360,7 +360,7 @@ export function About() {
               <div>
                 <p className="mt-3.5 text-[14.5px] font-bold text-brand-800">没找到对口的？</p>
                 <p className="mt-1 text-[12px] leading-relaxed text-brand-700/70">
-                  发一条外包任务，让匠人来找你。
+                  发一条外包任务，让认证会员来找你。
                 </p>
               </div>
             </Link>

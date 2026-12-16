@@ -66,14 +66,14 @@ export function Publish() {
           </span>
           <h1 className="mt-5 text-[24px] font-black tracking-tight text-ink-900">任务单已发布</h1>
           <p className="mt-2 text-[13.5px] leading-relaxed text-ink-400">
-            任务编号 <b className="font-mono text-ink-900">{code}</b>。符合技能方向的匠人已收到推送，
+            任务编号 <b className="font-mono text-ink-900">{code}</b>。符合技能方向的认证会员已收到推送，
             平均 4 小时内收到第一份报价。
           </p>
           <div className="mt-6 grid gap-3 text-left">
             {[
-              ['已推送匠人', '2,140 位（匹配度 80%+）'],
+              ['已推送认证会员', '2,140 位（匹配度 80%+）'],
               ['预计首份报价', '4 小时内'],
-              ['托管要求', '选定匠人后资金进入托管'],
+              ['托管要求', '选定认证会员后资金进入托管'],
             ].map(([k, v]) => (
               <div key={k} className="flex items-center justify-between rounded-[10px] border border-line px-4 py-2.5">
                 <span className="text-[12px] text-ink-400">{k}</span>
@@ -148,7 +148,7 @@ export function Publish() {
               <div>
                 <h2 className="text-[16px] font-extrabold text-ink-900">先说说你要解决什么问题</h2>
                 <p className="mt-1.5 text-[12.5px] text-ink-400">
-                  标题写得越具体，匹配到的匠人越准。避免「需要设计师」这类模糊描述。
+                  标题写得越具体，匹配到的认证会员越准。避免「需要设计师」这类模糊描述。
                 </p>
               </div>
               <Field label="任务单标题" required hint="一句话讲清交付物与场景，例如「把 12 页 SaaS 后台改成深色主题」。">
@@ -302,8 +302,8 @@ export function Publish() {
               <Field label="可见范围">
                 <div className="grid gap-2 sm:grid-cols-2">
                   {[
-                    ['public', '公开发布', '所有匠人都能看到并报价'],
-                    ['invite', '定向邀请', '仅邀请你指定的匠人报价'],
+                    ['public', '公开发布', '所有认证会员都能看到并报价'],
+                    ['invite', '定向邀请', '仅邀请你指定的认证会员报价'],
                   ].map(([v, t, d]) => (
                     <button
                       key={v}
@@ -327,7 +327,7 @@ export function Publish() {
               <div>
                 <h2 className="text-[16px] font-extrabold text-ink-900">确认无误后发布</h2>
                 <p className="mt-1.5 text-[12.5px] text-ink-400">
-                  发布后可随时编辑预算与描述，已投递的匠人会收到变更通知。
+                  发布后可随时编辑预算与描述，已投递的认证会员会收到变更通知。
                 </p>
               </div>
               <div className="overflow-hidden rounded-[12px] border border-line">
@@ -367,7 +367,7 @@ export function Publish() {
               <div className="flex items-start gap-2 rounded-[8px] bg-ok-soft px-3.5 py-3">
                 <Info size={14} className="mt-[2px] shrink-0 text-ok" />
                 <p className="text-[11.5px] leading-relaxed text-ok">
-                  发布后平台会按技能与地域匹配度向 2,000+ 位匠人推送。选定中标者后，资金进入托管，
+                  发布后平台会按技能与地域匹配度向 2,000+ 位认证会员推送。选定中标者后，资金进入托管，
                   按里程碑验收放款。
                 </p>
               </div>
@@ -437,7 +437,7 @@ export function Publish() {
                 {[
                   '免费发布，报价不满意可以不开工',
                   '平均 4 小时收到第一份报价',
-                  '平台按技能匹配度定向推送 2,000+ 匠人',
+                  '平台按技能匹配度定向推送 2,000+ 认证会员',
                   '中标后资金托管，验收通过才放款',
                   '交付有争议可申请平台仲裁',
                 ].map((t) => (

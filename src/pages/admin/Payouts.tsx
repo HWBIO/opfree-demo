@@ -37,7 +37,7 @@ export function AdminPayouts() {
 
       <Card className="overflow-hidden">
         <div className="hidden grid-cols-[1.2fr_1.4fr_110px_130px_150px] gap-4 border-b border-line bg-canvas/60 px-5 py-2.5 text-[10.5px] font-bold uppercase tracking-[0.1em] text-ink-400 lg:grid">
-          <span>匠人</span>
+          <span>认证会员</span>
           <span>收款方式</span>
           <span>申请时间</span>
           <span className="text-right">金额</span>

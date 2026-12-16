@@ -7,7 +7,7 @@ import { Modal } from '../ui/Modal'
 
 const DEFAULT_POINTS: Array<[typeof ShieldCheck, string]> = [
   [ShieldCheck, '资金全程托管，订单、里程碑与验收记录随时可查'],
-  [UserCheck, '匠人实名信息、作品集与历史评价完整可见'],
+  [UserCheck, '认证会员实名信息、作品集与历史评价完整可见'],
   [Wallet, '价格、时间安排与联系方式仅对登录用户开放'],
 ]
 

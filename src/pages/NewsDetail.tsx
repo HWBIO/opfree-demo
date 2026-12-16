@@ -207,7 +207,7 @@ export function NewsDetail() {
             <div className="mt-4 rounded-[14px] border border-line bg-white p-5">
               <p className="text-[12.5px] font-bold text-ink-900">要申报这些补贴？</p>
               <p className="mt-1.5 text-[12px] leading-relaxed text-ink-400">
-                政策条款落到申报还有距离。发布一条外包任务，让熟悉当地流程的匠人帮你把材料理清楚。
+                政策条款落到申报还有距离。发布一条外包任务，让熟悉当地流程的认证会员帮你把材料理清楚。
               </p>
               <ButtonLink to="/publish" size="sm" className="mt-3 w-full">
                 发布任务单

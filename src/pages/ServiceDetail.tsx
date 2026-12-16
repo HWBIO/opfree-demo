@@ -81,7 +81,7 @@ export function ServiceDetail() {
             <p className="mt-3 max-w-2xl text-[14px] leading-[1.8] text-ink-500">{service.summary}</p>
           </div>
 
-          {/* 匠人条 */}
+          {/* 认证会员条 */}
           {seller && (
             <Link
               to={`/u/${seller.username}`}
@@ -238,7 +238,7 @@ export function ServiceDetail() {
                   <p className="mt-2.5 text-[13px] leading-[1.8] text-ink-600">{r.body}</p>
                   {r.sellerReply && (
                     <div className="mt-2.5 rounded-[8px] bg-canvas/70 px-3 py-2.5">
-                      <p className="text-[11px] font-bold text-ink-700">匠人回复</p>
+                      <p className="text-[11px] font-bold text-ink-700">认证会员回复</p>
                       <p className="mt-1 text-[12px] leading-relaxed text-ink-500">{r.sellerReply}</p>
                     </div>
                   )}
@@ -301,17 +301,17 @@ export function ServiceDetail() {
                   继续 · {money(pkg.price, currency)}
                 </Button>
                 <Button block variant="secondary" onClick={() => navigate('/dashboard/messages')}>
-                  <MessageSquare size={15} /> 先联系匠人
+                  <MessageSquare size={15} /> 先联系认证会员
                 </Button>
               </div>
 
               <p className="mt-3 text-center text-[11px] leading-relaxed text-ink-300">
-                下单后资金进入托管账户，验收通过才放款给匠人
+                下单后资金进入托管账户，验收通过才放款给认证会员
               </p>
 
               <div className="mt-4 space-y-2 border-t border-line pt-4">
                 {[
-                  '匠人实名与收款账户已核验',
+                  '认证会员实名与收款账户已核验',
                   '逾期未交付自动全额退款',
                   '交付争议可申请平台仲裁',
                   '平台服务费 10%，已含在标价中',
@@ -372,7 +372,7 @@ export function ServiceDetail() {
         open={confirmOpen}
         onClose={() => setConfirmOpen(false)}
         title="确认下单"
-        desc="资金将进入托管账户，匠人按里程碑推进交付。"
+        desc="资金将进入托管账户，认证会员按里程碑推进交付。"
         footer={
           <>
             <Button variant="ghost" onClick={() => setConfirmOpen(false)}>
@@ -407,7 +407,7 @@ export function ServiceDetail() {
           <div className="flex items-start gap-2 rounded-[8px] bg-brand-50 px-3 py-2.5">
             <ShieldCheck size={14} className="mt-[2px] shrink-0 text-brand-600" />
             <p className="text-[11.5px] leading-relaxed text-brand-800/80">
-              预计 {daysFromNow(pkg.days).slice(0, 10)} 前完成首轮交付。若匠人逾期未交付，可一键申请全额退款。
+              预计 {daysFromNow(pkg.days).slice(0, 10)} 前完成首轮交付。若认证会员逾期未交付，可一键申请全额退款。
             </p>
           </div>
         </div>
@@ -433,7 +433,7 @@ export function ServiceDetail() {
         }
       >
         <p className="text-[13px] leading-relaxed text-ink-500">
-          订单号 <b className="font-mono text-ink-900">{placed}</b> 已生成。匠人确认任务单后会开始推进，
+          订单号 <b className="font-mono text-ink-900">{placed}</b> 已生成。认证会员确认任务单后会开始推进，
           你可以在订单详情里查看里程碑进度、下载交付物，或随时发起站内沟通。
         </p>
       </Modal>

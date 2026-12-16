@@ -160,7 +160,7 @@ export function OrderDetail() {
                         <p className="text-[13px] font-bold text-ink-900">{m.name}</p>
                         <p className="text-[11px] text-ink-400">
                           {m.status === 'paid'
-                            ? '已放款给匠人'
+                            ? '已放款给认证会员'
                             : m.status === 'review'
                               ? '交付已提交，等待你验收'
                               : '未开始，资金已托管'}
@@ -195,7 +195,7 @@ export function OrderDetail() {
             <div className="mt-4 flex items-start gap-2 rounded-[8px] bg-canvas/70 px-3 py-2.5">
               <ShieldCheck size={13} className="mt-[2px] shrink-0 text-brand-600" />
               <p className="text-[11px] leading-relaxed text-ink-400">
-                放款后资金 T+1 结算至匠人账户。若未达验收标准，请先在站内沟通要求修改，不要直接验收。
+                放款后资金 T+1 结算至认证会员账户。若未达验收标准，请先在站内沟通要求修改，不要直接验收。
               </p>
             </div>
           </Card>
@@ -235,7 +235,7 @@ export function OrderDetail() {
                 to="/dashboard/messages"
                 className="inline-flex h-9 items-center gap-1.5 rounded-[8px] border border-line bg-white px-3.5 text-[12px] font-semibold text-ink-700 hover:border-ink-200"
               >
-                <MessageSquare size={13} /> 联系匠人
+                <MessageSquare size={13} /> 联系认证会员
               </Link>
               <button
                 onClick={() => setDisputeOpen(true)}
@@ -248,7 +248,7 @@ export function OrderDetail() {
         </div>
 
         <div className="space-y-4">
-          {/* 匠人 */}
+          {/* 认证会员 */}
           {seller && (
             <Card className="p-5">
               <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-ink-300">服务方</p>
@@ -284,7 +284,7 @@ export function OrderDetail() {
               {[
                 ['订单金额', money(order.amount, currency)],
                 ['平台服务费', `- ${money(order.fee, currency)}`],
-                ['匠人实收', money(order.amount - order.fee, currency)],
+                ['认证会员实收', money(order.amount - order.fee, currency)],
                 ['已放款', money(paid, currency)],
                 ['待验收冻结', money(inReview, currency)],
               ].map(([k, v]) => (
@@ -307,7 +307,7 @@ export function OrderDetail() {
             <div className="mt-3 space-y-3">
               {[
                 { t: '交付已提交，等待验收', at: '1 天前', icon: CheckCircle2, tone: 'brand' },
-                { t: '匠人上传第 2 阶段交付物', at: '2 天前', icon: FileText, tone: 'neutral' },
+                { t: '认证会员上传第 2 阶段交付物', at: '2 天前', icon: FileText, tone: 'neutral' },
                 { t: '第 1 阶段验收通过并放款', at: '9 天前', icon: Check, tone: 'ok' },
                 { t: '订单创建，资金进入托管', at: '9 天前', icon: Clock3, tone: 'neutral' },
               ].map((e) => (
@@ -333,8 +333,8 @@ export function OrderDetail() {
       <Modal
         open={reviewOpen}
         onClose={() => setReviewOpen(false)}
-        title="评价这位匠人"
-        desc="评价会公开显示，并影响匠人的搜索排序。"
+        title="评价这位认证会员"
+        desc="评价会公开显示，并影响认证会员的搜索排序。"
         footer={
           <>
             <Button variant="ghost" onClick={() => setReviewOpen(false)}>
@@ -355,7 +355,7 @@ export function OrderDetail() {
         <div className="space-y-4">
           <div className="flex items-center gap-2 rounded-[10px] bg-ok-soft px-3 py-2.5">
             <CheckCircle2 size={14} className="text-ok" />
-            <p className="text-[12px] font-semibold text-ok">验收通过，{money(order.amount - order.fee, currency)} 已放款给匠人</p>
+            <p className="text-[12px] font-semibold text-ok">验收通过，{money(order.amount - order.fee, currency)} 已放款给认证会员</p>
           </div>
           <div>
             <p className="mb-2 text-[12.5px] font-semibold text-ink-700">你的评分</p>

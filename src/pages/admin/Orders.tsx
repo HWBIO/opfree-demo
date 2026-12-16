@@ -34,7 +34,7 @@ export function AdminOrders() {
         {[
           ['待仲裁', disputes.length, 'SLA 3 个工作日', true],
           ['进行中订单', active.length, '含待验收', false],
-          ['本月已裁定', '11', '买家中标 6 · 匠人中标 5', false],
+          ['本月已裁定', '11', '买家中标 6 · 认证会员中标 5', false],
         ].map(([l, v, h, warn]) => (
           <Card key={String(l)} className={`p-4 ${warn ? 'border-danger-soft bg-danger-soft/40' : ''}`}>
             <p className="text-[11px] text-ink-400">{l}</p>
@@ -70,7 +70,7 @@ export function AdminOrders() {
                   </div>
                   <p className="mt-1.5 text-[13px] font-bold text-ink-900">{o.title}</p>
                   <p className="mt-1 text-[11px] text-ink-400">
-                    买家 {o.buyerName} · 匠人 {seller?.name ?? '—'} · 下单 {fmtDate(o.createdAt)} · 截止{' '}
+                    买家 {o.buyerName} · 认证会员 {seller?.name ?? '—'} · 下单 {fmtDate(o.createdAt)} · 截止{' '}
                     {fmtDate(o.dueAt)}
                   </p>
                 </div>
@@ -151,7 +151,7 @@ export function AdminOrders() {
               <p className="mt-1 flex items-center gap-2 text-[11px] text-ink-400">
                 <Portrait name={target.buyerName} size={16} /> {target.buyerName}
                 <span className="text-ink-200">vs</span>
-                <Portrait name={sellerOf(target.sellerId)?.name ?? '匠人'} size={16} />
+                <Portrait name={sellerOf(target.sellerId)?.name ?? '认证会员'} size={16} />
                 {sellerOf(target.sellerId)?.name}
                 <span className="ml-auto font-bold text-ink-900">{money(target.amount, currency)}</span>
               </p>
@@ -159,9 +159,9 @@ export function AdminOrders() {
             <Field label="裁定结论">
               <div className="grid gap-2">
                 {[
-                  ['buyer', '支持买家 · 全额退款', '交付物与约定不符，且匠人未在规定时间内补交'],
+                  ['buyer', '支持买家 · 全额退款', '交付物与约定不符，且认证会员未在规定时间内补交'],
                   ['partial', '部分退款 · 按完成度结算', '已完成阶段正常结算，争议阶段退回买家'],
-                  ['seller', '支持匠人 · 正常放款', '交付物已满足约定验收标准，买家主张不成立'],
+                  ['seller', '支持认证会员 · 正常放款', '交付物已满足约定验收标准，买家主张不成立'],
                 ].map(([v, t, d]) => (
                   <button
                     key={v}
